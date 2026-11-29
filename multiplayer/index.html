@@ -882,7 +882,7 @@ const phaseTasks={
  PLAN:'Welke kennis of werkwijze heeft jullie organisatie nodig? Kies ontwikkelprojecten, bekijk hoeveel Ontwikkel Fiches ze kosten en bevestig jullie plan.',
  DO:'Er treedt een gebeurtenis op. Besluit hoe je reageert. Lees de beschikbare informatie en vergelijk de maatregelen. Wat betekent jullie keuze voor bewoners, weggebruikers en het budget?',
  CHECK:'Wat is er gebeurd? Bekijk de uitkomst van jullie maatregel en de verandering in scores. Bespreek wat het resultaat verklaart en leg jullie conclusie vast.',
- ACT:'Wat willen jullie de volgende keer beter doen? Kies met jullie Actie Fiches een verbetering die aansluit bij de conclusie uit CHECK. Bekijk de kosten en het verwachte effect.'
+ ACT:'Wat willen jullie de volgende keer beter doen? Kies met jullie Actie Fiches een verbetering die aansluit bij de conclusie uit CHECK. Bekijk de kosten. Vanaf niveau 3 van Evaluatie & continu verbeteren zien jullie ook het verwachte effect.'
 };
 window.openPhaseGuide=()=>{
  const dialog=document.getElementById('phase-guide');
@@ -1378,6 +1378,7 @@ function actUI(t){
   const outcomes=r.actOutcomes||[];
   return phaseStep(steps,`${completed('Bijsturing vastgelegd',r.act.length?'Jullie verbetermaatregelen zijn vastgelegd.':'Jullie gaan verder zonder verbetermaatregel.')}${outcomes.length?`<ul class="act-outcome-list">${outcomes.map(x=>`<li>${esc(pointTerms(x))}</li>`).join('')}</ul>`:''}`);
  }
+ const showForecast=Number(t.levels?.E||1)>=3;
  const opts=[...(v.actOptions||[])].sort((a,b)=>a.vp-b.vp||a.name.localeCompare(b.name,'nl'));
  const selected=opts.filter(x=>drafts.act.has(x.id));
  const price=selected.reduce((a,x)=>a+x.cost,0),vp=selected.reduce((a,x)=>a+x.vp,0),valid=vp<=t.vp&&t.reserve-price>=-2;
@@ -1385,11 +1386,11 @@ function actUI(t){
  const body=`<div class="act-list act-compact-list">${opts.map(x=>`<div class="act-option ${drafts.act.has(x.id)?'on':''} ${x.available?'':'disabled'}">
   <label><input type="checkbox" data-board-focus="act-${esc(x.id)}" value="${esc(x.id)}" onchange="toggleAct(this.value,this.checked)" ${drafts.act.has(x.id)?'checked':''} ${x.available?'':'disabled'}>
   <span><strong>${esc(x.name)}</strong><small class="act-option-short">${esc(concise(x.desc,115))}</small></span><span class="act-price">${x.vp} AF<br><small>${euros(x.cost)}</small></span></label>
-  <details class="phase-details act-card-details" data-phase-detail="act-${esc(x.id)}"><summary>Details en verwacht effect</summary>
-   ${x.desc?.length>115?`<p>${esc(x.desc)}</p>`:''}${x.effectText?`<p><strong>Verwacht effect</strong> · ${esc(x.effectText)}</p>`:''}
-   ${x.supportText?`<p>${esc(x.supportText)}</p>`:''}${x.learningAvailable?'<p>Mogelijk 1 OF voordeel bij PLAN volgend jaar.</p>':''}
+  ${showForecast||x.desc?.length>115?`<details class="phase-details act-card-details" data-phase-detail="act-${esc(x.id)}"><summary>${showForecast?'Details en verwacht effect':'Beschrijving'}</summary>
+   ${x.desc?.length>115?`<p>${esc(x.desc)}</p>`:''}${showForecast&&x.effectText?`<p><strong>Verwacht effect</strong> · ${esc(x.effectText)}</p>`:''}
+   ${showForecast&&x.supportText?`<p>${esc(x.supportText)}</p>`:''}${showForecast&&x.learningAvailable?'<p>Mogelijk 1 OF voordeel bij PLAN volgend jaar.</p>':''}
    ${x.desc?.length<=115&&!x.effectText&&!x.supportText&&!x.learningAvailable?`<p>${esc(x.desc)}</p>`:''}
-  </details></div>`).join('')}</div>${valid?'':'<p class="field-error">Deze combinatie past niet binnen jullie AF of financiële ruimte.</p>'}`;
+  </details>`:''}</div>`).join('')}</div>${valid?'':'<p class="field-error">Deze combinatie past niet binnen jullie AF of financiële ruimte.</p>'}`;
  const remainder=t.vp-vp;
  const summary=`${Math.abs(remainder)} AF ${remainder<0?'tekort':'over'} · ${euros(price)} aan kosten`;
  return phaseStep(steps,body,phaseFooter(selected.length?'Leg verbeteringen vast':'Verder zonder verbetering','submitAct()',{summary,disabled:!valid,submit:true}));
