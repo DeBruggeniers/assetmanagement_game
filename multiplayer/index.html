@@ -762,7 +762,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
 <p>Jullie vormen het managementteam van Noordzeeland. Samen beheren jullie de infrastructuur. Houd de provincie bereikbaar, leefbaar en veilig en let op het geld dat jullie daarvoor uitgeven.</p>
-<p>Je speelt maximaal tien jaar. Elk jaar doorloop je PLAN, DO, CHECK en ACT. Bespreek als team wat jullie willen doen en bevestig jullie keuze op het speelbord. De spelleider opent de volgende fase.</p>
+<p>Je speelt maximaal tien jaar. Elk jaar doorloop je PLAN, DO, CHECK en ACT. Bespreek als team wat jullie willen doen en bevestig jullie keuze op het speelbord. Na het vastleggen van je keuze ga je als team zelf naar DO, CHECK of ACT. Na ACT start de spelleider het volgende jaar.</p>
 <p><b>Fiches en budget.</b> Met Ontwikkel Fiches (OF) ontwikkel je de organisatie in PLAN. Je krijgt er jaarlijks 6, tot maximaal 8. Met Actie Fiches (AF) voer je in ACT verbeteringen door. Je krijgt er jaarlijks 3, tot maximaal 5. Het budget is voor de kosten van maatregelen. Jaarlijks komt er € 1 miljoen bij.</p>
 <p><b>Informatie en risico’s.</b> In de eerste jaren zie je soms alleen dát er een probleem is. Naarmate je de organisatie ontwikkelt, krijg je meer zicht op oorzaken en gevolgen. Openstaande risico’s kunnen later alsnog optreden.</p>
 <p><b>Scores en eindstand.</b> Bij een jaarwisseling kunnen scores dalen door veroudering van het areaal. Klik op een bedrijfswaarde om het verloop te bekijken. Voor de eindscore tellen bereikbaarheid, leefbaarheid, veiligheid, het resterende budget en openstaande risico’s mee.</p>
@@ -838,7 +838,7 @@ function announceNewYear(previous,current){
  if(!dialog.open)dialog.showModal();
 }
 async function load(force=false){try{let next;if(SERVER){if(!pin){renderLogin();return;}let r=await fetch(api('/api/view'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:actor,pin}),cache:'no-store'});if(r.status===401||r.status===403){sessionStorage.removeItem('at9_pin');pin='';renderLogin();return;}if(!r.ok)throw new Error('Kan de spelstatus niet ophalen.');next=await r.json();}else next=G.clientView(offline,actor,DB);if(force||next.revision!==lastRev){const scene=String(next.event?.id||0)+'_'+next.phase; if(scene!==lastScene){const current=zones.find(z=>z.events.includes(next.event?.id));if(current&&next.phase!=='PLAN')selectedZone=current.id;lastScene=scene;boardDetailZone='';taskPane='';planFocus='';infoPage=0;}const previous=v;v=next;lastRev=next.revision;render();announceNewYear(previous,next);}}catch(e){if(force)toast(e.message,true);}}
-async function send(type,payload={}){if(busy)return;busy=true;const originalTeam=type==='plan'?v?.me:null;try{if(SERVER){let r=await fetch(api('/api/action'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:actor,pin,type,...payload})});let res=await r.json();if(!r.ok)throw new Error(res.error||'Actie niet gelukt.');}else{G.apply(offline,actor,{type,...payload},DB);localStorage.setItem('at25_game',JSON.stringify(offline));}drafts.plans={};drafts.do='';drafts.check=null;drafts.reason='';drafts.act=new Set();await load(true);
+async function send(type,payload={}){if(busy)return;busy=true;const originalTeam=type==='plan'?v?.me:null;try{if(SERVER){let r=await fetch(api('/api/action'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:actor,pin,type,year:v.year,...payload})});let res=await r.json();if(!r.ok)throw new Error(res.error||'Actie niet gelukt.');}else{G.apply(offline,actor,{type,...payload},DB);localStorage.setItem('at25_game',JSON.stringify(offline));}drafts.plans={};drafts.do='';drafts.check=null;drafts.reason='';drafts.act=new Set();await load(true);
  if(originalTeam&&originalTeam.id===v?.me?.id&&v.me.plans?.[v.year]){
   for(const path of PATHS){
    if(v.me.levels[path.code]>originalTeam.levels[path.code]){
@@ -1229,7 +1229,7 @@ function resources(t){
  </section>`;
 }
 function navCard(){const title=v.finished?'Het spel is voltooid':v.phase==='PLAN'?'Bepaal jullie ontwikkelstrategie':v.phase==='DO'?'Kies een interventie':v.phase==='CHECK'?'Evalueer het resultaat':'Bepaal jullie verbetermaatregelen';const descr=v.phase==='PLAN'?'Kies uit alle zeven ontwikkelpaden.':'DO'===v.phase?'Lees de situatieanalyse en vergelijk de maatregelen.':v.phase==='CHECK'?'Beoordeel wat de maatregel heeft opgeleverd en wat de oorzaak was.':'Kies verbeteringen die kunnen doorwerken in volgende jaren.';return `<div class="mission"><div class="eyebrow">HUIDIGE OPDRACHT</div><h2>${esc(title)}</h2><p>${esc(descr)}</p><button class="btn primary wide" onclick="jumpToTask()">Ga naar jullie keuze ${icon('arrow',18)}</button></div>`;}
-function eventSpot(t){const e=v.event;if(!e)return '';if(v.phase==='PLAN')return `<div class="event-spot"><div class="eyebrow">VOORBEREIDING</div><div class="event-title"><span class="icon-box">${icon('book',23)}</span><h2>Wat staat jullie te wachten?</h2></div><p>De volgende gebeurtenis wordt vrijgegeven nadat alle teams hun ontwikkelplan hebben ingediend. Kies op basis van de provinciale opgaven en jullie strategie.</p>${navCard()}</div>`;return `<div class="event-spot"><div class="eyebrow">${v.phase==='PLAN'?'VOLGENDE GEBEURTENIS':'ACTUELE GEBEURTENIS'}</div><div class="event-title"><span class="icon-box warn">${icon('alert',23)}</span><h2>${esc(e.title)}</h2></div><p>${esc(e.situation)}</p><div class="detail-list"><div>${icon('map',17)} Jaar ${v.year} van ${v.gameYears||10} · Eén gebeurtenis per jaar</div><div>${icon('info',17)} ${v.phase==='PLAN'?'Nog niet vrijgegeven':'Bespreek de gevolgen voor prestaties, risico’s en kosten'}</div></div>${navCard()}</div>`;}
+function eventSpot(t){const e=v.event;if(!e)return '';if(v.phase==='PLAN')return `<div class="event-spot"><div class="eyebrow">VOORBEREIDING</div><div class="event-title"><span class="icon-box">${icon('book',23)}</span><h2>Wat staat jullie te wachten?</h2></div><p>De volgende gebeurtenis wordt vrijgegeven zodra jullie naar DO gaan. Kies op basis van de provinciale opgaven en jullie strategie.</p>${navCard()}</div>`;return `<div class="event-spot"><div class="eyebrow">${v.phase==='PLAN'?'VOLGENDE GEBEURTENIS':'ACTUELE GEBEURTENIS'}</div><div class="event-title"><span class="icon-box warn">${icon('alert',23)}</span><h2>${esc(e.title)}</h2></div><p>${esc(e.situation)}</p><div class="detail-list"><div>${icon('map',17)} Jaar ${v.year} van ${v.gameYears||10} · Eén gebeurtenis per jaar</div><div>${icon('info',17)} ${v.phase==='PLAN'?'Nog niet vrijgegeven':'Bespreek de gevolgen voor prestaties, risico’s en kosten'}</div></div>${navCard()}</div>`;}
 function tabButton(key,label){return `<button type="button" class="task-tab ${taskPane===key?'active':''}" role="tab" aria-selected="${taskPane===key}" onclick="showTaskPane('${key}')">${esc(label)}</button>`;}
 function tabs(items){return `<nav class="task-tabs" role="tablist" aria-label="Onderdelen van deze spelfase">${items.map(([key,label])=>tabButton(key,label)).join('')}</nav>`;}
 window.showTaskPane=key=>{if(key==='projects'&&taskPane==='paths')planFocus='';taskPane=key;infoPage=0;render();};
@@ -1247,7 +1247,7 @@ function planUI(t){
  const ready=chosen.length<=3&&used<=t.ip&&complete;
  const ipLeft=t.ip-used;
  const planFooterSummary=`${chosen.length}/3 paden · ${ipLeft>=0?ipLeft+' OF over':(-ipLeft)+' OF tekort'}`;
- if(t.plans[v.year])return completed('Ontwikkelplan ingediend','De gekozen projecten zijn toegevoegd aan jullie organisatie. Wacht tot de spelleider Do start.');
+ if(t.plans[v.year])return completed('Ontwikkelplan ingediend','De gekozen projecten zijn toegevoegd aan jullie organisatie.');
  const effects={cost:'Bij passende gebeurtenissen tot € 0,1 mln lagere kosten.',b:'Kan verlies aan bereikbaarheid met 1 punt beperken.',l:'Kan verlies aan leefbaarheid met 1 punt beperken.',v:'Kan verlies aan veiligheid met 1 punt beperken.',info:'Levert aanvullende informatie voor besluitvorming.'};
  const carryOP=t.history?.find(h=>h.year===v.year&&h.stage==='OP')?.carry||0;
  const summary=`<div class="budget-line compact-budget"><span>${icon('coins',16)} <b>${t.ip} OF beschikbaar</b>${carryOP?` · ${carryOP} OF meegenomen`:''}</span><span>${chosen.length}/3 paden · ${used} OF nodig</span></div>`;
@@ -1314,7 +1314,7 @@ function doUI(t){
  if(taskPane==='additional')return phaseStep(steps,doFacts(rest),nextPhaseStep('Kies een maatregel','decision'));
  const selected=saved||drafts.do;
  const options=v.options.every(o=>!o.affordable)||saved==='N'?[...v.options,{key:'N',name:'Noodvariant',affordable:true}]:v.options;
- const body=`${saved?completed('Besluit vastgelegd','De gevolgen verschijnen zodra de spelleider CHECK start.'):'<h3>Kies een maatregel</h3>'}<div class="option-grid compact-options">${options.map(o=>`<label class="option ${selected===o.key?'picked':''} ${!o.affordable&&!saved?'disabled':''}"><input type="radio" name="do" data-board-focus="do-${o.key}" value="${o.key}" onchange="chooseDo('${o.key}')" ${selected===o.key?'checked':''} ${saved||!o.affordable?'disabled':''}><span class="option-letter">${o.key}</span><span><strong>${esc(o.name)}</strong><small>${o.key==='N'?'Geen directe kosten, wel maatschappelijke schade':money(o.expectedCost??o.basePrice)}${o.expectedCost!==undefined&&o.expectedCost+0.001<o.basePrice?' · lagere kosten dankzij ontwikkeling':''}${!o.affordable&&!saved?' · Niet uitvoerbaar':''}</small></span></label>`).join('')}</div>`;
+ const body=`${saved?completed('Besluit vastgelegd','In CHECK zien jullie de gevolgen.'):'<h3>Kies een maatregel</h3>'}<div class="option-grid compact-options">${options.map(o=>`<label class="option ${selected===o.key?'picked':''} ${!o.affordable&&!saved?'disabled':''}"><input type="radio" name="do" data-board-focus="do-${o.key}" value="${o.key}" onchange="chooseDo('${o.key}')" ${selected===o.key?'checked':''} ${saved||!o.affordable?'disabled':''}><span class="option-letter">${o.key}</span><span><strong>${esc(o.name)}</strong><small>${o.key==='N'?'Geen directe kosten, wel maatschappelijke schade':money(o.expectedCost??o.basePrice)}${o.expectedCost!==undefined&&o.expectedCost+0.001<o.basePrice?' · lagere kosten dankzij ontwikkeling':''}${!o.affordable&&!saved?' · Niet uitvoerbaar':''}</small></span></label>`).join('')}</div>`;
  return phaseStep(steps,body,saved?'':phaseFooter('Bevestig besluit','submitDo()',{summary:`Budget ${money(t.reserve)}`,disabled:!selected,submit:true}));
 }
 window.chooseDo=x=>{drafts.do=x;render();};window.submitDo=()=>send('do',{choice:drafts.do});
@@ -1402,10 +1402,11 @@ function taskPanel(t){
  const legacy=v.phase==='PLAN'||v.finished;
  const question={DO:'Wat is er aan de hand en wat doen jullie?',CHECK:'Wat is er gebeurd en wat concluderen jullie?',ACT:'Wat willen jullie verbeteren voor de volgende keer?'}[v.phase];
  const title=v.phase==='DO'&&v.event?.title?v.event.title:question;
- const ready=v.selfStatus==='gereed'?'Voltooid, wacht op spelleider':'';
+ const nextPhase=v.teamPaced&&!v.finished&&v.selfStatus==='gereed'?({PLAN:'DO',DO:'CHECK',CHECK:'ACT'})[v.phase]:null;
+ const ready=v.selfStatus==='gereed'?(nextPhase?'Keuze vastgelegd':'Voltooid, wacht op spelleider'):'';
  const heading=legacy?`<div class="task-top"><span class="pill">${v.phase} · Jaar ${v.year}</span>${ready?`<strong>${ready}</strong>`:''}</div>`:`<header class="phase-header"><h2>${esc(title)}</h2>${title!==question?`<p>${esc(question)}</p>`:''}${ready?`<p class="phase-ready">${ready}</p>`:''}</header>`;
  const content=v.finished?finalPanel():v.phase==='PLAN'?planUI(t):v.phase==='DO'?doUI(t):v.phase==='CHECK'?checkUI(t):actUI(t);
- return `<section class="task task-fixed${legacy?'':' phase-panel'}" id="task" data-taskkey="${v.year}-${v.event?.id||0}-${v.phase}">${heading}${content}</section>`;
+ return `<section class="task task-fixed${legacy?'':' phase-panel'}" id="task" data-taskkey="${v.year}-${v.event?.id||0}-${v.phase}">${heading}${content}${nextPhase?`<button class="btn primary wide" onclick="teamStep()">Naar ${nextPhase} →</button>`:''}</section>`;
 }
 function finalTeamLogo(team){
  const id=Number(team.id);
@@ -1421,6 +1422,13 @@ function leaderPage(title,body){
 function leaderTable(headers,rows,label,rowTeams=[]){
  return `<div class="guide-scroll" tabindex="0" aria-label="${label}"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((cells,rowIndex)=>`<tr>${cells.map((cell,i)=>i?`<td>${esc(cell)}</td>`:`<th scope="row">${rowTeams[rowIndex]?finalTeamLogo(rowTeams[rowIndex]):''}${esc(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
+window.teamStep=()=>send('teamStep',{phase:v.phase,year:v.year});
+window.yearStep=()=>{
+ const active=v.teams.filter(t=>t.participating);
+ const omitted=v.teams.filter(t=>!t.participating);
+ if(omitted.length&&!confirm('Het volgende jaar starten zonder '+omitted.map(t=>t.name).join(', ')+'?'))return;
+ send('yearStep',{year:v.year,teamIds:active.map(t=>t.id)});
+};
 function guideLive(){
  const waiting=v.teams.filter(t=>t.ready!=='gereed'),ready=v.teams.length-waiting.length;
  const initial=v.year===1&&v.phase==='PLAN'&&(!SERVER||v.selectParticipants===true);
@@ -1430,8 +1438,11 @@ function guideLive(){
  const action={PLAN:'Ontwikkelplan',DO:'Besluit',CHECK:'Conclusie',ACT:'Verbeterkeuze'}[v.phase];
  const table=leaderTable(['Team','Status','Actie'],v.teams.map(t=>[t.name,t.ready==='gereed'?'Gereed':'Open',action+(t.ready==='gereed'?' vastgelegd':' nog vastleggen')]),'Teamstatus');
  const status=initial?'Deelnemers bij start: '+ready:ready+' van '+v.teams.length+' teams gereed';
- return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls"><strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b>${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div></section>
- <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${table}</section><section class="guide-card"><h2>Actuele gebeurtenis</h2>${v.event?`<h3>${esc(v.event.title)}</h3><p>${esc(v.event.situation)}</p>${v.event.secret?`<details><summary>Verborgen werkelijkheid</summary><p>${esc(v.event.secret)}</p></details>`:''}`:'Nog geen gebeurtenis beschikbaar.'}</section></div>
+ const active=v.teams.filter(t=>t.participating);
+ const done=active.filter(t=>t.phase==='ACT'&&t.ready==='gereed');
+ const teamTable=v.teamPaced?leaderTable(['Team','Fase','Status'],v.teams.map(t=>[t.name,t.participating?t.phase:'—',!t.participating?'Nog geen ontwikkelplan':t.ready!=='gereed'?'Keuze open':t.phase==='ACT'?'Jaar afgerond':'Keuze vastgelegd']),'Teamstatus'):table;
+ return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls">${v.teamPaced?`<strong>Jaar ${v.year} van ${v.gameYears}</strong><b>${done.length} van ${active.length} deelnemende teams klaar met ACT</b><div><button class="btn primary" ${done.length&&done.length===active.length?'':'disabled'} onclick="yearStep()">${last?'Rond het spel af':'Start jaar '+(v.year+1)}</button> ${!v.finished&&(v.year>1||active.some(t=>t.phase!=='PLAN'))?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}</div>`:`<strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b>${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div>`}</section>
+ <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${teamTable}</section><section class="guide-card"><h2>Actuele gebeurtenis</h2>${v.event?`<h3>${esc(v.event.title)}</h3><p>${esc(v.event.situation)}</p>${v.event.secret?`<details><summary>Verborgen werkelijkheid</summary><p>${esc(v.event.secret)}</p></details>`:''}`:'Nog geen gebeurtenis beschikbaar.'}</section></div>
  <section class="guide-card"><details><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
  <section class="guide-card"><h2>Laatste activiteiten</h2>${v.feed.slice(0,3).map(x=>`<p>${esc(x.message)}</p>`).join('')}<button class="small-btn" onclick="setView('history')">Bekijk spelverloop</button></section>`);
 }
