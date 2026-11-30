@@ -1924,6 +1924,606 @@ function leaderPage(title,body){
 function leaderTable(headers,rows,label){
  return `<div class="guide-scroll" tabindex="0" aria-label="${label}"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(cells=>`<tr>${cells.map((cell,i)=>i?`<td>${esc(cell)}</td>`:`<th scope="row">${esc(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
+const caseGuide={
+  "1": {
+    "title": "Onverwachte brugstoring",
+    "situation": "Een beweegbare brug valt tijdens de ochtendspits uit.",
+    "cause": "Versleten hydraulische componenten veroorzaken de storing.",
+    "best": "B",
+    "reason": "Inspectie wijst uit welke hydraulische onderdelen versleten zijn. Zo herstel je de bediening zonder meteen alle componenten te vervangen.",
+    "options": {
+      "A": {
+        "name": "Noodreparatie",
+        "check": "De reparatie herstelde de bediening. De eerdere meldingen geven aanleiding ook de andere hydraulische onderdelen te inspecteren.",
+        "checkWhy": "De brug werkte weer, maar bij de nacontrole bleek naast het gerepareerde onderdeel nog slijtage aanwezig. De kosten van vervanging zijn niet vergeleken.",
+        "act": "Hydraulisch lek definitief herstellen",
+        "actWhy": "Vervang de versleten afdichtingen die na de noodreparatie nog kwetsbaar zijn.",
+        "af": 3,
+        "cost": 0.48
+      },
+      "B": {
+        "name": "Inspectie en gericht herstel",
+        "check": "De hydrauliek verklaart de storing. De eerste test ondersteunt het herstel, terwijl de opvolging van eerdere signalen aandacht vraagt.",
+        "checkWhy": "De inspectie lokaliseerde de slijtage en de bediening werkte bij de test. Het logboek laat zien dat eerdere signalen zonder inspectie bleven.",
+        "act": "Functietest hydraulische installatie",
+        "actWhy": "Beoordeel het gerichte herstel met een belastings- en bedieningstest.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Preventieve componentvervanging",
+        "check": "De vervanging heeft slijtage op meerdere plekken aangepakt. Het inspectieschema kan die slijtage bij volgende controles nog missen.",
+        "checkWhy": "Meerdere onderdelen waren versleten. De test zegt iets over deze brug na vervanging. De ontbrekende slijtagecontrole vraagt apart aandacht.",
+        "act": "Oplevercontrole componentvervanging",
+        "actWhy": "Controleer of de preventief vervangen onderdelen ook onder belasting goed functioneren.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "2": {
+    "title": "Onvolledige assetregistratie",
+    "situation": "Wegobjecten ontbreken in de onderhoudsplanning.",
+    "cause": "15% van de weggegevens is onvolledig of verouderd.",
+    "best": "B",
+    "reason": "Een gerichte audit vindt de weggegevens die de onderhoudsplanning vertekenen. Een volledige inventarisatie kost meer en is vooral zinvol bij bredere twijfel.",
+    "options": {
+      "A": {
+        "name": "Planning ongewijzigd",
+        "check": "De lijst kan werk te vroeg én te laat plannen. Controleer uitgevoerde werkzaamheden en recente schade vóór de volgende planningsronde.",
+        "checkWhy": "Bij het ene wegvak ontbrak uitgevoerd onderhoud, bij het andere was de conditie verouderd. Een andere weging verhelpt die twee bronfouten niet.",
+        "act": "Ontbrekende weggegevens alsnog registreren",
+        "actWhy": "Controleer de objecten die ontbreken en corrigeer de registratie vóór herprogrammering.",
+        "af": 3,
+        "cost": 0.48
+      },
+      "B": {
+        "name": "Gerichte data-audit",
+        "check": "De correcties helpen waar een werkbon beschikbaar is. Voor een wegvak zonder actuele meting blijft de positie voorlopig.",
+        "checkWhy": "Werkbonnen verklaarden enkele verschuivingen. Voor andere vakken vond de audit geen actuele bron waarmee de rangorde te controleren was.",
+        "act": "Auditbevindingen verwerken in planning",
+        "actWhy": "Werk de prioriteiten bij met de vastgestelde verschillen uit de gerichte audit.",
+        "af": 2,
+        "cost": 0.15
+      },
+      "C": {
+        "name": "Volledige inventarisatie",
+        "check": "De gebruikte gegevens verklaarden een deel van de verkeerde volgorde. Spreek af hoe nieuw werk en schade worden geregistreerd.",
+        "checkWhy": "De regels bleven gelijk, terwijl zowel dubbeltellingen als ontbrekende onderhoudsbeurten werden gecorrigeerd. Daarna veranderde de volgorde.",
+        "act": "Volledigheidstoets op bijgewerkte inventaris",
+        "actWhy": "Controleer de vernieuwde inventaris op ontbrekende objecten en vervallen gegevens.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "3": {
+    "title": "Bewoners eisen veiligere fietsroutes",
+    "situation": "Bewoners van Windhaven melden onveilige fietsconflicten.",
+    "cause": "Er is breed draagvlak voor een gecombineerde maatregel; ondernemersbelangen verschillen.",
+    "best": "B",
+    "reason": "Pak de onveilige oversteken eerst aan. Een integrale herinrichting levert meer op voor de leefomgeving, maar vraagt meer budget en veroorzaakt extra hinder.",
+    "options": {
+      "A": {
+        "name": "Alleen communicatie",
+        "check": "Dezelfde oversteekplaatsen blijven aandacht vragen. Onderzoek daar welke ingreep fietsers eerder zichtbaar maakt.",
+        "checkWhy": "De schouw bevestigde een zichtprobleem op de gemelde plekken. Welke fysieke ingreep daar het beste werkt, is nog niet beproefd.",
+        "act": "Onveilige fietsoversteek fysiek aanpassen",
+        "actWhy": "Breng na de beperkte communicatieactie alsnog een zichtbare snelheids- en oversteekvoorziening aan.",
+        "af": 3,
+        "cost": 0.63
+      },
+      "B": {
+        "name": "Gerichte veiligheidsmaatregelen",
+        "check": "De aangepaste kruispunten laten een gunstig eerste resultaat zien. Controleer of dat aanhoudt en onderzoek de overige oversteken apart.",
+        "checkWhy": "Op de aangepaste plekken verbeterde het zicht en werden minder conflicten gezien. Er is geen meting die aantoont dat conflicten naar elders verhuisden.",
+        "act": "Verkeersveiligheid na gerichte maatregel meten",
+        "actWhy": "Controleer of de conflictpunten en snelheden op de fietsroute werkelijk dalen.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Integrale herinrichting",
+        "check": "De gescheiden rijlijnen werken bij de eerste schouw zoals bedoeld. Volg of het voordeel bij ander verkeersaanbod aanhoudt.",
+        "checkWhy": "De schouw laat concreet zien waar verkeersstromen elkaar niet meer kruisen. De duur van de winst en de verhouding tot de hinder zijn nog niet gemeten.",
+        "act": "Hinder bij herinrichting beperken",
+        "actWhy": "Plan de resterende werkzaamheden en tijdelijke fietsroute samen met bewoners.",
+        "af": 2,
+        "cost": 0.2
+      }
+    }
+  },
+  "4": {
+    "title": "Nieuwe logistieke ontwikkeling",
+    "situation": "Een distributiecentrum zorgt voor extra vrachtverkeer.",
+    "cause": "Verkeersgroei is aanzienlijk; logistieke afspraken zijn mogelijk.",
+    "best": "C",
+    "reason": "Afspraken over routes en levertijden pakken de groei van het vrachtverkeer bij de bron aan.",
+    "options": {
+      "A": {
+        "name": "Afwachten",
+        "check": "De structurele groei van vrachtverkeer en de spreiding van ritten verklaren de veranderde verkeersdruk. Afspraken met bedrijven pakken die bron aan.",
+        "checkWhy": "De verkeersstromen zijn niet anders ingericht en er zijn geen afspraken met bedrijven gemaakt.",
+        "act": "Vrachtroute bij bedrijventerrein bijsturen",
+        "actWhy": "Maak tijdelijke afspraken over rijroutes en venstertijden om blijvende hinder terug te dringen.",
+        "af": 3,
+        "cost": 0.37
+      },
+      "B": {
+        "name": "Verkeersmaatregelen",
+        "check": "De structurele groei van vrachtverkeer en de spreiding van ritten verklaren de veranderde verkeersdruk. Afspraken met bedrijven pakken die bron aan.",
+        "checkWhy": "Verkeersmaatregelen verbeteren de afwikkeling op specifieke kruispunten.",
+        "act": "Effect verkeersmaatregelen nazoeken",
+        "actWhy": "Controleer de feitelijke reistijd en geluidhinder bij de gewijzigde routering.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Afspraken met bedrijven en gemeenten",
+        "check": "De structurele groei van vrachtverkeer en de spreiding van ritten verklaren de veranderde verkeersdruk. Afspraken met bedrijven pakken die bron aan.",
+        "checkWhy": "Met bedrijven zijn afspraken over spreiding en routering van vrachtverkeer gemaakt.",
+        "act": "Logistieke afspraken met bedrijven vastleggen",
+        "actWhy": "Borg de overeengekomen routes en levermomenten met de vervoerders.",
+        "af": 2,
+        "cost": 0.12
+      }
+    }
+  },
+  "5": {
+    "title": "Vertrek van technische specialisten",
+    "situation": "Twee ervaren technische medewerkers vertrekken.",
+    "cause": "Essentiele onderhoudskennis is niet vastgelegd.",
+    "best": "B",
+    "reason": "Koppel vertrekkende specialisten aan opvolgers, zodat hun praktijkkennis beschikbaar blijft voor onderhoud.",
+    "options": {
+      "A": {
+        "name": "Externe inhuur",
+        "check": "De analyse toont kennisafhankelijkheid van enkele personen. Een structurele aanpak vraagt overdracht en vastlegging van werkwijzen.",
+        "checkWhy": "Externe inhuur vangt het directe capaciteitstekort op.",
+        "act": "Vertrekkende specialistkennis alsnog vastleggen",
+        "actWhy": "Maak van de meest storingsgevoelige installaties bruikbare overdrachtsdossiers.",
+        "af": 3,
+        "cost": 0.32
+      },
+      "B": {
+        "name": "Kennisoverdracht en opleiding",
+        "check": "De analyse toont kennisafhankelijkheid van enkele personen. Een structurele aanpak vraagt overdracht en vastlegging van werkwijzen.",
+        "checkWhy": "Er zijn overdrachtsgesprekken gevoerd en belangrijke onderhoudsinstructies vastgelegd.",
+        "act": "Kennisoverdracht praktisch toetsen",
+        "actWhy": "Laat opvolgers onderhoudstaken uitvoeren met begeleiding en evalueer afwijkingen.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Processen standaardiseren",
+        "check": "De analyse toont kennisafhankelijkheid van enkele personen. Een structurele aanpak vraagt overdracht en vastlegging van werkwijzen.",
+        "checkWhy": "Taken, overdrachtsmomenten en werkinstructies zijn gestandaardiseerd.",
+        "act": "Standaardwerkwijze bij overdracht toetsen",
+        "actWhy": "Controleer of de nieuwe instructies ook door vervangers toepasbaar zijn.",
+        "af": 2,
+        "cost": 0.1
+      }
+    }
+  },
+  "6": {
+    "title": "Onderhoudscontract loopt vast",
+    "situation": "Een onderhoudsaannemer haalt de afgesproken prestaties niet.",
+    "cause": "Onduidelijke prestatieafspraken en gebrekkige contractsturing veroorzaken het probleem.",
+    "best": "B",
+    "reason": "Maak met de aannemer concrete afspraken over prestatie en opvolging. Een boete verduidelijkt de prestatie-eisen niet.",
+    "options": {
+      "A": {
+        "name": "Contractuele boete",
+        "check": "De boete heeft het verschil over openstaande meldingen niet opgelost. Maak eerst afspraken over afsluiten en bijsturen.",
+        "checkWhy": "Partijen hanteren verschillende definities en niemand heeft de opvolging toegewezen gekregen. Uit de lijst blijkt niet hoeveel werk feitelijk klaar is.",
+        "act": "Contractachterstand gezamenlijk herstellen",
+        "actWhy": "Maak met de aannemer een toetsbare herstelplanning en herstel de slechtst bediende objecten.",
+        "af": 3,
+        "cost": 0.32
+      },
+      "B": {
+        "name": "Gezamenlijk verbeterplan",
+        "check": "Het gezamenlijke overzicht maakte achterstanden eerder zichtbaar. Kijk de komende termijnen of afgesproken herstel ook wordt uitgevoerd.",
+        "checkWhy": "Bij de eerste controle zijn concrete acties ingepland. De uitvoering en de prestaties over meerdere termijnen moeten nog blijken.",
+        "act": "Resultaat gezamenlijk verbeterplan controleren",
+        "actWhy": "Controleer de geleverde onderhoudsprestaties op basis van concrete afspraken.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Opnieuw aanbesteden",
+        "check": "De overdracht legt een probleem met lijsten en regie bloot. Beoordeel de nieuwe uitvoerder zodra de werkafspraken in gebruik zijn.",
+        "checkWhy": "De nieuwe uitvoerder kreeg verschillende lijsten. Zonder gedeelde voortgangsafspraken kun je de prestaties van de nieuwe uitvoerder nog niet beoordelen.",
+        "act": "Overdracht naar opvolgende aannemer begeleiden",
+        "actWhy": "Beperk achterstanden en risico’s in de periode rond de heraanbesteding.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "7": {
+    "title": "Brug De Zeepoort",
+    "situation": "Brug De Zeepoort heeft steeds vaker storingen.",
+    "cause": "Hydrauliek verouderd; hoofdconstructie kan nog circa twintig jaar mee.",
+    "best": "B",
+    "reason": "Renovatie pakt de verouderde hydrauliek aan en benut de resterende levensduur van de hoofdconstructie.",
+    "options": {
+      "A": {
+        "name": "Storingen blijven herstellen",
+        "check": "De brug werkt weer, maar de slijtage naast de reparatie maakt een vergelijking van doorrepareren en renoveren zinvol.",
+        "checkWhy": "Er is aanvullende hydraulische slijtage gevonden. De constructie vraagt geen spoedingreep en de meerjarige kosten van de alternatieven zijn nog onbekend.",
+        "act": "Hydraulische installatie Zeepoort duurzaam herstellen",
+        "actWhy": "Pak de nog versleten componenten aan die bij het incidentele herstel niet zijn vervangen.",
+        "af": 3,
+        "cost": 0.58
+      },
+      "B": {
+        "name": "Gerichte renovatie",
+        "check": "De eerste bedieningstests ondersteunen renovatie van de hydrauliek met behoud van de constructie. Volg storingen en kosten over meerdere jaren.",
+        "checkWhy": "De inspectie en bedieningstests ondersteunen de technische keuze. Ze meten geen levensduurkosten en testen evenmin hoe losse reparaties zouden presteren.",
+        "act": "Renovatie Zeepoort gericht nacontroleren",
+        "actWhy": "Voer een belastingstest en functionele inspectie van de hydrauliek uit.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Volledige vervanging",
+        "check": "De nieuwe brug functioneert. De resterende gebruiksjaren van de oude constructie horen wel thuis in de vergelijking met renovatie.",
+        "checkWhy": "De hydrauliek was versleten en de oude constructie had nog gebruiksjaren. Uit de oplevering volgt geen sluitende vergelijking van kosten of betrouwbaarheid.",
+        "act": "Hinder door vervanging sneller afbouwen",
+        "actWhy": "Verbeter de tijdelijke ontsluiting voor hulpdiensten en openbaar vervoer.",
+        "af": 2,
+        "cost": 0.2
+      }
+    }
+  },
+  "8": {
+    "title": "Veiligheidsrisico bij viaduct",
+    "situation": "Een inspecteur meldt scheurvorming in een viaduct.",
+    "cause": "Draagkracht verminderd; zwaar verkeer geeft verhoogd risico.",
+    "best": "B",
+    "reason": "Een tijdelijke gewichtsbeperking verkleint het acute risico en houdt licht verkeer mogelijk. Bij onvoldoende zekerheid over de veiligheid past afsluiting.",
+    "options": {
+      "A": {
+        "name": "Geen directe maatregel",
+        "check": "De doorgang bleef beschikbaar. Dat verkeer kon doorrijden zegt weinig over de veiligheidsmarge bij zware belasting.",
+        "checkWhy": "Er is geen beperking of versterking uitgevoerd. Uit een periode zonder incident volgt geen aangetoonde draagkracht.",
+        "act": "Zwaar verkeer direct van viaduct weren",
+        "actWhy": "Voer een gewichtsbeperking en controle in. De draagkracht blijft onzeker; het constructieve risico blijft open.",
+        "af": 2,
+        "cost": 0.35
+      },
+      "B": {
+        "name": "Gewichtsbeperking en onderzoek",
+        "check": "De beperking beheerst het acute risico. Gebruik het draagkrachtonderzoek om te bepalen onder welke belasting heropening verantwoord is.",
+        "checkWhy": "De beperking verlaagde de belasting. Het viaduct is nog niet versterkt en de omrijhinder alleen geeft geen kostenvergelijking.",
+        "act": "Constructief onderzoek na gewichtsbeperking afronden",
+        "actWhy": "Bepaal aan de hand van extra metingen welk herstel van het viaduct nodig is.",
+        "af": 2,
+        "cost": 0.15
+      },
+      "C": {
+        "name": "Afsluiting en versterking",
+        "check": "De versterking herstelde de veiligheidsmarge. De extra zekerheid en de omrijhinder horen beide in de evaluatie.",
+        "checkWhy": "De uitkomst laat het effect van de uitgevoerde versterking zien. De prestatie van de andere opties is hier niet gemeten.",
+        "act": "Oplevering versterkt viaduct veilig vrijgeven",
+        "actWhy": "Controleer de versterking voordat de volledige verkeersbelasting terugkeert.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "9": {
+    "title": "Extreme neerslag",
+    "situation": "Zware regen veroorzaakt wateroverlast op wegen.",
+    "cause": "Verstopte afwatering en beperkte klimaatadaptatie versterken de schade.",
+    "best": "B",
+    "reason": "Vergroot eerst de afvoercapaciteit op de knelpunten. Een bredere herinrichting is verdedigbaar als ook waterberging en leefbaarheid zwaar wegen.",
+    "options": {
+      "A": {
+        "name": "Noodpompen en reparaties",
+        "check": "Het pompen herstelde de doorgang. Onderzoek afvoer én berging om te bepalen waar een volgende bui weer problemen geeft.",
+        "checkWhy": "Na het pompen bleven twee knelpunten zichtbaar. De schouw bepaalde niet hoeveel elk knelpunt tijdens deze bui bijdroeg.",
+        "act": "Geblokkeerde afwatering structureel vrijmaken",
+        "actWhy": "Pak de verstoppingen en zwakke afvoerpunten aan die het pompen niet oplost.",
+        "af": 3,
+        "cost": 0.37
+      },
+      "B": {
+        "name": "Afwatering verbeteren",
+        "check": "Reiniging hielp op de aangepakte plekken. Het laagste wegdeel kan bij een zwaardere bui nog steeds vollopen.",
+        "checkWhy": "De afvoer verbeterde plaatselijk. Het laagste wegdeel heeft nog dezelfde bergingsruimte en het gedrag bij zware buien is niet vastgesteld.",
+        "act": "Afvoercapaciteit na onderhoud opnieuw toetsen",
+        "actWhy": "Controleer bij relevante neerslag of de aangepaste afwatering het water afvoert.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Klimaatadaptieve herinrichting",
+        "check": "De afvoer en berging werken samen bij de opleverproef. Volg bij zware buien hoeveel water alsnog op de weg komt.",
+        "checkWhy": "Water bereikte de berging via de afvoer. De proef bepaalde noch de restkans bij zware buien, noch het afzonderlijke aandeel van beide ingrepen.",
+        "act": "Waterberging na herinrichting monitoren",
+        "actWhy": "Toets of de aangelegde berging en groenvoorzieningen daadwerkelijk functioneren.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "10": {
+    "title": "Hittestress en bomensterfte",
+    "situation": "Droogte veroorzaakt bomensterfte langs wegen en fietspaden.",
+    "cause": "Een deel van de boomsoorten is niet toekomstbestendig.",
+    "best": "B",
+    "reason": "Vervang kwetsbare bomen door soorten die beter tegen hitte kunnen. Daarmee verklein je de kans op herhaalde uitval.",
+    "options": {
+      "A": {
+        "name": "Zelfde soorten herplanten",
+        "check": "De uitval volgt vooral standplaats- en soortgevoeligheid voor droogte. Klimaatbestendige herplant en betere standplaatsen pakken dit aan.",
+        "checkWhy": "Uitgevallen bomen zijn vervangen door dezelfde soorten.",
+        "act": "Kwetsbare aanplant alsnog klimaatbestendig vervangen",
+        "actWhy": "Vervang de meest droogtegevoelige bomen door soorten die passen bij de standplaats.",
+        "af": 3,
+        "cost": 0.48
+      },
+      "B": {
+        "name": "Klimaatbestendige soorten",
+        "check": "De uitval volgt vooral standplaats- en soortgevoeligheid voor droogte. Klimaatbestendige herplant en betere standplaatsen pakken dit aan.",
+        "checkWhy": "Op kwetsbare locaties zijn klimaatbestendigere boomsoorten gekozen.",
+        "act": "Groei van nieuwe boomsoorten controleren",
+        "actWhy": "Volg aanslag en droogteschade bij de gekozen klimaatbestendige soorten.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Gebiedsgerichte groenstrategie",
+        "check": "De uitval volgt vooral standplaats- en soortgevoeligheid voor droogte. Klimaatbestendige herplant en betere standplaatsen pakken dit aan.",
+        "checkWhy": "Boomsoorten, standplaatsen en waterberging zijn in samenhang opnieuw ontworpen.",
+        "act": "Groenmaatregelen met waterbeheer afstemmen",
+        "actWhy": "Controleer de samenhang tussen nieuwe aanplant, bodem en waterbeschikbaarheid.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "11": {
+    "title": "Dashboard geeft verkeerde cijfers",
+    "situation": "Het dashboard meldt betere wegconditie dan inspecteurs waarnemen.",
+    "cause": "Een datakoppeling sluit inspectieresultaten uit.",
+    "best": "B",
+    "reason": "Herstel de ontbrekende koppeling zodat inspectieresultaten weer meetellen in de cijfers.",
+    "options": {
+      "A": {
+        "name": "Dashboard blijven gebruiken",
+        "check": "De ontbrekende regels ontstaan bij de overdracht. Vergelijk bron en dashboard voordat je op basis van het dashboard onderhoud uitstelt.",
+        "checkWhy": "Dezelfde inspecties zijn teruggevonden in de bron en ontbreken na overdracht. De vergelijking toetste geen representativiteit of inhoudelijke juistheid van inspecties.",
+        "act": "Ontbrekende inspecties opnemen in het dashboard",
+        "actWhy": "Herstel de uitgesloten gegevensstroom en controleer de afwijkende managementrapportage.",
+        "af": 3,
+        "cost": 0.48
+      },
+      "B": {
+        "name": "Datakoppeling herstellen",
+        "check": "Het herstel verklaart het verschil in de gecontroleerde regels. Gebruik een bronvergelijking om latere uitval van gegevens op te merken.",
+        "checkWhy": "De regels verschenen toen de koppeling werd hersteld, bij dezelfde criteria. Dat toetst de overdracht voor deze vergelijking.",
+        "act": "Nieuwe datakoppeling steekproefsgewijs valideren",
+        "actWhy": "Vergelijk de aangepaste rapportages met de bronregistraties en inspectieverslagen.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Informatieketen herinrichten",
+        "check": "De vernieuwde overdracht geeft de gecontroleerde objecten vollediger weer. Herhaal de vergelijking bij wijzigingen in de gegevensstroom.",
+        "checkWhy": "Al geregistreerde inspecties werden weer zichtbaar zonder wijziging van normen. De vergelijking onderzocht de volledigheid, niet de ontwikkeling van de conditie.",
+        "act": "Dataketen na herinrichting proefondervindelijk testen",
+        "actWhy": "Voer een acceptatiecontrole uit voordat de nieuwe rapportage wordt gebruikt.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "12": {
+    "title": "Aanbod voorspellend onderhoud",
+    "situation": "Een leverancier biedt storingsvoorspelling voor VRI’s aan.",
+    "cause": "Techniek werkt mits historische data en werkprocessen voldoende zijn.",
+    "best": "B",
+    "reason": "Met een beperkte pilot kun je de voorspellingen toetsen voordat je geld vastlegt voor een volledige uitrol.",
+    "options": {
+      "A": {
+        "name": "Niet investeren",
+        "check": "De onvolledige werkbonnen bemoeilijken toetsing. Met deze aanpak is de bruikbaarheid van waarschuwingen nog een open vraag.",
+        "checkWhy": "Er zijn geen waarschuwingen beproefd. De werkbonnen laten een beperking in de toetsing zien en geven geen gemeten baten of mislukkingen van het systeem.",
+        "act": "Beperkte pilot met betrouwbare VRI-data starten",
+        "actWhy": "Test voorspellend onderhoud eerst op een beheersbaar aantal geschikte verkeerslichten.",
+        "af": 2,
+        "cost": 0.3
+      },
+      "B": {
+        "name": "Beperkte pilot",
+        "check": "Test de opvolging en tel ook gemiste storingen voordat jullie besluiten tot bredere inzet.",
+        "checkWhy": "Sommige signalen waren controleerbaar, andere vroegen vergeefs tijd en één bleef liggen. Gemiste storingen en netto tijdwinst zijn nog niet gemeten.",
+        "act": "Pilotresultaten toetsen op betrouwbaarheid",
+        "actWhy": "Controleer foutmeldingen, voorspellingskwaliteit en werkelijke uitvoerbaarheid.",
+        "af": 2,
+        "cost": 0.12
+      },
+      "C": {
+        "name": "Volledige implementatie",
+        "check": "Beoordeel per objectgroep of signalen worden opgevolgd en hoeveel tijd dat netto kost. De uitrol zelf geeft daarover geen uitsluitsel.",
+        "checkWhy": "Opvolging maakt een waarschuwing bruikbaar voor het werk. Betrouwbaarheid en tijdwinst moeten nog per objectgroep worden gemeten.",
+        "act": "Systeemimplementatie in werkproces herstellen",
+        "actWhy": "Herstel storende datakoppelingen en taakafspraken; sluit een eventueel implementatierisico.",
+        "af": 2,
+        "cost": 0.3
+      }
+    }
+  },
+  "13": {
+    "title": "Nieuwe bestuurlijke prioriteiten",
+    "situation": "Nieuw bestuur wil meer verkeersveiligheid en minder uitbreiding.",
+    "cause": "Lopende projecten kunnen deels worden aangepast.",
+    "best": "B",
+    "reason": "Pas lopende projecten gericht aan. Zo krijgen nieuwe prioriteiten ruimte en blijft bruikbaar voorbereidingswerk behouden.",
+    "options": {
+      "A": {
+        "name": "Bestaande programma handhaven",
+        "check": "De gewijzigde bestuurlijke prioriteiten hebben gevolgen voor de programmering. De evaluatie laat zien welke projecten kunnen worden aangepast.",
+        "checkWhy": "Het bestaande programma is ongewijzigd doorgezet.",
+        "act": "Veiligheidsprojecten alsnog herprioriteren",
+        "actWhy": "Pas het programma aan op de gewijzigde bestuurlijke veiligheidsdoelen.",
+        "af": 3,
+        "cost": 0.58
+      },
+      "B": {
+        "name": "Gedeeltelijk herprioriteren",
+        "check": "De gewijzigde bestuurlijke prioriteiten hebben gevolgen voor de programmering. De evaluatie laat zien welke projecten kunnen worden aangepast.",
+        "checkWhy": "Projecten met de grootste veiligheidsbijdrage zijn naar voren gehaald.",
+        "act": "Bijgestuurd programma toetsen aan uitvoerbaarheid",
+        "actWhy": "Verifieer of de gewijzigde projectvolgorde haalbaar is met beschikbare capaciteit.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Volledig herprogrammeren",
+        "check": "De gewijzigde bestuurlijke prioriteiten hebben gevolgen voor de programmering. De evaluatie laat zien welke projecten kunnen worden aangepast.",
+        "checkWhy": "Het programma is breed herzien en budgetten zijn opnieuw verdeeld.",
+        "act": "Hinder van volledige herprogrammering begrenzen",
+        "actWhy": "Stem de gewijzigde uitvoeringskalender af met wegbeheerders en omgeving.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  },
+  "14": {
+    "title": "Bezuiniging beheer en onderhoud",
+    "situation": "De provincie moet €1 mln besparen.",
+    "cause": "Generieke korting veroorzaakt disproportionele risico’s.",
+    "best": "B",
+    "reason": "Ontzie onderhoud met grote gevolgen voor veiligheid en bereikbaarheid. Zo bereik je een besparing met minder gevolgschade.",
+    "options": {
+      "A": {
+        "name": "Generiek bezuinigen",
+        "check": "De risicoanalyse toont verschillen tussen assets. Een gelijke korting vergroot schade waar de veiligheids- en prestatierisico’s hoog zijn.",
+        "checkWhy": "De korting is gelijkmatig over alle beheeractiviteiten verdeeld.",
+        "act": "Risicovolle objecten uitzonderen van generieke korting",
+        "actWhy": "Herstel financiering van de hoogste veiligheidsrisico’s en pas de korting gericht aan.",
+        "af": 3,
+        "cost": 0.68
+      },
+      "B": {
+        "name": "Risicogestuurd prioriteren",
+        "check": "De risicoanalyse toont verschillen tussen assets. Een gelijke korting vergroot schade waar de veiligheids- en prestatierisico’s hoog zijn.",
+        "checkWhy": "Onderhoud aan risicovolle objecten is zoveel mogelijk ontzien en andere ingrepen zijn uitgesteld.",
+        "act": "Risicogerichte besparingen controleren",
+        "actWhy": "Toets of de gekozen korting geen nieuw hoog veiligheidsrisico veroorzaakt.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Processen en contracten optimaliseren",
+        "check": "De risicoanalyse toont verschillen tussen assets. Een gelijke korting vergroot schade waar de veiligheids- en prestatierisico’s hoog zijn.",
+        "checkWhy": "Er is ingezet op slimmer organiseren van werk, processen en contracten.",
+        "act": "Procesbesparing in uitvoering controleren",
+        "actWhy": "Controleer of afspraken over efficiënter werken realistisch worden nageleefd.",
+        "af": 2,
+        "cost": 0.1
+      }
+    }
+  },
+  "15": {
+    "title": "Samengestelde infrastructuurcrisis",
+    "situation": "Storm veroorzaakt schade aan wegen, brug en VRI’s.",
+    "cause": "Gebrekkige coördinatie vergroot de schade.",
+    "best": "C",
+    "reason": "Stem inzet, omleidingen en prioriteiten af met de crisispartners. Centrale coördinatie binnen de eigen organisatie is een goedkoper alternatief bij een krap budget.",
+    "options": {
+      "A": {
+        "name": "Incidenten afzonderlijk aanpakken",
+        "check": "De dubbele inzet wijst op gebrekkige prioritering tussen incidenten. Breng de inzet in beeld vóór je extra ploegen aanvraagt.",
+        "checkWhy": "Er waren twee ploegen op één plek terwijl een urgentere verbinding wachtte. Dat toont een verdelingsprobleem. Een absoluut capaciteitstekort is daarmee nog niet vastgesteld.",
+        "act": "Crisiscoördinatie alsnog centraal organiseren",
+        "actWhy": "Breng meldkamer, aannemers en wegbeheer bijeen om het resterende herstel te coördineren.",
+        "af": 3,
+        "cost": 0.37
+      },
+      "B": {
+        "name": "Centrale crisiscoördinatie",
+        "check": "Het gezamenlijke overzicht hielp een ploeg vrij te maken. Voor herstel met externe beheerders blijven inzetafspraken nodig.",
+        "checkWhy": "De eigen ploeg kon aantoonbaar anders worden ingezet. De externe inzet hing nog af van bevestiging door de beheerder.",
+        "act": "Verkeersafwikkeling na centrale crisissturing toetsen",
+        "actWhy": "Controleer of de centrale aansturing de zwaarst getroffen routes herstelt.",
+        "af": 2,
+        "cost": 0.1
+      },
+      "C": {
+        "name": "Integrale crisisaanpak met partners",
+        "check": "Het overleg maakte conflicten in de inzet zichtbaar. Toets ook wie bij een wijziging beslist en de ploegen informeert.",
+        "checkWhy": "Partners zagen waar werkzaamheden elkaar hinderden. Een vrij aanrijpad bepaalt nog niet wie voorrang krijgt bij schaarse inzet.",
+        "act": "Afspraken met crisispartners concretiseren",
+        "actWhy": "Leg overdracht, aanspreekpunten en herstelprioriteiten na gezamenlijke inzet vast.",
+        "af": 2,
+        "cost": 0.12
+      }
+    }
+  },
+  "16": {
+    "title": "Maatschappelijke koppelkans",
+    "situation": "Gemeente wil wegonderhoud combineren met fietsroute, waterberging en groen.",
+    "cause": "Integrale samenwerking levert waarde, maar vraagt afstemming.",
+    "best": "C",
+    "reason": "Combineer onderhoud, fietsveiligheid, water en groen als de gemeente meedoet. Zonder afspraken over uitvoering en beheer ligt een kleinere combinatie meer voor de hand.",
+    "options": {
+      "A": {
+        "name": "Alleen regulier onderhoud",
+        "check": "De afbakening maakt later extra straatwerk nodig. Onderzoek de planning met de gemeente voordat je een volgende combinatie inboekt.",
+        "checkWhy": "Voor de fietsaansluiting is extra werk nodig. Voor water en groen stonden planning en uitvoerbaarheid nog niet vast.",
+        "act": "Gezamenlijke gebiedsmaatregel alsnog opnemen",
+        "actWhy": "Voeg fietsveiligheid en waterafvoer gericht toe aan de gewone onderhoudsmaatregel.",
+        "af": 3,
+        "cost": 0.48
+      },
+      "B": {
+        "name": "Onderhoud en fietsveiligheid",
+        "check": "Het combineren bespaarde een tweede afsluiting voor de fietsaansluiting. Meet na ingebruikname wat er met het fietsgebruik gebeurt.",
+        "checkWhy": "De straat hoefde voor de aansluiting één keer open. Het routegebruik moet nog worden gemeten en water en groen vielen buiten de opdracht.",
+        "act": "Water en groen alsnog combineren met fietsproject",
+        "actWhy": "Gebruik de uitgevoerde fietsingreep om ook waterberging en groen te verbeteren.",
+        "af": 2,
+        "cost": 0.3
+      },
+      "C": {
+        "name": "Integrale gebiedsontwikkeling",
+        "check": "Het ontwerp maakt gezamenlijke uitvoering mogelijk. Beoordeel financiering en toekomstig beheer aan de hand van de gemaakte afspraken.",
+        "checkWhy": "Het ontwerp toont welke functies samen passen. Uitvoering, financiële bijdragen en beheer zijn afzonderlijk te bevestigen.",
+        "act": "Gezamenlijke oplevering met gemeente organiseren",
+        "actWhy": "Controleer of fietsroute, waterberging en groenmaatregelen samen functioneren.",
+        "af": 2,
+        "cost": 0.15
+      }
+    }
+  }
+};
+function leaderCaseData(){return caseGuide;}
+window.chooseGuideTeam=id=>{dashboardTeam=Number(id);render();};
+window.chooseGuideYear=year=>{dashboardYear=Number(year);render();};
+function guideEventCard(){
+ const year=dashboardYear>0&&dashboardYear<=v.year?dashboardYear:v.year;
+ const id=v.eventSequence?.[year-1]||(year===v.year?v.event?.id:null);
+ const team=(v.fullTeams||[]).find(t=>t.id===dashboardTeam)||v.fullTeams?.[0];
+ const record=team?.events?.[id];
+ const cases=leaderCaseData();
+ const item=cases?.[id];
+ const title=year===v.year?'Actuele gebeurtenis':'Gebeurtenis';
+ if(!item)return `<h2>${title} · Jaar ${year}</h2><p>${esc(year===v.year?v.event?.situation||'':record?.eventTitle||'')}</p>`;
+ const choice=record?.choice||item.best;
+ const branch=item.options[choice];
+ const heading=record?.choice?`Na de keuze van ${esc(team.name)}`:'Bij het DO-advies';
+ return `<h2>${title} · Jaar ${year}</h2><h3>${esc(item.title)}</h3><p>${esc(item.situation)}</p>
+ <p><strong>Oorzaak</strong><br>${esc(item.cause)}</p>
+ <p><strong>DO · ${item.best} · ${esc(item.options[item.best].name)}</strong><br>${esc(item.reason)}</p>
+ ${branch?`<h3>${heading} · ${esc(choice)} · ${esc(branch.name)}</h3>
+ <p><strong>CHECK · Best onderbouwde conclusie</strong><br>${esc(branch.check)} ${esc(branch.checkWhy)}</p>
+ <p><strong>ACT · ${esc(branch.act)}</strong><br>${esc(branch.actWhy)} <small>(${branch.af} AF · ${euros(branch.cost)})</small></p>`:'<p>Het team koos de noodmaatregel. Bespreek bij CHECK de feitelijke uitkomst en bij ACT welke verbetering nog betaalbaar is.</p>'}`;
+}
 function guideLive(){
  const waiting=v.teams.filter(t=>t.ready!=='gereed'),ready=v.teams.length-waiting.length;
  const initial=v.year===1&&v.phase==='PLAN'&&(!SERVER||v.selectParticipants===true);
@@ -1934,7 +2534,8 @@ function guideLive(){
  const table=leaderTable(['Team','Status','Actie'],v.teams.map(t=>[t.name,t.ready==='gereed'?'Gereed':'Open',action+(t.ready==='gereed'?' vastgelegd':' nog vastleggen')]),'Teamstatus');
  const status=initial?'Deelnemers bij start: '+ready:ready+' van '+v.teams.length+' teams gereed';
  return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls"><strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b>${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div></section>
- <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${table}</section><section class="guide-card"><h2>Actuele gebeurtenis</h2>${v.event?`<h3>${esc(v.event.title)}</h3><p>${esc(v.event.situation)}</p>${v.event.secret?`<details><summary>Verborgen werkelijkheid</summary><p>${esc(v.event.secret)}</p></details>`:''}`:'Nog geen gebeurtenis beschikbaar.'}</section></div>
+ <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${table}</section><section class="guide-card">${guideEventCard()}</section></div>
+ ${teamYearDashboard()}
  <section class="guide-card"><details><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
  <section class="guide-card"><h2>Laatste activiteiten</h2>${v.feed.slice(0,3).map(x=>`<p>${esc(x.message)}</p>`).join('')}<button class="small-btn" onclick="setView('history')">Bekijk spelverloop</button></section>`);
 }
@@ -1979,14 +2580,14 @@ function teamYearDashboard(){
  const choice=event.choice==='N'?'Noodmaatregel':event.choiceLabel||DB.besluitopties?.find(x=>x.gebeurtenis_id===id&&x.keuze===event.choice)?.omschrijving;
  row('DO',event.choice?[event.choice,choice].filter(Boolean).join(' · '):'Besluit nog open',result?.delta,Number.isFinite(result?.cost)?-result.cost:null,result?(result.triggeredPriorRisks||[]).map(x=>`Inclusief risico uit jaar ${x.year}: ${x.label}`).join(' · '):event.choice?'Effect volgt bij CHECK':'');
  row('CHECK',event.answer===undefined?'Conclusie nog open':event.conclusion||`Conclusie vastgelegd (${event.answer===0?'best onderbouwd':'minder goed onderbouwd'})`,event.answer===undefined?null:zero,event.answer===undefined?null:0,event.answer===undefined?'':(event.answer===0?'Best onderbouwde conclusie':'Minder goed onderbouwde conclusie')+(event.bonusVP?' · +1 AF':''));
- row('ACT',event.act?(act?.labels?.join(' · ')||(event.act.length?event.act.join(', '):'Verder zonder verbetering')):'Verbeterkeuze nog open',event.actImpact?.delta,Number.isFinite(event.actCost)?-event.actCost:null,act?`${act.vp} AF besteed`:'');
- if(annual){
+ row('ACT',event.act?(act?.labels?.join(' · ')||(event.act.length?event.act.join(', '):'Verder zonder verbetering')):'Verbeterkeuze nog open',event.actImpact?.delta,Number.isFinite(event.actCost)?-event.actCost:null,[act?`${act.vp} AF besteed`:'',...(event.actImpact?.futureMeasures||[]).map(name=>'Werkt door in volgende gebeurtenissen: '+name)].filter(Boolean).join(' · '));
+ if(annual&&!annual.partial){
   const actual={};
   for(const k of ['b','l','v'])if(Number.isFinite(result?.post?.[k])&&Number.isFinite(event.actImpact?.delta?.[k]))actual[k]=annual[k]-result.post[k]-event.actImpact.delta[k];
   row('Jaarafsluiting','Jaarlijkse achteruitgang na bescherming',actual,0);
- }else row('Jaarafsluiting','Jaar nog niet afgerond',null,null);
+ }else row('Jaarafsluiting',annual?.partial?'Tussenstand bij eerder afronden':'Jaar nog niet afgerond',null,null);
  const title=event.eventTitle||DB.gebeurtenissen?.find(x=>x.id===id)?.titel||(year===v.year?v.event?.title:'');
- return `<section class="task team-decisions"><h2>Keuzes en gevolgen</h2><div class="decision-filters"><label>Team <select onchange="dashboardTeam=Number(this.value);render()">${select(teams.map(t=>[t.id,t.name]),team.id)}</select></label><label>Speljaar <select onchange="dashboardYear=Number(this.value);render()">${select([[0,'Huidig jaar'],...Array.from({length:v.year},(_,i)=>[i+1,'Jaar '+(i+1)])],dashboardYear<=v.year?dashboardYear:0)}</select></label></div><h3>Jaar ${year}${title?' · '+esc(title):''}</h3><div class="decision-scroll"><table><thead><tr><th>Fase</th><th>Teamkeuze</th><th>Bereikbaarheid</th><th>Leefbaarheid</th><th>Veiligheid</th><th>Reserve (€)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><small>Getallen tonen de verandering per fase. Een punt betekent dat het effect nog niet beschikbaar is.</small></section>`;
+ return `<section class="task team-decisions"><h2>Keuzes en gevolgen</h2><div class="decision-filters"><label>Team <select onchange="chooseGuideTeam(this.value)">${select(teams.map(t=>[t.id,t.name]),team.id)}</select></label><label>Speljaar <select onchange="chooseGuideYear(this.value)">${select([[0,'Huidig jaar'],...Array.from({length:v.year},(_,i)=>[i+1,'Jaar '+(i+1)])],dashboardYear<=v.year?dashboardYear:0)}</select></label></div><h3>Jaar ${year}${title?' · '+esc(title):''}</h3><div class="decision-scroll"><table><thead><tr><th>Fase</th><th>Teamkeuze</th><th>Bereikbaarheid</th><th>Leefbaarheid</th><th>Veiligheid</th><th>Reserve (€)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><small>Getallen tonen de verandering per fase. Een punt betekent dat het effect nog niet beschikbaar is.</small></section>`;
 }
 window.finishSession=()=>{
  if(actor!=='leider'||v.finished||busy)return;

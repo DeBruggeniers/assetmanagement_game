@@ -1439,6 +1439,37 @@ window.yearStep=()=>{
  if(omitted.length&&!confirm('Het volgende jaar starten zonder '+omitted.map(t=>t.name).join(', ')+'?'))return;
  send('yearStep',{year:v.year,teamIds:active.map(t=>t.id)});
 };
+let caseGuide, loadingCaseGuide=false;
+function leaderCaseData(){
+ if(!caseGuide&&!loadingCaseGuide){
+  loadingCaseGuide=true;
+  fetch('../assets/spelleider-gebeurtenissen.json').then(r=>{
+   if(!r.ok)throw Error();return r.json();
+  }).then(data=>{caseGuide=data;if(actor==='leider')render();}).catch(()=>{loadingCaseGuide=false;});
+ }
+ return caseGuide;
+}
+window.chooseGuideTeam=id=>{dashboardTeam=Number(id);render();};
+window.chooseGuideYear=year=>{dashboardYear=Number(year);render();};
+function guideEventCard(){
+ const year=dashboardYear>0&&dashboardYear<=v.year?dashboardYear:v.year;
+ const id=v.eventSequence?.[year-1]||(year===v.year?v.event?.id:null);
+ const team=(v.fullTeams||[]).find(t=>t.id===dashboardTeam)||v.fullTeams?.[0];
+ const record=team?.events?.[id];
+ const cases=leaderCaseData();
+ const item=cases?.[id];
+ const title=year===v.year?'Actuele gebeurtenis':'Gebeurtenis';
+ if(!item)return `<h2>${title} · Jaar ${year}</h2><p>${esc(year===v.year?v.event?.situation||'':record?.eventTitle||'')}</p>`;
+ const choice=record?.choice||item.best;
+ const branch=item.options[choice];
+ const heading=record?.choice?`Na de keuze van ${esc(team.name)}`:'Bij het DO-advies';
+ return `<h2>${title} · Jaar ${year}</h2><h3>${esc(item.title)}</h3><p>${esc(item.situation)}</p>
+ <p><strong>Oorzaak</strong><br>${esc(item.cause)}</p>
+ <p><strong>DO · ${item.best} · ${esc(item.options[item.best].name)}</strong><br>${esc(item.reason)}</p>
+ ${branch?`<h3>${heading} · ${esc(choice)} · ${esc(branch.name)}</h3>
+ <p><strong>CHECK · Best onderbouwde conclusie</strong><br>${esc(branch.check)} ${esc(branch.checkWhy)}</p>
+ <p><strong>ACT · ${esc(branch.act)}</strong><br>${esc(branch.actWhy)} <small>(${branch.af} AF · ${euros(branch.cost)})</small></p>`:'<p>Het team koos de noodmaatregel. Bespreek bij CHECK de feitelijke uitkomst en bij ACT welke verbetering nog betaalbaar is.</p>'}`;
+}
 function guideLive(){
  const waiting=v.teams.filter(t=>t.ready!=='gereed'),ready=v.teams.length-waiting.length;
  const initial=v.year===1&&v.phase==='PLAN'&&(!SERVER||v.selectParticipants===true);
@@ -1452,7 +1483,8 @@ function guideLive(){
  const done=active.filter(t=>t.phase==='ACT'&&t.ready==='gereed');
  const teamTable=v.teamPaced?leaderTable(['Team','Fase','Status'],v.teams.map(t=>[t.name,t.participating?t.phase:'—',!t.participating?'Nog geen ontwikkelplan':t.ready!=='gereed'?'Keuze open':t.phase==='ACT'?'Jaar afgerond':'Keuze vastgelegd']),'Teamstatus'):table;
  return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls">${v.teamPaced?`<strong>Jaar ${v.year} van ${v.gameYears}</strong><b>${done.length} van ${active.length} deelnemende teams klaar met ACT</b><div><button class="btn primary" ${done.length&&done.length===active.length?'':'disabled'} onclick="yearStep()">${last?'Rond het spel af':'Start jaar '+(v.year+1)}</button> ${!v.finished&&(v.year>1||active.some(t=>t.phase!=='PLAN'))?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}</div>`:`<strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b>${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div>`}</section>
- <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${teamTable}</section><section class="guide-card"><h2>Actuele gebeurtenis</h2>${v.event?`<h3>${esc(v.event.title)}</h3><p>${esc(v.event.situation)}</p>${v.event.secret?`<details><summary>Verborgen werkelijkheid</summary><p>${esc(v.event.secret)}</p></details>`:''}`:'Nog geen gebeurtenis beschikbaar.'}</section></div>
+ <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${teamTable}</section><section class="guide-card">${guideEventCard()}</section></div>
+ ${teamYearDashboard()}
  <section class="guide-card"><details><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
  <section class="guide-card"><h2>Laatste activiteiten</h2>${v.feed.slice(0,3).map(x=>`<p>${esc(x.message)}</p>`).join('')}<button class="small-btn" onclick="setView('history')">Bekijk spelverloop</button></section>`);
 }
@@ -1497,14 +1529,14 @@ function teamYearDashboard(){
  const choice=event.choice==='N'?'Noodmaatregel':event.choiceLabel||DB.besluitopties?.find(x=>x.gebeurtenis_id===id&&x.keuze===event.choice)?.omschrijving;
  row('DO',event.choice?[event.choice,choice].filter(Boolean).join(' · '):'Besluit nog open',result?.delta,Number.isFinite(result?.cost)?-result.cost:null,result?(result.triggeredPriorRisks||[]).map(x=>`Inclusief risico uit jaar ${x.year}: ${x.label}`).join(' · '):event.choice?'Effect volgt bij CHECK':'');
  row('CHECK',event.answer===undefined?'Conclusie nog open':event.conclusion||`Conclusie vastgelegd (${event.answer===0?'best onderbouwd':'minder goed onderbouwd'})`,event.answer===undefined?null:zero,event.answer===undefined?null:0,event.answer===undefined?'':(event.answer===0?'Best onderbouwde conclusie':'Minder goed onderbouwde conclusie')+(event.bonusVP?' · +1 AF':''));
- row('ACT',event.act?(act?.labels?.join(' · ')||(event.act.length?event.act.join(', '):'Verder zonder verbetering')):'Verbeterkeuze nog open',event.actImpact?.delta,Number.isFinite(event.actCost)?-event.actCost:null,act?`${act.vp} AF besteed`:'');
- if(annual){
+ row('ACT',event.act?(act?.labels?.join(' · ')||(event.act.length?event.act.join(', '):'Verder zonder verbetering')):'Verbeterkeuze nog open',event.actImpact?.delta,Number.isFinite(event.actCost)?-event.actCost:null,[act?`${act.vp} AF besteed`:'',...(event.actImpact?.futureMeasures||[]).map(name=>'Werkt door in volgende gebeurtenissen: '+name)].filter(Boolean).join(' · '));
+ if(annual&&!annual.partial){
   const actual={};
   for(const k of ['b','l','v'])if(Number.isFinite(result?.post?.[k])&&Number.isFinite(event.actImpact?.delta?.[k]))actual[k]=annual[k]-result.post[k]-event.actImpact.delta[k];
   row('Jaarafsluiting','Jaarlijkse achteruitgang na bescherming',actual,0);
- }else row('Jaarafsluiting','Jaar nog niet afgerond',null,null);
+ }else row('Jaarafsluiting',annual?.partial?'Tussenstand bij eerder afronden':'Jaar nog niet afgerond',null,null);
  const title=event.eventTitle||DB.gebeurtenissen?.find(x=>x.id===id)?.titel||(year===v.year?v.event?.title:'');
- return `<section class="task team-decisions"><h2>Keuzes en gevolgen</h2><div class="decision-filters"><label>Team <select onchange="dashboardTeam=Number(this.value);render()">${select(teams.map(t=>[t.id,t.name]),team.id)}</select></label><label>Speljaar <select onchange="dashboardYear=Number(this.value);render()">${select([[0,'Huidig jaar'],...Array.from({length:v.year},(_,i)=>[i+1,'Jaar '+(i+1)])],dashboardYear<=v.year?dashboardYear:0)}</select></label></div><h3>Jaar ${year}${title?' · '+esc(title):''}</h3><div class="decision-scroll"><table><thead><tr><th>Fase</th><th>Teamkeuze</th><th>Bereikbaarheid</th><th>Leefbaarheid</th><th>Veiligheid</th><th>Budget (€)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><small>Getallen tonen de verandering per fase. Een punt betekent dat het effect nog niet beschikbaar is.</small></section>`;
+ return `<section class="task team-decisions"><h2>Keuzes en gevolgen</h2><div class="decision-filters"><label>Team <select onchange="chooseGuideTeam(this.value)">${select(teams.map(t=>[t.id,t.name]),team.id)}</select></label><label>Speljaar <select onchange="chooseGuideYear(this.value)">${select([[0,'Huidig jaar'],...Array.from({length:v.year},(_,i)=>[i+1,'Jaar '+(i+1)])],dashboardYear<=v.year?dashboardYear:0)}</select></label></div><h3>Jaar ${year}${title?' · '+esc(title):''}</h3><div class="decision-scroll"><table><thead><tr><th>Fase</th><th>Teamkeuze</th><th>Bereikbaarheid</th><th>Leefbaarheid</th><th>Veiligheid</th><th>Budget (€)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><small>Getallen tonen de verandering per fase. Een punt betekent dat het effect nog niet beschikbaar is.</small></section>`;
 }
 window.finishSession=()=>{
  if(actor!=='leider'||v.finished||busy)return;
