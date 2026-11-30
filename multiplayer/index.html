@@ -720,6 +720,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .phase-panel .task-pane-content>*{flex-shrink:0}
 .phase-panel h3{margin:0;font-size:.91rem;color:#143447;line-height:1.3}
 .phase-panel .phase-situation{line-height:1.4;color:#284c61}
+.phase-panel p.do-event-summary{margin:8px 0 12px;padding:10px 12px;border-left:4px solid #e5a009;border-radius:4px;background:#fff0be;color:#153449;font-size:1.05rem;font-weight:700;line-height:1.4;overflow-wrap:break-word}
 .phase-panel .do-facts h3{margin:4px 0 0}
 .phase-panel .earned-fact{border-left:3px solid #528ca5}
 .phase-panel .phase-footer{justify-content:flex-end;flex-wrap:wrap;gap:6px}
@@ -1318,7 +1319,7 @@ function doUI(t){
  const main=brief.primary||[],rest=brief.additional||[];
  const steps=[['information','Gebeurtenis'],...(rest.length?[['additional','Extra informatie']]:[]),['decision','Besluit']];
  if(taskPane==='information'){
-  return phaseStep(steps,`<p class="phase-situation">${esc(v.event.situation)}</p>${doFacts(main)}`,
+  return phaseStep(steps,`<p class="phase-situation do-event-summary">${esc(v.event.situation)}</p>${doFacts(main)}`,
    rest.length?nextPhaseStep('Bekijk extra informatie','additional'):nextPhaseStep('Kies een maatregel','decision'));
  }
  if(taskPane==='additional')return phaseStep(steps,doFacts(rest),nextPhaseStep('Kies een maatregel','decision'));
