@@ -854,6 +854,10 @@ async function send(type,payload={}){if(busy)return;busy=true;const originalTeam
  }
  toast(actionMessage(type));}catch(e){toast(e.message,true);}finally{busy=false;}}
 function actionMessage(t){return ({plan:'Ontwikkelplan vastgelegd.',do:'Interventie vastgelegd.',check:'Evaluatie vastgelegd.',act:'Verbeterprogramma vastgelegd.',next:'Volgende spelfase gestart.',reset:'Nieuw spel gestart.',rename:'Teamnaam bijgewerkt.'})[t]||'Opgeslagen.';}
+window.fillTeamCode=function(role){
+ const code=/^team([1-4])$/.exec(role);
+ document.getElementById('pin').value=code?'MT'+code[1]:'';
+};
 function renderLogin(){
  document.getElementById('bar').innerHTML='';
  document.getElementById('app').innerHTML=`<main class="game-start">
@@ -865,11 +869,11 @@ function renderLogin(){
    </div>
   </div>
   <form class="game-start__panel" aria-labelledby="game-start-title" onsubmit="event.preventDefault();login()">
-   <fieldset class="team-picker"><legend id="game-start-title">Kies je team</legend><div id="role">${teamRoleOptions()}</div></fieldset>
+   <fieldset class="team-picker"><legend id="game-start-title">Kies je team</legend><div id="role" onchange="fillTeamCode(event.target.value)">${teamRoleOptions()}</div></fieldset>
    <label for="pin">Toegangscode</label>
    <input id="pin" autocapitalize="characters" autocomplete="one-time-code" placeholder="Vul je toegangscode in" required>
    <button type="submit">Naar het spel ${icon('arrow',24)}</button>
-   <p class="game-start__help">Vraag de toegangscode aan de spelleider.</p>
+   <p class="game-start__help">Kies je team om de toegangscode in te vullen.</p>
   </form>
  </main>`;
 }
