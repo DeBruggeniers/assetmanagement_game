@@ -267,6 +267,17 @@
 @keyframes event-zoom{from{width:100%;height:100%;left:0;top:0}}
 @media(min-width:921px){
  .board-team .team-main-row.event-reading{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}
+ .event-reading .focus-map{align-self:stretch;display:flex;min-height:0}
+ .event-reading .focus-map .world{display:flex;flex-direction:column;flex:1;min-width:0}
+ .event-reading .event-camera{flex:1;min-height:210px;aspect-ratio:auto;container-type:size}
+ .board-team .event-reading .event-camera .world-image{
+  --scene-width:max(125cqw,200cqh);
+  width:var(--scene-width);height:calc(var(--scene-width) * .5625);
+  left:clamp(calc(100cqw - var(--scene-width)),calc(50cqw - var(--scene-width) * var(--event-x)),0px);
+  top:clamp(calc(100cqh - var(--scene-width) * .5625),calc(50cqh - var(--scene-width) * .5625 * var(--event-y)),0px);
+ }
+ .board-team .event-reading .task-pane-content{padding-inline:clamp(8px,2vw,32px)}
+ .board-team .event-reading .task-pane-content>*{max-width:84ch;width:100%;margin-inline:auto;box-sizing:border-box}
  .board-team .team-main-row.camera-moving{transition:grid-template-columns 650ms ease-in-out}
 }
 .board-team .event-reading .focus-action :is(.task-pane-content p,.task-pane-content li,.compact-options label,.compact-options label span){font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.45}
@@ -292,6 +303,8 @@ function updateEventCamera(map){
  const viewport=document.createElement('div');
  viewport.className='event-camera';
  const offset=p=>Math.max(-70,Math.min(0,50-1.7*p))+'%';
+ viewport.style.setProperty('--event-x',zone.x/100);
+ viewport.style.setProperty('--event-y',zone.y/100);
  viewport.style.setProperty('--camera-left',offset(zone.x));
  viewport.style.setProperty('--camera-top',offset(zone.y));
  map.before(viewport);
