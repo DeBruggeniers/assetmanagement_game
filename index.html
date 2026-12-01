@@ -379,7 +379,7 @@
 @media(min-width:851px) and (max-width:1180px){.score-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.score-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.rank-stat-row>strong{font-size:1.06rem}.rank-stat-row>span{font-size:.76rem}}
-button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;cursor:pointer}button.maturity-row:is(:hover,:focus-visible){outline:2px solid #35829c;outline-offset:-2px}.theme-project-dialog{width:min(390px,90vw);padding:20px;border:1px solid #b9cdd5;border-radius:10px;color:#153349}.theme-project-dialog h2{margin:0}.theme-project-dialog li{margin:7px 0}.theme-project-dialog::backdrop{background:#102e414d}.year-scene{display:block;width:100%;max-width:600px;height:auto;max-height:32vh;object-fit:contain;margin:0 auto 12px;border-radius:8px}.year-scene[hidden]{display:none}#year-start{max-width:min(92vw,540px);max-height:90vh;overflow:auto}.year-balances{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.year-balances div{flex:1 1 110px;padding:8px 10px;background:#f0f5f6;border-radius:6px}.year-balances dt{font-size:.84rem}.year-balances dd{margin:3px 0 0;font-size:1.1rem;font-weight:700}</style><script src="./assets/map-motion.js" defer></script>
+button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;cursor:pointer}button.maturity-row:is(:hover,:focus-visible){outline:2px solid #35829c;outline-offset:-2px}.theme-project-dialog{width:min(390px,90vw);padding:20px;border:1px solid #b9cdd5;border-radius:10px;color:#153349}.theme-project-dialog h2{margin:0}.theme-project-dialog li{margin:7px 0}.theme-project-dialog::backdrop{background:#102e414d}.year-scene{display:block;width:100%;max-width:600px;height:auto;max-height:32vh;object-fit:contain;margin:0 auto 12px;border-radius:8px}.year-scene[hidden]{display:none}#year-start{max-width:min(92vw,540px);max-height:90vh;overflow:auto}.year-balances{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.year-balances div{flex:1 1 110px;padding:8px 10px;background:#f0f5f6;border-radius:6px}.year-balances dt{font-size:.84rem}.year-balances dd{margin:3px 0 0;font-size:1.1rem;font-weight:700}.guide-event>header{border-left:5px solid #ec7734;background:#edf5fa;padding:12px 16px}.guide-event h4{margin:.35em 0}.guide-event p{margin:.45em 0}.guide-advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.guide-advice article{background:#f4f7fa;padding:12px;border-radius:8px}.guide-event aside{margin-top:12px;border-top:1px solid #ccd7df}</style><script src="./assets/map-motion.js" defer></script>
 <style>
 .board-team .score-row{margin:0 0 10px}
 .board-team .score-stat{background:#102f45;color:#fff;border-color:#315d73}
@@ -1391,7 +1391,8 @@ function announceNewYear(previous,current){
  dialog.querySelector('p').textContent=current.phase==='PLAN'?'Noordzeeland draait door. Kies in PLAN waarmee jullie dit jaar aan de slag gaan.':'Jullie zijn nu bij '+current.phase+'.';
  if(!dialog.open)dialog.showModal();
 }
-async function load(force=false){try{let next;if(SERVER){if(!pin){renderLogin();return;}let r=await fetch('/api/view?role='+encodeURIComponent(actor)+'&pin='+encodeURIComponent(pin),{cache:'no-store'});if(r.status===401||r.status===403){sessionStorage.removeItem('at9_pin');pin='';renderLogin();return;}if(!r.ok)throw new Error('Kan de spelstatus niet ophalen.');next=await r.json();}else{if(actor!=='leider'&&!offline.teams.some(t=>'team'+t.id===actor)){actor='leider';localStorage.setItem('at9_role',actor);}next=G.clientView(offline,actor,DB);}if(force||next.revision!==lastRev){const scene=String(next.event?.id||0)+'_'+next.phase; if(scene!==lastScene){const current=zones.find(z=>z.events.includes(next.event?.id));if(current&&next.phase!=='PLAN')selectedZone=current.id;lastScene=scene;boardDetailZone='';taskPane='';planFocus='';infoPage=0;}const previous=v;v=next;lastRev=next.revision;render();announceNewYear(previous,next);}}catch(e){if(force)toast(e.message,true);}}
+let loadSequence=0;
+async function load(force=false){const request=++loadSequence;try{let next;if(SERVER){if(!pin){renderLogin();return;}let r=await fetch('/api/view?role='+encodeURIComponent(actor)+'&pin='+encodeURIComponent(pin),{cache:'no-store'});if(request!==loadSequence)return;if(r.status===401||r.status===403){sessionStorage.removeItem('at9_pin');pin='';renderLogin();return;}if(!r.ok)throw new Error('Kan de spelstatus niet ophalen.');next=await r.json();}else{if(actor!=='leider'&&!offline.teams.some(t=>'team'+t.id===actor)){actor='leider';localStorage.setItem('at9_role',actor);}next=G.clientView(offline,actor,DB);}if(request!==loadSequence)return;if(force||next.revision!==lastRev||(actor==='leider'&&JSON.stringify(next)!==JSON.stringify(v))){const scene=String(next.event?.id||0)+'_'+next.phase; if(scene!==lastScene){const current=zones.find(z=>z.events.includes(next.event?.id));if(current&&next.phase!=='PLAN')selectedZone=current.id;lastScene=scene;boardDetailZone='';taskPane='';planFocus='';infoPage=0;}const previous=v;v=next;lastRev=next.revision;render();announceNewYear(previous,next);}}catch(e){if(force)toast(e.message,true);}}
 async function send(type,payload={}){if(busy)return;busy=true;const originalTeam=type==='plan'?v?.me:null;try{if(SERVER){let r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:actor,pin,type,...payload})});let res=await r.json();if(!r.ok)throw new Error(res.error||'Actie niet gelukt.');}else{G.apply(offline,actor,{type,...payload},DB);localStorage.setItem('at25_game',JSON.stringify(offline));}drafts.plans={};drafts.do='';drafts.check=null;drafts.reason='';drafts.act=new Set();await load(true);
  if(originalTeam&&originalTeam.id===v?.me?.id&&v.me.plans?.[v.year]){
   for(const path of PATHS){
@@ -2514,27 +2515,30 @@ function guideEventCard(){
  const item=cases?.[id];
  const title=year===v.year?'Actuele gebeurtenis':'Gebeurtenis';
  if(!item)return `<h2>${title} · Jaar ${year}</h2><p>${esc(year===v.year?v.event?.situation||'':record?.eventTitle||'')}</p>`;
- const choice=record?.choice||item.best;
- const branch=item.options[choice];
- const heading=record?.choice?`Na de keuze van ${esc(team.name)}`:'Bij het DO-advies';
- return `<h2>${title} · Jaar ${year}</h2><h3>${esc(item.title)}</h3><p>${esc(item.situation)}</p>
- <p><strong>Oorzaak</strong><br>${esc(item.cause)}</p>
- <p><strong>DO · ${item.best} · ${esc(item.options[item.best].name)}</strong><br>${esc(item.reason)}</p>
- ${branch?`<h3>${heading} · ${esc(choice)} · ${esc(branch.name)}</h3>
- <p><strong>CHECK · Best onderbouwde conclusie</strong><br>${esc(branch.check)} ${esc(branch.checkWhy)}</p>
- <p><strong>ACT · ${esc(branch.act)}</strong><br>${esc(branch.actWhy)} <small>(${branch.af} AF · ${euros(branch.cost)})</small></p>`:'<p>Het team koos de noodmaatregel. Bespreek bij CHECK de feitelijke uitkomst en bij ACT welke verbetering nog betaalbaar is.</p>'}`;
+ const best=item.options[item.best];
+ const picked=record?.choice;
+ const other=item.options[picked];
+ const advice=(phase,label,why)=>`<article><strong>${phase}</strong><h4>${esc(label)}</h4><p>${esc(why)}</p></article>`;
+ return `<header><small>Gebeurtenis van jaar ${year}</small><h2>${esc(item.title)}</h2><p>${esc(item.situation)}</p></header>
+ <p><strong>Wat veroorzaakt dit?</strong><br>${esc(item.cause)}</p>
+ <h3>Best onderbouwde keuzes</h3><div class="guide-advice">
+ ${advice('DO · Besluit',item.best+' · '+best.name,item.reason)}
+ ${advice('CHECK · Conclusie',best.check,best.checkWhy)}
+ ${advice('ACT · Verbetermaatregel',best.act,best.actWhy+' ('+best.af+' AP · '+euros(best.cost)+')')}</div>
+ ${picked&&picked!==item.best?`<aside><h3>Na de keuze van ${esc(team.name)}</h3><p><strong>DO</strong> · ${esc(other?.name||'Noodmaatregel')}</p>${other?`<p><strong>CHECK</strong> · ${esc(other.check)} ${esc(other.checkWhy)}</p><p><strong>ACT</strong> · ${esc(other.act)} ${esc(other.actWhy)}</p>`:'<p>Bespreek de feitelijke uitkomst en welke verbetering nog betaalbaar is.</p>'}</aside>`:''}`;
+
 }
 function guideLive(){
  const waiting=v.teams.filter(t=>t.ready!=='gereed'),ready=v.teams.length-waiting.length;
  const initial=v.year===1&&v.phase==='PLAN'&&(!SERVER||v.selectParticipants===true);
- const allowed=ready>0&&(initial||waiting.length===0);
+ const allowed=!v.finished&&ready>0&&(initial||waiting.length===0);
  const last=v.year===v.gameYears;
  const next={PLAN:'Start DO',DO:'Start CHECK',CHECK:'Start ACT',ACT:last?'Rond het spel af':'Start jaar '+(v.year+1)}[v.phase];
  const action={PLAN:'Ontwikkelplan',DO:'Besluit',CHECK:'Conclusie',ACT:'Verbeterkeuze'}[v.phase];
  const table=leaderTable(['Team','Status','Actie'],v.teams.map(t=>[t.name,t.ready==='gereed'?'Gereed':'Open',action+(t.ready==='gereed'?' vastgelegd':' nog vastleggen')]),'Teamstatus');
  const status=initial?'Deelnemers bij start: '+ready:ready+' van '+v.teams.length+' teams gereed';
  return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls"><strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b>${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div></section>
- <div class="guide-grid"><section class="guide-card"><h2>Teamstatus</h2>${table}</section><section class="guide-card">${guideEventCard()}</section></div>
+ <section class="guide-card guide-event">${guideEventCard()}</section><section class="guide-card"><h2>Teamstatus</h2>${table}</section>
  ${teamYearDashboard()}
  <section class="guide-card"><details><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
  <section class="guide-card"><h2>Laatste activiteiten</h2>${v.feed.slice(0,3).map(x=>`<p>${esc(x.message)}</p>`).join('')}<button class="small-btn" onclick="setView('history')">Bekijk spelverloop</button></section>`);
@@ -2649,7 +2653,7 @@ function render(){
  const oldTab=oldTask?.querySelector('.task-tab.active')?.textContent;
  const oldTaskTop=oldTask?.scrollTop||0,oldPaneTop=oldPane?.scrollTop||0;
  const focusKey=document.activeElement?.dataset.boardFocus;
- if(actor==='leider'&&v.finished){if(!finishedOpened||view==='game')view='results';finishedOpened=true;}else finishedOpened=false;
+ if(actor==='leider'&&v.finished){if(!finishedOpened)view='results';finishedOpened=true;}else finishedOpened=false;
  header();
  document.getElementById('app').innerHTML=actor==='leider'?(view==='history'?leaderLog():view==='results'?leaderResults():guideLive()):view==='results'?results():view==='history'?history():teamHome();
  const newTask=document.querySelector('.focus-action .task');
@@ -2670,7 +2674,16 @@ function render(){
  positionBoardNote();
  updateRiskCard();
 }
-async function boot(){if(SERVER){try{const c=new AbortController(),timer=setTimeout(()=>c.abort(),1600);const r=await fetch('/api/ping',{signal:c.signal,cache:'no-store'});clearTimeout(timer);const p=r.ok?await r.json():null;if(!p||p.version!==G.VERSION)SERVER=false;}catch(e){SERVER=false;}}await load(true);if(SERVER)setInterval(()=>{if(document.visibilityState==='visible'&&!busy){const focused=document.activeElement;const isInput=focused&&['INPUT','TEXTAREA','SELECT'].includes(focused.tagName);if(!isInput)load(false);}},1800);}
+async function boot(){if(SERVER){try{const c=new AbortController(),timer=setTimeout(()=>c.abort(),1600);const r=await fetch('/api/ping',{signal:c.signal,cache:'no-store'});clearTimeout(timer);const p=r.ok?await r.json():null;if(!p||p.version!==G.VERSION)SERVER=false;}catch(e){SERVER=false;}}await load(true);if(SERVER){let polling=false;
+ async function refreshDashboard(){
+  if(polling||!pin||document.hidden||busy)return;
+  const editing=document.activeElement?.matches(actor==='leider'?'input,textarea':'input,textarea,select');
+  if(editing)return;
+  polling=true;
+  try{await load(false);}finally{polling=false;}
+ }
+ setInterval(refreshDashboard,1200);
+ document.addEventListener('visibilitychange',refreshDashboard);}else window.addEventListener('storage',e=>{if(e.key==='at25_game'&&e.newValue){offline=G.upgradeGame(JSON.parse(e.newValue));load(true);}});}
 boot();
 })();
 </script></body></html>
