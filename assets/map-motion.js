@@ -285,11 +285,13 @@
  .board-team .event-reading .task-pane-content>*{max-width:84ch;width:100%;margin-inline:auto;box-sizing:border-box}
 
 }
+.board-team .focus-action:has([data-taskkey$="-PLAN"]){--task-font-size:14px;--task-line-height:1.25}
+.board-team .focus-action [data-taskkey$="-PLAN"] .path-row{height:auto;min-height:max-content;padding-block:4px}
 .board-team .focus-action,
 .board-team .focus-action :where(*):not(svg,svg *){
  font-family:Inter,Arial,Helvetica,sans-serif!important;
- font-size:16px!important;
- line-height:1.4!important;
+ font-size:var(--task-font-size,16px)!important;
+ line-height:var(--task-line-height,1.4)!important;
 }
 @media(min-width:921px) and (max-width:1200px){.board-team .team-main-row.event-reading{--plan-width:min(216.374cqw,calc(333.333cqw - 300px))}}
 `;
