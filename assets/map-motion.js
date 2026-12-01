@@ -259,11 +259,61 @@
     };
   }
 
+  const cameraStyle=document.createElement('style');
+  cameraStyle.textContent=`
+.event-camera{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:9px 9px 0 0}
+.board-team .event-camera .world-image{position:absolute;width:170%;height:170%;left:var(--camera-left);top:var(--camera-top);border-radius:0}
+.event-camera.entering .world-image{animation:event-zoom 1650ms ease-in-out both;animation-delay:var(--camera-delay)}
+@keyframes event-zoom{from{width:100%;height:100%;left:0;top:0}}
+@media(min-width:921px){
+ .board-team .team-main-row.event-reading{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}
+ .board-team .team-main-row.camera-moving{transition:grid-template-columns 650ms ease-in-out}
+}
+.board-team .event-reading .focus-action :is(.task-pane-content p,.task-pane-content li,.compact-options label,.compact-options label span){font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.45}
+@media(prefers-reduced-motion:reduce){.event-camera.entering .world-image{animation:none}.board-team .team-main-row.camera-moving{transition:none}}
+`;
+  document.head.append(cameraStyle);
+
+let cameraScene='',cameraStart=0,cameraTimer;
+function updateEventCamera(map){
+ clearTimeout(cameraTimer);
+ const marker=map?.querySelector('.pin.board-active');
+ const task=map?.closest('.board-team')?.querySelector('[data-taskkey]');
+ const phase=task?.dataset.taskkey.split('-').pop();
+ const zone=marker&&task&&{x:parseFloat(marker.style.left),y:parseFloat(marker.style.top)};
+ if(!zone){cameraScene='';return;}
+ const row=map.closest('.team-main-row');
+ const key=task.dataset.taskkey.split('-').slice(0,2).join('/');
+ const now=performance.now();
+ if(key!==cameraScene){
+  cameraScene=key;
+  cameraStart=now;
+ }
+ const viewport=document.createElement('div');
+ viewport.className='event-camera';
+ const offset=p=>Math.max(-70,Math.min(0,50-1.7*p))+'%';
+ viewport.style.setProperty('--camera-left',offset(zone.x));
+ viewport.style.setProperty('--camera-top',offset(zone.y));
+ map.before(viewport);
+ viewport.append(map);
+ const elapsed=now-cameraStart;
+ if(phase==='DO'&&elapsed<1650&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  viewport.classList.add('entering');
+  viewport.style.setProperty('--camera-delay',-elapsed+'ms');
+  row.classList.add('camera-moving');
+  viewport.addEventListener('animationend',()=>window.dispatchEvent(new Event('resize')),{once:true});
+  row.addEventListener('transitionend',()=>window.dispatchEvent(new Event('resize')),{once:true});
+  cameraTimer=setTimeout(()=>row.classList.add('event-reading'),1650-elapsed);
+ }else row.classList.add('event-reading');
+ window.dispatchEvent(new Event('resize'));
+}
+
   function sync() {
     const map = app.querySelector('.world-image');
     if (map === currentMap) return;
     dispose();
     currentMap = map;
+    updateEventCamera(map);
     dispose = map ? addMotion(map) : () => {};
   }
 
