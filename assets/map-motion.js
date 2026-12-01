@@ -286,7 +286,10 @@
 
 }
 .board-team .focus-action:has([data-taskkey$="-PLAN"]){--task-font-size:14px;--task-line-height:1.25}
-.board-team .focus-action [data-taskkey$="-PLAN"] .path-row{height:auto;min-height:max-content;padding-block:4px}
+.board-team [data-taskkey$="-PLAN"] .path-list{display:flex;flex-direction:column;gap:6px;min-height:auto;flex:none;padding:3px}
+.board-team [data-taskkey$="-PLAN"] .path-row{flex:none;height:auto;min-height:32px;padding-block:4px}
+.board-team [data-taskkey$="-PLAN"] .path-row>span{display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:2px 10px;flex-wrap:wrap}
+.board-team [data-taskkey$="-PLAN"] .path-row small{white-space:normal;overflow:visible}
 .board-team .focus-action,
 .board-team .focus-action :where(*):not(svg,svg *){
  font-family:Inter,Arial,Helvetica,sans-serif!important;
