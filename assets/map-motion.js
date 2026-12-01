@@ -285,6 +285,17 @@
  .board-team .event-reading .task-pane-content>*{max-width:84ch;width:100%;margin-inline:auto;box-sizing:border-box}
 
 }
+@media(min-width:921px){
+ .board-team .team-main-row:has(.plan-content .focused-projects){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+}
+.board-team .plan-content:has(.focused-projects){display:flex;flex-direction:column;gap:6px}
+.board-team .plan-content:has(.focused-projects)>*{flex:none;margin-block:0}
+.board-team .plan-content:has(.focused-projects) .compact-intro :is(h2,p){display:inline;margin:0}
+.board-team .plan-content:has(.focused-projects) .compact-intro h2{margin-right:.5em}
+.board-team .plan-content:has(.focused-projects) .compact-budget{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;padding:4px 8px}
+.board-team .plan-content .focused-projects{display:grid;gap:5px}
+.board-team .plan-content .project-choice{padding:6px 8px!important}
+.board-team .plan-content .project-choice>span{gap:2px}
 .board-team .focus-action:has([data-taskkey$="-PLAN"]){--task-font-size:14px;--task-line-height:1.25}
 .board-team [data-taskkey$="-PLAN"] .path-list{display:flex;flex-direction:column;gap:6px;min-height:auto;flex:none;padding:3px}
 .board-team [data-taskkey$="-PLAN"] .path-row{flex:none;height:auto;min-height:32px;padding-block:4px}
