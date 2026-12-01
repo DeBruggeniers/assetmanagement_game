@@ -285,7 +285,12 @@
  .board-team .event-reading .task-pane-content>*{max-width:84ch;width:100%;margin-inline:auto;box-sizing:border-box}
 
 }
-.board-team .event-reading .focus-action :is(.task-pane-content p,.task-pane-content li,.compact-options label,.compact-options label span){font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.45}
+.board-team .focus-action,
+.board-team .focus-action :where(*):not(svg,svg *){
+ font-family:Inter,Arial,Helvetica,sans-serif!important;
+ font-size:16px!important;
+ line-height:1.4!important;
+}
 @media(min-width:921px) and (max-width:1200px){.board-team .team-main-row.event-reading{--plan-width:min(216.374cqw,calc(333.333cqw - 300px))}}
 `;
   document.head.append(cameraStyle);
