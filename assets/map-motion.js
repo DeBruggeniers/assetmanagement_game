@@ -270,22 +270,23 @@
 @media(min-width:921px){
  .board-team .team-main-row.event-reading{
   grid-template-columns:minmax(0,3fr) minmax(0,7fr);
-  --plan-width:min(calc((100cqw - 12px) * .679487),calc(100cqw - 332px))
+  --plan-width:min(226.496cqw,calc(333.333cqw - 320px))
  }
  .event-reading .focus-map{align-self:stretch;display:flex;min-height:0}
  .event-reading .focus-map .world{display:flex;flex-direction:column;flex:1;min-width:0}
- .event-reading .event-camera{flex:1;min-height:210px;max-height:calc(var(--plan-width) * .5625);aspect-ratio:auto}
+ .event-reading .event-camera{flex:1;min-height:210px;container-type:size;aspect-ratio:auto}
  .board-team .event-reading .event-camera .world-image{
-  width:var(--plan-width);height:calc(var(--plan-width) * .5625);
-  left:clamp(calc(100% - var(--plan-width)),calc(50% - var(--plan-width) * var(--event-x)),0px);
-  top:clamp(calc(100% - var(--plan-width) * .5625),calc(50% - var(--plan-width) * .5625 * var(--event-y)),0px)
+  --scene-width:max(var(--plan-width),calc(100cqh * 16 / 9));
+  width:var(--scene-width);height:calc(var(--scene-width) * .5625);
+  left:clamp(calc(100% - var(--scene-width)),calc(50% - var(--scene-width) * var(--event-x)),0px);
+  top:clamp(calc(100% - var(--scene-width) * .5625),calc(50% - var(--scene-width) * .5625 * var(--event-y)),0px)
  }
  .board-team .event-reading .task-pane-content{padding-inline:clamp(8px,2vw,32px)}
  .board-team .event-reading .task-pane-content>*{max-width:84ch;width:100%;margin-inline:auto;box-sizing:border-box}
 
 }
 .board-team .event-reading .focus-action :is(.task-pane-content p,.task-pane-content li,.compact-options label,.compact-options label span){font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.45}
-@media(min-width:921px) and (max-width:1200px){.board-team .team-main-row.event-reading{--plan-width:min(calc((100cqw - 12px) * .649123),calc(100cqw - 312px))}}
+@media(min-width:921px) and (max-width:1200px){.board-team .team-main-row.event-reading{--plan-width:min(216.374cqw,calc(333.333cqw - 300px))}}
 `;
   document.head.append(cameraStyle);
 
