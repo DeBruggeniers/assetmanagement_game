@@ -4,6 +4,18 @@
   const app = document.getElementById('app');
   if (!app) return;
 
+  const teamLayout = document.createElement('style');
+  teamLayout.textContent = `
+    @media (min-width: 921px) {
+      .board-team .team-main-row:has(.focus-action :is(
+        [data-taskkey$="-DO"], [data-taskkey$="-CHECK"], [data-taskkey$="-ACT"]
+      )) {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+      }
+    }
+  `;
+  document.head.append(teamLayout);
+
   const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
   const mapWidth = 1672;
   const mapHeight = 941;
@@ -259,57 +271,11 @@
     };
   }
 
-  const cameraStyle=document.createElement('style');
-  cameraStyle.textContent=`
-.event-reading{container-type:inline-size}
-.event-camera{position:relative;overflow:hidden;border-radius:9px 9px 0 0;aspect-ratio:2.4}
-.board-team .event-camera .world-image{
- position:absolute;width:100%;height:auto;aspect-ratio:16/9;border-radius:0;
- left:0;top:clamp(calc(100% - 56.25cqw),calc(50% - 56.25cqw * var(--event-y)),0px)
-}
-@media(min-width:921px){
- .board-team .team-main-row.event-reading{
-  grid-template-columns:minmax(0,3fr) minmax(0,7fr);
-  --plan-width:min(calc((100cqw - 12px) * .679487),calc(100cqw - 332px))
- }
- .event-reading .focus-map{align-self:stretch;display:flex;min-height:0}
- .event-reading .focus-map .world{display:flex;flex-direction:column;flex:1;min-width:0}
- .event-reading .event-camera{flex:1;min-height:210px;max-height:calc(var(--plan-width) * .5625);aspect-ratio:auto}
- .board-team .event-reading .event-camera .world-image{
-  width:var(--plan-width);height:calc(var(--plan-width) * .5625);
-  left:clamp(calc(100% - var(--plan-width)),calc(50% - var(--plan-width) * var(--event-x)),0px);
-  top:clamp(calc(100% - var(--plan-width) * .5625),calc(50% - var(--plan-width) * .5625 * var(--event-y)),0px)
- }
- .board-team .event-reading .task-pane-content{padding-inline:clamp(8px,2vw,32px)}
- .board-team .event-reading .task-pane-content>*{max-width:84ch;width:100%;margin-inline:auto;box-sizing:border-box}
-
-}
-.board-team .event-reading .focus-action :is(.task-pane-content p,.task-pane-content li,.compact-options label,.compact-options label span){font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.45}
-@media(min-width:921px) and (max-width:1200px){.board-team .team-main-row.event-reading{--plan-width:min(calc((100cqw - 12px) * .649123),calc(100cqw - 312px))}}
-`;
-  document.head.append(cameraStyle);
-
-  function updateEventCamera(map) {
-    const marker = map?.querySelector('.pin.board-active');
-    const row = map?.closest('.board-team .team-main-row');
-    if (!marker || !row) return;
-
-    const viewport = document.createElement('div');
-    viewport.className = 'event-camera';
-    viewport.style.setProperty('--event-x', parseFloat(marker.style.left) / 100);
-    viewport.style.setProperty('--event-y', parseFloat(marker.style.top) / 100);
-    map.before(viewport);
-    viewport.append(map);
-    row.classList.add('event-reading');
-    window.dispatchEvent(new Event('resize'));
-  }
-
   function sync() {
     const map = app.querySelector('.world-image');
     if (map === currentMap) return;
     dispose();
     currentMap = map;
-    updateEventCamera(map);
     dispose = map ? addMotion(map) : () => {};
   }
 
