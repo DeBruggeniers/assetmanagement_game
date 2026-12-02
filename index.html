@@ -1773,7 +1773,7 @@ function planUI(t){
  const summary=`<div class="budget-line compact-budget"><span>${icon('coins',16)} <b>${t.ip} OF beschikbaar</b>${carryOP?` · ${carryOP} OF meegenomen`:''}</span><span>${chosen.length}/3 paden · ${used} OF nodig</span></div>`;
  let body='',footer='';
  if(taskPane==='paths'){
-  body=`<div class="task-intro compact-intro"><h2>Kies jullie ontwikkelpaden</h2><p>Je kunt maximaal drie paden ontwikkelen. De selectie blijft staan wanneer je verdergaat.</p></div>${summary}<div class="path-list">${PATHS.map(path=>{const c=path.code,lev=t.levels[c],selected=Object.prototype.hasOwnProperty.call(drafts.plans,c),pick=drafts.plans[c],cost=G.COST[lev+1]||0;const name=pick?DB.ontwikkelprojecten.find(x=>x.id===pick)?.naam:'';
+  body=`<div class="task-intro compact-intro"><h2>Kies jullie ontwikkelpaden</h2></div><div class="path-list">${PATHS.map(path=>{const c=path.code,lev=t.levels[c],selected=Object.prototype.hasOwnProperty.call(drafts.plans,c),pick=drafts.plans[c],cost=G.COST[lev+1]||0;const name=pick?DB.ontwikkelprojecten.find(x=>x.id===pick)?.naam:'';
    return `<label class="path-row ${selected?'selected':''}"><input type="checkbox" data-board-focus="path-${c}" ${selected?'checked':''} ${lev>=5||(!selected&&chosen.length>=3)?'disabled':''} onchange="toggleTrack('${c}',this.checked)"><span><b>${esc(path.naam)}</b><small>${lev>=5?'Niveau 5':`Niveau ${lev} → ${lev+1} · ${cost} OF`}${name?' · '+esc(name):''}</small></span></label>`}).join('')}</div>`;
   footer=`<div class="task-footer"><span>${planFooterSummary}</span><button class="btn primary" onclick="showTaskPane('${chosen.length?'projects':'overview'}')">${chosen.length?'Verder naar projecten':'Naar overzicht'} ${icon('arrow',16)}</button></div>`;
  }else if(taskPane==='projects'){
@@ -1923,8 +1923,9 @@ function taskPanel(t){
  const title=v.phase==='DO'&&v.event?.title?v.event.title:question;
  const ready=v.selfStatus==='gereed'?'Voltooid, wacht op spelleider':'';
  const heading=legacy?`<div class="task-top"><span class="pill">${v.phase} · Jaar ${v.year}</span>${ready?`<strong>${ready}</strong>`:''}</div>`:`<header class="phase-header"><h2>${esc(title)}</h2>${title!==question?`<p>${esc(question)}</p>`:''}${ready?`<p class="phase-ready">${ready}</p>`:''}</header>`;
+ const panelHeading=v.phase==='PLAN'&&!v.finished?(ready?`<div class="task-top"><strong>${ready}</strong></div>`:''):heading;
  const content=v.finished?finalPanel():v.phase==='PLAN'?planUI(t):v.phase==='DO'?doUI(t):v.phase==='CHECK'?checkUI(t):actUI(t);
- return `<section class="task task-fixed${legacy?'':' phase-panel'}" id="task" data-taskkey="${v.year}-${v.event?.id||0}-${v.phase}">${heading}${content}</section>`;
+ return `<section class="task task-fixed${legacy?'':' phase-panel'}" id="task" data-taskkey="${v.year}-${v.event?.id||0}-${v.phase}">${panelHeading}${content}</section>`;
 }
 function finalPanel(){let ranks=[...v.teams].sort((a,b)=>b.final-a.final);return `<div class="final-panel"><img class="year-scene" alt="" src="assets/jaar/eindstand.webp"><h2>Eindstand · Jaar ${v.year}</h2><p>De eindscore houdt rekening met maatschappelijke prestaties, financiële reserves en openstaande risico’s.</p><ol>${ranks.map(t=>`<li><b>${esc(t.name)}</b> · ${f1(t.final)} punten<div class="small">Bereikbaarheid <b>${esc(t.b)}</b> · Leefbaarheid <b>${esc(t.l)}</b> · Veiligheid <b>${esc(t.v)}</b></div></li>`).join('')}</ol></div>`;}
 function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a,b)=>b.score-a.score).findIndex(x=>x.id===t.id)+1;
