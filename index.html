@@ -1737,11 +1737,18 @@ for(const entry of team.history||[]) {
 return `<section class="micro maturity-feature" aria-label="Organisatieontwikkeling en volwassenheid per ontwikkelpad"><div class="maturity-header"><div><h2>${icon('layers',21)} Organisatieontwikkeling</h2></div><div class="maturity-average"><strong>${f1(avg)} <small>/ 5</small></strong><span>Gemiddeld niveau</span></div></div><div class="maturity-rows">${PATHS.map(p=>{const n=team.levels[p.code];const projects=(DB.ontwikkelprojecten||[]).filter(project=>project.pad_code===p.code && ((team.projects||[]).includes(project.id) || years.has(project.id)));
 const theme=p.code==='P'?'Besluitvorming':p.naam;
 return `<button type="button" class="maturity-row" data-track="${p.code}" aria-haspopup="dialog" aria-label="${esc(theme)}: niveau ${n} van 5. Bekijk uitgevoerde projecten" title="Bekijk uitgevoerde projecten" onclick="showThemeProjects(this)"><span class="maturity-label">${esc(p.code==='P'?'Besluitvorming':short[p.code])}</span><span class="maturity-steps" role="img" aria-label="${esc(p.naam)}: niveau ${n} van 5">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'filled':''}"></span>`).join('')}</span><strong class="maturity-number">${n}<small>/5</small></strong></button><template><h2 id="theme-project-heading">${esc(theme)}</h2><p>Uitgevoerde projecten · niveau ${n} van 5</p>${projects.length?`<ul>${projects.map(project=>`<li>${esc(project.naam)}${years.has(project.id)?` <small>· Jaar ${esc(years.get(project.id))}</small>`:''}</li>`).join('')}</ul>`:'<p>Jullie hebben binnen dit thema nog geen projecten uitgevoerd.</p>'}</template>`;}).join('')}</div></section>`;}
-function resources(t){
+function resources(t,boardKey){
  const active=t.activeImprovements||[];
  const open=(t.risks||[]).filter(x=>x.open);
  const riskTitles={BRUG:'Hydrauliek brug',DATA:'Onvolledige assetgegevens',FIETS:'Onveilige fietsroute',VERKEER:'Vrachtverkeer',KENNIS:'Kennisverlies',CONTRACT:'Onderhoudscontract',ZEEPOORT:'Brug De Zeepoort',VIADUCT:'Draagkracht viaduct',WATER:'Afwatering',GROEN:'Bomensterfte',DASHBOARD:'Onbetrouwbaar dashboard',IMPLEMENTATIE:'Systeemimplementatie',BELEID:'Bestuurlijke prioriteiten',BEZUINIGING:'Bezuinigingsrisico',CRISIS:'Crisiscoördinatie'};
  const item=entry=>`<li><b>${esc(entry.title)}</b><small>${esc(entry.description)} · Effect tot en met jaar ${entry.until}</small></li>`;
+
+ if(boardKey){
+  const previous=document.querySelector('.map-status[data-key] details[open]');
+  const riskItem=r=>`<li><b>${esc(riskTitles[r.code]||r.code)}</b><small>Kan bij een volgende vergelijkbare gebeurtenis opnieuw schade veroorzaken. ${r.kind==='veiligheid'?'Zwaarder effect op de eindscore.':''} Bij een latere passende gebeurtenis kan een Act-herstelmaatregel dit risico sluiten.</small></li>`;
+  const button=(type,label,rows,renderItem,symbol)=>rows.length?`<details data-type="${type}" name="map-status" ${previous?.closest('.map-status').dataset.key===boardKey&&previous.dataset.type===type?'open':''}><summary onclick="if(document.querySelector('.scene-card:not([hidden])'))setSceneCard(false)" data-board-focus="status-${type}">${symbol}<span>${label}</span><b>${rows.length}</b></summary><section class="status-panel"><header><strong>${label}</strong><button class="small-btn" type="button" aria-label="Overzicht sluiten" onclick="closeMapStatus(this)">Sluiten ×</button></header><ul>${rows.map(renderItem).join('')}</ul></section></details>`:'';
+  return active.length||open.length?`<div class="map-status" data-key="${esc(boardKey)}">${button('improvements','Structurele verbeteringen',active,item,icon('shield',20))}${button('risks','Openstaande risico’s',open,riskItem,icon('alert',20))}</div>`:'';
+ }
  const shown=active.slice(0,3),more=active.slice(3);
  return `<section class="resource-summary" aria-label="Middelen, structurele verbeteringen en risico's">
   <div class="status-panel"><h3>${icon('shield',20)} Structurele verbeteringen <span class="status-count">${active.length} actief</span></h3>${active.length?`<ul>${shown.map(item).join('')}</ul>${more.length?`<details><summary>Toon nog ${more.length} verbeteringen</summary><ul>${more.map(item).join('')}</ul></details>`:''}`:'<p>Nog geen doorwerkende verbeteringen. Passende Do- en Act-maatregelen kunnen toekomstige problemen beperken.</p>'}</div>
@@ -1927,9 +1934,17 @@ if(v.finished)return `<div class="team-wrap board-team" style="--team:${teamColo
  const photo=id===1?(phase==='DO'?'assets/speelvlak/bridge.webp':'assets/speelvlak/reopened.webp'):(illustrationYear ? 'assets/jaar/'+illustrationYear+'.webp' : null);
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
  const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header>${photo?`<img alt="" src="${photo}">`:''}${details}</aside>`:'';
- return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${phase==='PLAN'?'office':''}"><div class="scene-location">${sceneButton}</div>${card}<div class="focus-action" aria-label="Actuele vraag en toelichting">${taskPanel(t)}</div></div></div>${resources(t)}</div>`;
+ return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${phase==='PLAN'?'office':''}"><div class="scene-location">${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="Actuele vraag en toelichting">${taskPanel(t)}</div></div></div></div>`;
 }
+window.closeMapStatus=source=>{
+ const details=source.closest('details');details.open=false;details.querySelector('summary').focus({preventScroll:true});
+};
+document.addEventListener('keydown',e=>{
+ const opened=document.querySelector('.map-status details[open]');
+ if(opened&&e.key==='Escape'&&!document.querySelector('dialog[open]'))closeMapStatus(opened);
+});
 window.setSceneCard=open=>{
+ if(open){const opened=document.querySelector('.map-status details[open]');if(opened)opened.open=false;}
  const card=document.querySelector('.scene-card'),pin=document.querySelector('.scene-pin');
  if(!card||!pin)return;
  card.hidden=!open;
