@@ -57,3 +57,12 @@
 .playfield :is(.scene-card,.map-status .status-panel) :is(p,li,ul,small,strong,b,summary,h3){
  font-family:inherit;font-size:inherit;line-height:inherit
 }
+
+/* Secondary labels in the team header, score cards and development strip. */
+.team-topbar .brand small,.team-round .phase{font-size:.8rem}
+.board-team .score-stat>span:first-child,.board-team .score-row .resource-budget span{font-size:.87rem}
+.board-team .score-stat.finance>small,.board-team .score-stat .board-score-shift,
+.board-team .score-stat .board-risk-impact,.board-team .score-row .resource-budget small{font-size:.78rem;line-height:1.25}
+.board-team .focus-maturity .maturity-header h2{font-size:.84rem}
+.board-team .focus-maturity .maturity-average :is(small,span){font-size:.73rem}
+.board-team .focus-maturity :is(.maturity-label,.maturity-number){font-size:.78rem;line-height:1.2}
