@@ -66,3 +66,8 @@
 .board-team .focus-maturity .maturity-header h2{font-size:.84rem}
 .board-team .focus-maturity .maturity-average :is(small,span){font-size:.73rem}
 .board-team .focus-maturity :is(.maturity-label,.maturity-number){font-size:.78rem;line-height:1.2}
+
+.board-team .score-stat[data-score-history] > span .score-emblem {
+  width: 36px;
+  height: 36px;
+}
