@@ -51,3 +51,9 @@
 .map-status [data-type=risks] summary b{background:#ffdfaa}
 .map-status .status-panel{position:absolute;bottom:calc(100% + 6px);left:0;width:min(100%,480px);max-height:min(52cqh,330px);overflow:auto;background:#fffaf0;box-shadow:0 4px 14px #14344844}
 .map-status header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+
+/* Use the normal reading size throughout the information cards. */
+.playfield :is(.scene-card,.map-status .status-panel){font-family:inherit;font-size:1rem;line-height:1.45}
+.playfield :is(.scene-card,.map-status .status-panel) :is(p,li,ul,small,strong,b,summary,h3){
+ font-family:inherit;font-size:inherit;line-height:inherit
+}
