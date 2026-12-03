@@ -846,7 +846,7 @@ function announceNewYear(previous,current){
  sessionStorage.setItem(key,String(current.year));
  const scene=dialog.querySelector('.year-scene');
  scene.hidden=current.year<2||current.year>10;
- if(!scene.hidden)scene.src='../assets/jaar/'+current.year+'.webp';
+ if(!scene.hidden)scene.src='../assets/jaar/'+current.year+'.webp?v=2';
  dialog.querySelector('h2').textContent='Jaar '+current.year+' is begonnen';
  dialog.querySelector('[data-year-of]').textContent=current.me.ip;
  dialog.querySelector('[data-year-af]').textContent=current.me.vp;
@@ -1447,7 +1447,7 @@ if(v.finished)return `<div class="team-wrap board-team" style="--team:${teamColo
  const open=zone&&document.querySelector('.scene-card:not([hidden])')?.dataset.key===key;
  const sceneButton=zone?`<button class="scene-pin ${zone.x>75?'edge':''} ${zone.y<27?'high':''}" style="--x:${zone.x}%;--y:${zone.y}%" data-board-focus="scene-pin" aria-label="${esc(zone.name+' · '+label)}" aria-controls="scene-card" aria-expanded="${!!open}" onclick="setSceneCard(true)"><img src="../assets/speelvlak/bram-${Number(id)}.webp" alt="">${esc(label)} ›</button>`:'';
  const illustrationYear=({2:2,3:3,6:4,7:5,9:6,8:7,12:8,15:9,16:10})[id];
- const photo=id===1?(phase==='DO'?'../assets/speelvlak/bridge.webp':'../assets/speelvlak/reopened.webp'):(illustrationYear ? '../assets/jaar/'+illustrationYear+'.webp' : null);
+ const photo=id===1?(phase==='DO'?'../assets/speelvlak/bridge.webp':'../assets/speelvlak/reopened.webp'):(illustrationYear ? '../assets/jaar/'+illustrationYear+'.webp?v=2' : null);
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
  const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header>${photo?`<img alt="" src="${photo}">`:''}${details}</aside>`:'';
  return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${phase==='PLAN'?'office':''}"><div class="scene-location">${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="Actuele vraag en toelichting">${taskPanel(t)}</div></div></div></div>`;
