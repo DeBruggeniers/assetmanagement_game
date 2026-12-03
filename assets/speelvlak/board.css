@@ -71,3 +71,8 @@
   width: 36px;
   height: 36px;
 }
+
+.final-task .final-panel{margin:0;padding:0;border:0;background:transparent}
+.final-task .year-scene{max-width:none;max-height:150px;object-fit:cover}
+.final-task .final-panel ol{padding-left:2rem}
+.final-task .final-panel li{background:white;border:1px solid #d5dad3;border-radius:8px;padding:8px 12px;margin:6px 0}

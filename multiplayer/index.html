@@ -1439,8 +1439,7 @@ function finalTeamLogo(team){
 }
 function finalPanel(){let ranks=[...v.teams].sort((a,b)=>b.final-a.final);return `<div class="final-panel"><img class="year-scene" alt="" src="../assets/jaar/eindstand.webp"><h2>Eindstand · Jaar ${v.year}</h2><p>De eindscore houdt rekening met maatschappelijke prestaties, financiële reserves en openstaande risico’s.</p><ol>${ranks.map(t=>`<li>${finalTeamLogo(t)}<b>${esc(t.name)}</b> · ${f1(t.final)} punten<div class="small">Bereikbaarheid <b>${esc(t.b)}</b> · Leefbaarheid <b>${esc(t.l)}</b> · Veiligheid <b>${esc(t.v)}</b></div></li>`).join('')}</ol></div>`;}
 function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a,b)=>b.score-a.score).findIndex(x=>x.id===t.id)+1;
-if(v.finished)return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row">${v.phase==='PLAN'?`<aside class="focus-maturity">${maturity(t)}</aside>`:''}<div class="focus-map">${mapPanel(t)}</div><div class="focus-action" aria-label="Actuele vraag en toelichting">${taskPanel(t)}</div>${v.phase!=='PLAN'?`<aside class="focus-maturity">${maturity(t)}</aside>`:''}</div>${resources(t)}</div>`;
- const zone=activeEventZone();
+ const zone=v.finished?null:activeEventZone();
  const phase=v.phase, id=v.event?.id;
  const key=[t.id,v.year,id,phase].join('-');
  const label=phase==='DO'?(zone?.id==='bridge'?'Brugmelding':'Meer informatie'):phase==='CHECK'?'Bekijk bevindingen':'Bekijk terugblik';
@@ -1450,7 +1449,7 @@ if(v.finished)return `<div class="team-wrap board-team" style="--team:${teamColo
  const photo=id===1?(phase==='DO'?'../assets/speelvlak/bridge.webp':'../assets/speelvlak/reopened.webp'):(illustrationYear ? '../assets/jaar/'+illustrationYear+'.webp?v=2' : null);
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
  const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header>${photo?`<img alt="" src="${photo}">`:''}${details}</aside>`:'';
- return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${phase==='PLAN'?'office':''}"><div class="scene-location">${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="Actuele vraag en toelichting">${taskPanel(t)}</div></div></div></div>`;
+ return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${!v.finished&&phase==='PLAN'?'office':''}"><div class="scene-location">${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="${v.finished?'Eindstand':'Actuele vraag en toelichting'}">${v.finished?`<section class="task task-fixed final-task">${finalPanel()}</section>`:taskPanel(t)}</div></div></div></div>`;
 }
 window.closeMapStatus=source=>{
  const details=source.closest('details');details.open=false;details.querySelector('summary').focus({preventScroll:true});
