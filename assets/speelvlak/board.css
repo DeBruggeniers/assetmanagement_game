@@ -5,8 +5,10 @@
 .board-team .playfield .focus-action .task.task-fixed{box-sizing:border-box;height:100%;min-height:0;max-height:100%;background:#fffaf0f5;overflow:auto;box-shadow:0 4px 18px #102f4338;border-radius:12px}
 .playfield .scene-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:2px solid white;border-radius:22px;background:#ffcd48;color:#183748;padding:6px 10px;font:inherit;font-weight:750;box-shadow:0 2px 6px #14344866;cursor:pointer;white-space:nowrap;z-index:1}
 .playfield .scene-pin.edge{transform:translate(-85%,-50%)}
-.scene-pin img{position:absolute;width:clamp(35px,4vw,70px);height:clamp(40px,5vw,85px);object-fit:contain;bottom:100%;left:50%;transform:translateX(-50%);pointer-events:none}
-.scene-pin.high img{bottom:auto;top:100%}
+.scene-pin img{position:absolute;width:clamp(76px,8vw,146px);height:clamp(88px,10vw,168px);max-height:calc(var(--pin-y) - 25px);filter:drop-shadow(1px 0 1px white) drop-shadow(-1px -1px 1px white) drop-shadow(0 3px 4px #142b39a8);object-fit:contain;bottom:100%;left:50%;transform:translateX(-50%);pointer-events:none}
+.scene-pin.high img{bottom:auto;top:100%;max-height:calc(100cqh - var(--pin-y) - 25px)}
+.playfield .scene-location{container-type:size}
+.playfield .scene-pin{--pin-y:calc(100cqh * tan(atan2(var(--y),100%)))}
 .playfield .scene-card{position:absolute;inset:10px auto auto 10px;width:calc(50% - 20px);max-height:calc(100% - 20px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:2;background:#fffaf1;border:1px solid #d5dad3;border-radius:11px;box-shadow:0 6px 24px #14344840;padding:12px}
 .scene-card header{position:sticky;top:-12px;background:#fffaf1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;z-index:1}
 .scene-card h3{margin:0}.scene-card>img{width:100%;max-height:155px;object-fit:cover;border-radius:7px}
@@ -30,7 +32,8 @@
   --map-width:max(100cqw,177.68cqh);
   --map-height:max(56.28cqw,100cqh);
   left:clamp(55px,calc(50% + (var(--x-number) - .5)*var(--map-width)),calc(100% - 35px));
-  top:calc(50% + (var(--y-number) - .5)*var(--map-height))
+  --pin-y:calc(50cqh + (var(--y-number) - .5)*var(--map-height));
+  top:var(--pin-y)
  }
  .playfield .scene-pin{--x-number:tan(atan2(var(--x),100%));--y-number:tan(atan2(var(--y),100%))}
  .board-team .playfield .task-pane-content{min-height:0}
