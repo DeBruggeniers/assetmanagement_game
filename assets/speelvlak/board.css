@@ -1,0 +1,13 @@
+.board-team .playfield{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;aspect-ratio:3344/941;min-width:0;border-radius:12px;background:#d8e6e3 url(map.webp) center/cover no-repeat}
+.board-team .playfield.office{background-image:url(office.webp)}
+.playfield .scene-location{position:relative;min-width:0}
+.playfield .focus-action{grid-column:2;grid-row:1;min-height:0;margin:clamp(7px,.8vw,16px);margin-left:0;position:relative}
+.board-team .playfield .focus-action .task.task-fixed{box-sizing:border-box;height:100%;min-height:0;max-height:100%;background:#fffaf0f5;overflow:auto;box-shadow:0 4px 18px #102f4338;border-radius:12px}
+.playfield .scene-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:2px solid white;border-radius:22px;background:#ffcd48;color:#183748;padding:6px 10px;font:inherit;font-weight:750;box-shadow:0 2px 6px #14344866;cursor:pointer;white-space:nowrap;z-index:1}
+.playfield .scene-pin.edge{transform:translate(-85%,-50%)}
+.scene-pin img{position:absolute;width:clamp(35px,4vw,70px);height:clamp(40px,5vw,85px);object-fit:contain;bottom:100%;left:50%;transform:translateX(-50%);pointer-events:none}
+.scene-pin.high img{bottom:auto;top:100%}
+.playfield .scene-card{position:absolute;inset:10px auto auto 10px;width:calc(50% - 20px);max-height:calc(100% - 20px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;z-index:2;background:#fffaf1;border:1px solid #d5dad3;border-radius:11px;box-shadow:0 6px 24px #14344840;padding:12px}
+.scene-card header{position:sticky;top:-12px;background:#fffaf1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;z-index:1}
+.scene-card h3{margin:0}.scene-card>img{width:100%;max-height:155px;object-fit:cover;border-radius:7px}
+@media(max-width:850px){.board-team .playfield{display:flex;flex-direction:column;aspect-ratio:auto;background-size:auto auto;background-image:none;background-color:#edf1ec}.playfield .scene-location{width:100%;aspect-ratio:1672/941;background:url(map.webp) left center/200% 100% no-repeat;border-radius:10px}.office .scene-location{background-image:url(office.webp)}.playfield .focus-action{margin:6px}.board-team .playfield .focus-action .task.task-fixed{height:auto;max-height:none;overflow:visible}.playfield .scene-card{position:relative;inset:auto;width:auto;margin:5px;max-height:55dvh}.playfield:has(.scene-card:not([hidden])) .scene-location{display:none}.playfield .task-pane-content{overflow:visible}}
