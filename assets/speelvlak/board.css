@@ -11,3 +11,30 @@
 .scene-card header{position:sticky;top:-12px;background:#fffaf1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;z-index:1}
 .scene-card h3{margin:0}.scene-card>img{width:100%;max-height:155px;object-fit:cover;border-radius:7px}
 @media(max-width:850px){.board-team .playfield{display:flex;flex-direction:column;aspect-ratio:auto;background-size:auto auto;background-image:none;background-color:#edf1ec}.playfield .scene-location{width:100%;aspect-ratio:1672/941;background:url(map.webp) left center/200% 100% no-repeat;border-radius:10px}.office .scene-location{background-image:url(office.webp)}.playfield .focus-action{margin:6px}.board-team .playfield .focus-action .task.task-fixed{height:auto;max-height:none;overflow:visible}.playfield .scene-card{position:relative;inset:auto;width:auto;margin:5px;max-height:55dvh}.playfield:has(.scene-card:not([hidden])) .scene-location{display:none}.playfield .task-pane-content{overflow:visible}}
+
+@media(min-width:851px){
+ .board-team .playfield{
+  aspect-ratio:auto;
+  grid-template-rows:minmax(0,1fr);
+  background-position:25% center;
+  container-type:inline-size;
+ }
+ .board-team .playfield .focus-action .task.task-fixed{
+  height:clamp(350px,var(--task-height,calc(100dvh - 200px)),min(36vw,calc(100dvh - 120px)));
+  max-height:none;
+ }
+ .playfield .scene-location{container-type:size}
+ /* The panorama is two map widths. Keep the marker on its source coordinate
+    as cover crops around the centre of the visible map. */
+ .playfield .scene-pin{
+  --map-width:max(100cqw,177.68cqh);
+  --map-height:max(56.28cqw,100cqh);
+  left:clamp(55px,calc(50% + (var(--x-number) - .5)*var(--map-width)),calc(100% - 35px));
+  top:calc(50% + (var(--y-number) - .5)*var(--map-height))
+ }
+ .playfield .scene-pin{--x-number:tan(atan2(var(--x),100%));--y-number:tan(atan2(var(--y),100%))}
+ .board-team .playfield .task-pane-content{min-height:0}
+ .playfield .phase-panel p.do-event-summary{margin:5px 0 8px;padding:7px 10px}
+ .playfield .task-fixed .compact-options .option{min-height:44px;padding-block:6px}
+ .playfield .task-fixed .compact-options{gap:5px}
+}
