@@ -41,3 +41,13 @@
  .playfield .task-fixed .compact-options .option{min-height:44px;padding-block:6px}
  .playfield .task-fixed .compact-options{gap:5px}
 }
+
+.map-status{position:absolute;inset:auto 8px 8px;display:flex;flex-wrap:wrap;gap:5px;z-index:2;pointer-events:none}
+.map-status details{pointer-events:auto}
+.map-status summary{display:flex;align-items:center;gap:5px;padding:5px 8px;background:#fffdf3;color:#12394a;border:1px solid #729093;border-radius:8px;box-shadow:0 2px 6px #14344850;cursor:pointer;font-size:.78rem;font-weight:700;list-style:none}
+.map-status summary::-webkit-details-marker{display:none}
+.map-status summary img,.map-status summary svg{width:18px;height:18px;object-fit:contain}
+.map-status summary b{padding:1px 5px;border-radius:8px;background:#e2eee7}
+.map-status [data-type=risks] summary b{background:#ffdfaa}
+.map-status .status-panel{position:absolute;bottom:calc(100% + 6px);left:0;width:min(100%,480px);max-height:min(52cqh,330px);overflow:auto;background:#fffaf0;box-shadow:0 4px 14px #14344844}
+.map-status header{display:flex;align-items:center;justify-content:space-between;gap:6px}
