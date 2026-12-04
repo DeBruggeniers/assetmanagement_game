@@ -1221,7 +1221,7 @@ function annual(g,t){
  t.history.push({year:g.year,stage:'JAAR',baselineDecay:base,decay,avoided});
  return row;
 }
-function finalScore(t){const avg=t.annual.length?t.annual.reduce((s,x)=>s+x.value,0)/t.annual.length:w(t);const risks=t.risks.filter(x=>x.open).reduce((s,x)=>s+(x.kind==='veiligheid'?4:2),0);return fmt(avg+Math.min(3,Math.max(0,t.reserve)*.5)-Math.max(0,-t.reserve)*2-risks-t.warnings*3);}
+function finalScore(t){const avg=t.annual.length?t.annual.reduce((s,x)=>s+x.value,0)/t.annual.length:w(t);const risks=t.risks.filter(x=>x.open).reduce((s,x)=>s+(x.kind==='veiligheid'?4:2),0);return fmt(.75*avg+.25*w(t)+Math.min(3,Math.max(0,t.reserve)*.5)-Math.max(0,-t.reserve)*2-risks-t.warnings*3);}
 function apply(g,actor,act,db){req(!g.finished||['reset','rename'].includes(act.type),'Het spel is afgerond.');const leader=actor==='leider',id=actor.startsWith('team')?Number(actor.slice(4)):NaN;let t=leader?null:teamBy(g,id);const ev=getEvent(g,db),phase=g.phase;
 if(act.type==='rename'){req(leader,'Alleen de spelleider mag namen wijzigen.');const x=teamBy(g,act.team);let name=String(act.name||'').trim();req(name.length>=2&&name.length<=32,'Teamnaam moet 2 tot 32 tekens hebben.');x.name=name;record(g,`${x.name} heeft een nieuwe naam.`,x.id);}
 else if(act.type==='plan'){
