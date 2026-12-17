@@ -1,9 +1,9 @@
 .stakeholder-map-note {
   --portrait-size: 62px;
   position: absolute;
-  top: 12px;
-  left: 12px;
-  width: min(360px, calc(50% - 24px));
+  top: var(--stakeholder-top, 12px);
+  left: var(--stakeholder-left, 12px);
+  width: var(--stakeholder-width, 360px);
   z-index: 1;
   pointer-events: none;
 }
@@ -145,8 +145,26 @@
 }
 
 @media (min-width: 851px) {
-  .stakeholder-map-note.low {
-    top: auto;
-    bottom: 60px;
+  .stakeholder-map-note[data-placement="below"] {
+    position: relative;
+    grid-column: 1;
+    grid-row: 2;
+    inset: auto;
+    margin: 10px 12px;
+  }
+
+  .board-team .playfield:has(> .stakeholder-map-note[data-placement="below"]) {
+    background-image: none;
+  }
+
+  .playfield:has(> .stakeholder-map-note[data-placement="below"])::before {
+    content: "";
+    position: absolute;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    inset: 0;
+    z-index: -1;
+    border-radius: 12px;
+    background: url("../assets/speelvlak/map.webp") 25% center / cover no-repeat;
   }
 }

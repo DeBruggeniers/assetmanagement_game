@@ -769,7 +769,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 }
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
-<link rel="stylesheet" href="./stakeholder-reacties.css?v=3">
+<link rel="stylesheet" href="./stakeholder-reacties.css?v=4">
 <script src="./stakeholder-reacties.js"></script>
 <script src="./stakeholder-act.js"></script>
 <style>
@@ -1624,7 +1624,7 @@ function locationMapMarkup(states){
    ${eventIcon(id)}${risk?'<span class="location-map-risk" aria-hidden="true">!</span>':decisionIcon?`<span class="location-map-change" aria-hidden="true">${icon(decisionIcon,11)}</span>`:''}
    ${active?`<span class="location-map-caption">${esc(title)}</span>`:''}</button>`;
  }).join('');
- return `<div class="location-map-art"><svg viewBox="0 0 836 470.5" aria-hidden="true">${mapSymbols}${effects}</svg></div>
+ return `<div class="location-map-art"><svg viewBox="0 0 836 470.5" fill="none" aria-hidden="true">${mapSymbols}${effects}</svg></div>
   <div class="location-map-pins">${pins}</div>`;
 }
 
@@ -1739,7 +1739,7 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const record=t.events?.[id];
  const savedAct=phase==='ACT'&&Array.isArray(record?.act)?['act',...record.act]:[];
  const reactionKey=[t.id,v.year,id,record?.choice,...savedAct].join('-');
- const mapNote=firstReaction?`<aside class="stakeholder-map-note${zone.y<30?' low':''}${otherReactions.length>1?' compact':''}" aria-label="Stakeholderreacties">
+ const mapNote=firstReaction?`<aside class="stakeholder-map-note${otherReactions.length>1?' compact':''}" aria-label="Stakeholderreacties">
   ${stakeholderBubble(firstReaction)}
   ${otherReactions.map((reaction,i)=>stakeholderDisclosure(reaction,`${reactionKey}-${i}`,i)).join('')}
  </aside>`:'';
@@ -1901,7 +1901,74 @@ function fitTaskToViewport(){
  const available=Math.floor(window.innerHeight-task.getBoundingClientRect().top-11);
  task.style.setProperty('--task-height',Math.max(365,available)+'px');
 }
-window.addEventListener('resize',()=>{if(v&&view==='game'){fitTaskToViewport();positionBoardNote();}});
+const desktopStakeholderLayout=matchMedia('(min-width: 851px)');
+
+function positionStakeholderNote(){
+ const note=document.querySelector('.stakeholder-map-note');
+ if(!note||!desktopStakeholderLayout.matches)return;
+ const map=note.parentElement.querySelector('.scene-location');
+ const pin=map?.querySelector('.scene-pin');
+ if(!pin)return;
+
+ const bounds=map.getBoundingClientRect();
+ const button=pin.getBoundingClientRect();
+ const portrait=pin.querySelector('img')?.getBoundingClientRect()||button;
+ const footer=map.querySelector('.map-status')?.getBoundingClientRect();
+ const edge=12,gap=16;
+ const right=bounds.width-edge;
+ const bottom=Math.min(bounds.height-edge,footer?.height?footer.top-bounds.top-edge:Infinity);
+ const bram={
+  left:Math.min(button.left,portrait.left)-bounds.left,
+  right:Math.max(button.right,portrait.right)-bounds.left,
+  top:Math.min(button.top,portrait.top)-bounds.top,
+  bottom:Math.max(button.bottom,portrait.bottom)-bounds.top
+ };
+ const sides=[
+  {left:edge,right:bram.left-gap,top:edge,bottom},
+  {left:bram.right+gap,right,top:edge,bottom}
+ ].sort((a,b)=>(b.right-b.left)-(a.right-a.left));
+ const vertical=[
+  {left:edge,right,top:edge,bottom:Math.min(bottom,bram.top-gap)},
+  {left:edge,right,top:Math.max(edge,bram.bottom+gap),bottom}
+ ].sort((a,b)=>(b.bottom-b.top)-(a.bottom-a.top));
+
+ for(const space of [...sides,...vertical]){
+  const width=Math.floor(Math.min(360,space.right-space.left));
+  if(width<252||space.bottom<=space.top)continue;
+  note.style.setProperty('--stakeholder-width',width+'px');
+  if(note.getBoundingClientRect().height>space.bottom-space.top)continue;
+  note.style.setProperty('--stakeholder-left',space.left+'px');
+  note.style.setProperty('--stakeholder-top',space.top+'px');
+  note.dataset.placement='map';
+  return;
+ }
+
+ note.style.setProperty('--stakeholder-width',Math.min(360,Math.floor(bounds.width-2*edge))+'px');
+ note.dataset.placement='below';
+}
+
+let stakeholderLayoutFrame;
+const stakeholderLayoutObserver=new ResizeObserver(()=>{
+ cancelAnimationFrame(stakeholderLayoutFrame);
+ stakeholderLayoutFrame=requestAnimationFrame(positionStakeholderNote);
+});
+
+function refreshStakeholderLayout(){
+ stakeholderLayoutObserver.disconnect();
+ const note=document.querySelector('.stakeholder-map-note');
+ if(!note)return;
+ positionStakeholderNote();
+ stakeholderLayoutObserver.observe(note);
+ const map=note.parentElement.querySelector('.scene-location');
+ if(map)stakeholderLayoutObserver.observe(map);
+}
+
+window.addEventListener('resize',()=>{
+ if(!v||view!=='game')return;
+ fitTaskToViewport();
+ positionBoardNote();
+ positionStakeholderNote();
+});
 function updateRiskCard(){
  const dialog=document.getElementById('risk-card');
  const record=v.me?.events?.[v.event?.id];
@@ -1961,6 +2028,7 @@ function render(){
  const bram=document.querySelector('.board-bram');
  if(bram&&!bram.complete)bram.addEventListener('load',positionBoardNote,{once:true});
  positionBoardNote();
+ refreshStakeholderLayout();
  updateRiskCard();
 }
 async function boot(){
