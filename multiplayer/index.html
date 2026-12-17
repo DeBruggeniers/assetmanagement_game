@@ -769,8 +769,9 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 }
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
-<link rel="stylesheet" href="./stakeholder-reacties.css?v=2">
+<link rel="stylesheet" href="./stakeholder-reacties.css?v=3">
 <script src="./stakeholder-reacties.js"></script>
+<script src="./stakeholder-act.js"></script>
 <style>
 .playfield .scene-pin{
  display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:60%;padding:7px 10px;
@@ -1627,9 +1628,28 @@ function locationMapMarkup(states){
   <div class="location-map-pins">${pins}</div>`;
 }
 
-function stakeholderReactions(eventId, team){
- const choice=team.events?.[eventId]?.choice;
- return window.NOORDZEELAND_STAKEHOLDERS?.[eventId]?.[choice] || [];
+function stakeholderReactions(eventId, team, year, phase){
+ const record=team.events?.[eventId];
+ const act=window.NOORDZEELAND_ACT_STAKEHOLDERS;
+ if(phase!=='ACT'||!Array.isArray(record?.act)||!act){
+  return window.NOORDZEELAND_STAKEHOLDERS?.[eventId]?.[record?.choice] || [];
+ }
+ if(!record.act.length)return act.skipped[eventId]||[];
+
+ const entry=team.history?.findLast(item=>item.stage==='ACT'&&Number(item.event)===Number(eventId)&&item.year===year);
+ const pairs=record.act.map(id=>{
+  const risk=/^close_\d+_([A-Z]+)$/.exec(id)?.[1];
+  const known=act.measures[id]??act.priorRisks[risk];
+  if(known)return known;
+
+  const label=entry?.labels?.[entry?.keys?.indexOf(id)];
+  return [
+   ['Assetbeheerder',label?`Voor de maatregel ‘${label}’ wil ik weten wie het werk oppakt en wanneer we het resultaat kunnen controleren.`:
+    'Voor de nieuwe vervolgmaatregel wil ik weten wie het werk oppakt en wanneer we het resultaat kunnen controleren.',7],
+   ['Uitvoerder','Ik wil vóór de start weten wie ik bel als het werk gevolgen heeft voor de bereikbaarheid.',3]
+  ];
+ });
+ return pairs.length===1?pairs[0]:pairs.map(([reaction])=>reaction);
 }
 
 function stakeholderPortrait(portrait){
@@ -1644,11 +1664,11 @@ function stakeholderBubble([role,text,portrait]){
  </div>`;
 }
 
-function stakeholderDisclosure([role,text,portrait],key){
- const previous=document.querySelector('.stakeholder-disclosure[open]');
- const open=previous?.dataset.key===key;
- return `<details class="stakeholder-disclosure" data-key="${key}" ${open?'open':''}>
-  <summary data-board-focus="stakeholder-toggle">
+function stakeholderDisclosure([role,text,portrait],key,position){
+ const open=[...document.querySelectorAll('.stakeholder-disclosure[open]')].some(item=>item.dataset.key===key);
+ const focus=position?`stakeholder-toggle-${position}`:'stakeholder-toggle';
+ return `<details class="stakeholder-disclosure" name="stakeholder-reactions" data-key="${esc(key)}" ${open?'open':''}>
+  <summary data-board-focus="${focus}">
    ${stakeholderPortrait(portrait)}
    <span class="stakeholder-toggle-label"><strong>${esc(role)}</strong><small>Reactie ${icon('arrow',13)}</small></span>
   </summary>
@@ -1715,11 +1735,13 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const key=[t.id,v.year,id,phase].join('-');
  const label=phase==='DO'?'Bekijk de gebeurtenis':phase==='CHECK'?'Bekijk de bevindingen':'Bekijk de terugblik';
  const open=zone&&document.querySelector('.scene-card:not([hidden])')?.dataset.key===key;
- const [firstReaction,secondReaction]=zone?stakeholderReactions(id,t):[];
- const reactionKey=[t.id,v.year,id,t.events?.[id]?.choice].join('-');
- const mapNote=firstReaction?`<aside class="stakeholder-map-note${zone.y<30?' low':''}" aria-label="Stakeholderreacties">
+ const [firstReaction,...otherReactions]=zone?stakeholderReactions(id,t,v.year,phase):[];
+ const record=t.events?.[id];
+ const savedAct=phase==='ACT'&&Array.isArray(record?.act)?['act',...record.act]:[];
+ const reactionKey=[t.id,v.year,id,record?.choice,...savedAct].join('-');
+ const mapNote=firstReaction?`<aside class="stakeholder-map-note${zone.y<30?' low':''}${otherReactions.length>1?' compact':''}" aria-label="Stakeholderreacties">
   ${stakeholderBubble(firstReaction)}
-  ${secondReaction?stakeholderDisclosure(secondReaction,reactionKey):''}
+  ${otherReactions.map((reaction,i)=>stakeholderDisclosure(reaction,`${reactionKey}-${i}`,i)).join('')}
  </aside>`:'';
  const sceneButton=zone?`<button type="button" class="scene-pin ${zone.x>75?'edge':''} ${zone.y<27?'high':''}" style="--x:${zone.x}%;--y:${zone.y}%" data-board-focus="scene-pin" aria-label="${esc(zone.name+' · '+label)}" aria-controls="scene-card" aria-expanded="${!!open}" onclick="setSceneCard(true)"><img src="../assets/speelvlak/bram-${Number(id)}.webp" alt="">${icon('info',16)}<span>${esc(label)}</span>${icon('arrow',15)}</button>`:'';
  const illustration=id===1&&['A','B','C'].includes(t.events?.[id]?.choice)?'speelvlak/reopened.webp':sceneIllustrations[id];

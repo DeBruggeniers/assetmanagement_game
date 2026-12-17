@@ -8,6 +8,10 @@
   pointer-events: none;
 }
 
+.stakeholder-map-note.compact {
+  --portrait-size: 46px;
+}
+
 .stakeholder-bubble {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
