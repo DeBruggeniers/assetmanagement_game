@@ -31,7 +31,7 @@ window.NOORDZEELAND_STAKEHOLDERS = {
     N: [["Schipper", "Laat me per keer weten of ik kan passeren. Met een wisselend schema kan ik mijn vaart lastig plannen.", 5], ["Brugbedienaar", "Ik geef iedere wijziging aan de meldkamer door. Dan kunnen zij weggebruikers op tijd informeren.", 1]]
   },
   8: {
-    A: [["Vrachtwagenchauffeur", "Ik kan mijn vaste route blijven rijden. Als er alsnog een beperking komt, heb ik tijd nodig om mijn ritten om te plannen.", 14], ["Constructeur", "Ik wil een onderbouwde grens voor de belasting. Dat er vandaag verkeer overheen reed, geeft die grens nog niet.", 2]],
+    A: [["Vrachtwagenchauffeur", "Ik mag met een volle wagen gewoon over het viaduct. Maar als er een scheur is, wil ik wel weten waarop jullie dat besluit baseren.", 14], ["Constructeur", "Het viaduct blijft open voor zwaar verkeer, terwijl we nog niet weten wat de scheur betekent voor de draagkracht. Ik wil dat eerst onderzoeken.", 2]],
     B: [["Transportplanner", "Ik kan omrijden voor de zware ritten. Geef me een duidelijk moment waarop ik weet of de beperking blijft gelden.", 14], ["Inspecteur", "Met minder zware belasting hebben we ruimte om het onderzoek af te ronden. Ik wil de conclusie zien vóór vrijgave.", 2]],
     C: [["Vrachtwagenchauffeur", "De afsluiting kostte me extra kilometers. Ik hoor graag vanaf wanneer ik mijn oude route weer kan plannen.", 14], ["Constructeur", "De versterking is uitgevoerd. Voor de vrijgave wil ik de uiteindelijke draagkracht en het opleverdossier controleren.", 2]],
     N: [["Transportplanner", "Geef me een duidelijke route voor zware vracht zolang de situatie bij het viaduct onzeker is.", 14], ["Constructeur", "Ik wil snel weten welke belasting het viaduct nog verantwoord kan hebben.", 2]]
