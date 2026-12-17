@@ -770,6 +770,16 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
 <style>
+.playfield .scene-pin{
+ display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:60%;padding:7px 10px;
+ border:2px solid #fff9e2;border-radius:10px;background:#ffcf4d;color:#132b3a;
+ box-shadow:0 3px 9px #102f4577;font-size:clamp(.78rem,2.4cqw,.95rem);font-weight:780;
+ text-align:left;white-space:normal;line-height:1.15
+}
+.playfield .scene-pin:hover,.playfield .scene-pin[aria-expanded="true"]{background:#ffe58a}
+.playfield .scene-pin:focus-visible{outline:3px solid #102f45;outline-offset:3px}
+.playfield .scene-pin>svg{flex:none}
+.playfield .scene-pin>img{pointer-events:auto}
 /* Overlay follows the same cover scaling as the playfield background. */
 .bridge-map-layer{
  position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1672/941;
@@ -1521,9 +1531,9 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const phase=v.phase, id=v.event?.id;
  const bridge=!v.finished&&phase!=='PLAN'?bridgeMapState(t,v):null;
  const key=[t.id,v.year,id,phase].join('-');
- const label=phase==='DO'?(zone?.id==='bridge'?'Brugmelding':'Meer informatie'):phase==='CHECK'?'Bekijk bevindingen':'Bekijk terugblik';
+ const label=phase==='DO'?'Bekijk de gebeurtenis':phase==='CHECK'?'Bekijk de bevindingen':'Bekijk de terugblik';
  const open=zone&&document.querySelector('.scene-card:not([hidden])')?.dataset.key===key;
- const sceneButton=zone?`<button class="scene-pin ${zone.x>75?'edge':''} ${zone.y<27?'high':''}" style="--x:${zone.x}%;--y:${zone.y}%" data-board-focus="scene-pin" aria-label="${esc(zone.name+' · '+label)}" aria-controls="scene-card" aria-expanded="${!!open}" onclick="setSceneCard(true)"><img src="../assets/speelvlak/bram-${Number(id)}.webp" alt="">${esc(label)} ›</button>`:'';
+ const sceneButton=zone?`<button type="button" class="scene-pin ${zone.x>75?'edge':''} ${zone.y<27?'high':''}" style="--x:${zone.x}%;--y:${zone.y}%" data-board-focus="scene-pin" aria-label="${esc(zone.name+' · '+label)}" aria-controls="scene-card" aria-expanded="${!!open}" onclick="setSceneCard(true)"><img src="../assets/speelvlak/bram-${Number(id)}.webp" alt="">${icon('info',16)}<span>${esc(label)}</span>${icon('arrow',15)}</button>`:'';
  const illustrationYear=({2:2,3:3,6:4,7:5,9:6,8:7,12:8,15:9,16:10})[id];
  const photo=id===1?(phase==='DO'?'../assets/speelvlak/bridge.webp':'../assets/speelvlak/reopened.webp'):(illustrationYear ? '../assets/jaar/'+illustrationYear+'.webp?v=2' : null);
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
