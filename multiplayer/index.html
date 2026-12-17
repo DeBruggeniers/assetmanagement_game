@@ -780,6 +780,10 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .playfield .scene-pin:focus-visible{outline:3px solid #102f45;outline-offset:3px}
 .playfield .scene-pin>svg{flex:none}
 .playfield .scene-pin>img{pointer-events:auto}
+.playfield .scene-card>.scene-portrait{
+ display:block;width:100%;height:clamp(100px,17vw,144px);padding:4px;
+ object-fit:contain;background:#e9f1ef
+}
 /* Keep the artwork aligned with the left half of the playfield panorama. */
 .location-map-art{
  position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1672/941;
@@ -1664,6 +1668,15 @@ function bridgeMapArtwork(art){
  };
  return illustrations[art]||'';
 }
+// The year banners have their own sequence. A popup uses a reviewed image by event ID.
+const sceneIllustrations={
+ 1:'speelvlak/bridge.webp',
+ 7:'jaar/2.webp',
+ 8:'jaar/8.webp',
+ 9:'jaar/4.webp',
+ 12:'jaar/7.webp',
+ 16:'jaar/9.webp'
+};
 function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a,b)=>b.score-a.score).findIndex(x=>x.id===t.id)+1;
  const zone=v.finished?null:activeEventZone();
  const phase=v.phase, id=v.event?.id;
@@ -1672,10 +1685,10 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const label=phase==='DO'?'Bekijk de gebeurtenis':phase==='CHECK'?'Bekijk de bevindingen':'Bekijk de terugblik';
  const open=zone&&document.querySelector('.scene-card:not([hidden])')?.dataset.key===key;
  const sceneButton=zone?`<button type="button" class="scene-pin ${zone.x>75?'edge':''} ${zone.y<27?'high':''}" style="--x:${zone.x}%;--y:${zone.y}%" data-board-focus="scene-pin" aria-label="${esc(zone.name+' · '+label)}" aria-controls="scene-card" aria-expanded="${!!open}" onclick="setSceneCard(true)"><img src="../assets/speelvlak/bram-${Number(id)}.webp" alt="">${icon('info',16)}<span>${esc(label)}</span>${icon('arrow',15)}</button>`:'';
- const illustrationYear=({2:2,3:3,6:4,7:5,9:6,8:7,12:8,15:9,16:10})[id];
- const photo=id===1?(phase==='DO'?'../assets/speelvlak/bridge.webp':'../assets/speelvlak/reopened.webp'):(illustrationYear ? '../assets/jaar/'+illustrationYear+'.webp?v=2' : null);
+ const illustration=sceneIllustrations[id];
+ const photo=zone?'../assets/'+(illustration||'speelvlak/bram-'+Number(id)+'.webp'):'';
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
- const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header>${photo?`<img alt="" src="${photo}">`:''}${details}</aside>`:'';
+ const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header><img${illustration?'':' class="scene-portrait"'} alt="" src="${photo}">${details}</aside>`:'';
  return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${!v.finished&&phase==='PLAN'?'office':''}"><div class="scene-location">${locationMapMarkup(mapStates)}${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="${v.finished?'Eindstand':'Actuele vraag en toelichting'}">${v.finished?`<section class="task task-fixed final-task">${finalPanel()}</section>`:taskPanel(t)}</div></div></div></div>`;
 }
 window.closeMapStatus=source=>{
