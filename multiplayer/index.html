@@ -1554,7 +1554,6 @@ const mapArtwork=new Map([
  ['response','<use href="#ndd-truck" x="-32" y="-9"/><use href="#ndd-truck" x="27" y="12"/><path d="m-15-7-12 19m32 4 14-22" stroke="#ffda59" stroke-width="3" stroke-dasharray="4 4"/>'],
  ['coordination','<path d="M-38 14 0-10 38 14" stroke="#7de4ce" stroke-width="5"/><circle cy="-10" r="6" fill="#ffdd73"/><use href="#ndd-truck" x="-38" y="14"/><use href="#ndd-truck" x="38" y="14"/>'],
  ['partners','<path d="m-42 14 42-27 42 27H-42" stroke="#7de4ce" stroke-width="4"/><circle cy="-13" r="8" fill="#eaffd3"/><use href="#ndd-truck" x="-42" y="14"/><use href="#ndd-truck" x="42" y="14"/>'],
- ['pilot','<path d="M-20 8h40" stroke="#fff4b1" stroke-width="2" stroke-dasharray="3 4"/><circle r="8" fill="#227888" stroke="#bafcde" stroke-width="3"/><circle r="17" stroke="#bafcde" stroke-width="2" stroke-dasharray="5 4"/>'],
  ['network','<path d="M-29 12 0-11 30 9" stroke="#9fead7" stroke-width="3"/><circle cx="-29" cy="12" r="6" fill="#87e5c7"/><circle cy="-11" r="7" fill="#eefcd4"/><circle cx="30" cy="9" r="6" fill="#87e5c7"/>'],
  ['maintenance','<path d="m-37 14 72-26" stroke="#f2bc62" stroke-width="8" stroke-dasharray="6 6"/>'],
  ['combined','<path d="m-46 17 58-19" stroke="#8fe0bc" stroke-width="6" stroke-dasharray="7 4"/><ellipse cx="22" cy="8" rx="22" ry="8" fill="#77cce6" stroke="#d0faef" stroke-width="2"/><use href="#ndd-tree" x="-18" y="-7"/><use href="#ndd-tree" x="14" y="-12"/>']
@@ -1582,7 +1581,7 @@ function locationMapStates(team,game){
   const active=revealed&&zone.events.includes(current);
   const event=active?{id:current,year:game.year,record:team.events?.[current]}:history[0];
   if(!event)return [];
-  const {id,record}=event;
+  const {id,record,year}=event;
   const results=mapEventScenes[id];
   const choice=record?.choice;
   const option=record?.result||(active&&id===1)?['A','B','C'].indexOf(choice)+1:0;
@@ -1592,7 +1591,7 @@ function locationMapStates(team,game){
   const constrained=option===3&&constrainedMapScenes[id]&&record?.result?.notes?.some(note=>note.includes('Beperkte uitvoeringsgereedheid'));
   if(constrained)[art,title]=constrainedMapScenes[id];
   const risks=(team.risks||[]).filter(r=>r.open&&zone.events.includes(Number(r.origin)));
-  return [{zone,active,art,title,id,option,history,risks,constrained}];
+  return [{zone,active,art,title,id,year,option,history,risks,constrained}];
  });
 }
 
@@ -1600,7 +1599,7 @@ function eventMapArtwork(state){
  const {id,art,option}=state;
  if(id===1||id===7)return bridgeMapArtwork(art);
  const anchor=mapArtAnchors[id];
- if(!anchor)return '';
+ if(!anchor||art==='pilot')return '';
  const temporary=(id===9&&art==='pump')||(id===15&&['storm','response'].includes(art));
  if(temporary&&!state.active)return '';
  const physical=mapArtwork.get(art);
@@ -1612,14 +1611,15 @@ function eventMapArtwork(state){
 function locationMapMarkup(states){
  if(!states.length)return '';
  const effects=states.map(eventMapArtwork).join('');
- const pins=states.map(({zone,id,art,title,option,active,risks,constrained})=>{
+ const pins=states.map(({zone,id,art,title,year,option,active,risks,constrained})=>{
   const [x,y]=mapStatusAnchors[zone.id];
   const risk=risks.length>0;
   const tone=art==='closed'?'closed':risk||constrained||['attention','works'].includes(art)||option<=1?'attention':'settled';
   const decisionIcon=mapDecisionIcons[art];
+  const label=[zone.name,active?'':'Jaar '+year,title].filter(Boolean).join(' · ');
   return `<button type="button" class="location-map-pin" style="--map-x:${x}%;--map-y:${y}%;--map-x-scale:${(x-50)/100};--map-y-scale:${(y-50)/100}"
    data-tone="${tone}" data-active="${active}" data-board-focus="map-${zone.id}" aria-haspopup="dialog"
-   aria-label="${esc(zone.name+' · '+title+(risk?' · Open risico':''))}" title="${esc(zone.name+' · '+title)}"
+   aria-label="${esc(label+(risk?' · Open risico':''))}" title="${esc(label)}"
    onclick="showMapLocation('${zone.id}')">
    ${eventIcon(id)}${risk?'<span class="location-map-risk" aria-hidden="true">!</span>':decisionIcon?`<span class="location-map-change" aria-hidden="true">${icon(decisionIcon,11)}</span>`:''}
    ${active?`<span class="location-map-caption">${esc(title)}</span>`:''}</button>`;
