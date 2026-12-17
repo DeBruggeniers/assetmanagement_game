@@ -780,26 +780,46 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .playfield .scene-pin:focus-visible{outline:3px solid #102f45;outline-offset:3px}
 .playfield .scene-pin>svg{flex:none}
 .playfield .scene-pin>img{pointer-events:auto}
-/* Overlay follows the same cover scaling as the playfield background. */
-.bridge-map-layer{
+/* Keep the artwork aligned with the left half of the playfield panorama. */
+.location-map-art{
  position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1672/941;
  transform:translate(-50%,-50%);pointer-events:none
 }
-.bridge-map-layer>svg{display:block;width:100%;height:100%}
+.location-map-art svg{display:block;width:100%;height:100%}
+.location-map-pins{position:absolute;inset:0;pointer-events:none}
+.location-map-pin{
+ position:absolute;left:var(--map-x);top:var(--map-y);transform:translate(-50%,-50%);
+ pointer-events:auto;display:inline-flex;align-items:center;gap:4px;
+ min-width:33px;min-height:33px;padding:4px 6px;background:#123d45;color:#fff;
+ border:1px solid #b2dbc9;border-radius:8px;box-shadow:0 2px 6px #14344866;
+ font-size:clamp(.65rem,1.4cqw,.82rem);font-weight:750;text-align:left;line-height:1.15
+}
+.location-map-pin[data-active="true"]{z-index:1;max-width:min(28%,180px)}
+.location-map-pin[data-tone=closed]{background:#8c2e2e;border-color:#ffc1ab}
+.location-map-pin[data-tone=attention]{background:#694111;border-color:#ffe28e}
+.location-map-pin:is(:hover,:focus-visible){z-index:2;border-color:#fff;outline:2px solid #ffe190}
+.location-map-pin svg{width:17px;height:17px;flex:none}
+.location-map-risk,.location-map-change{
+ position:absolute;right:-5px;top:-7px;min-width:15px;text-align:center;padding:1px 3px;
+ border:1px solid #624215;border-radius:10px;background:#ffdd91;color:#503005;font-size:.73rem
+}
+.location-map-change{border-color:#315c6b;background:#e6f4f4;color:#123d45;padding:1px}
+.location-map-change svg{display:block;width:11px;height:11px}
 @media(min-width:851px){
- .bridge-map-layer{width:max(100%,177.6833cqh);clip-path:inset(0 max(0px,calc((177.6833cqh - 100cqw) / 2)) round 10px)}
+ .location-map-art{width:max(100%,177.6833cqh);clip-path:inset(0 max(0px,calc((177.6833cqh - 100cqw) / 2)) round 10px)}
+ .location-map-pin{
+  --map-width:max(100cqw,177.6833cqh);--map-height:max(56.28cqw,100cqh);
+  left:clamp(35px,calc(50% + var(--map-x-scale)*var(--map-width)),calc(100% - 35px));
+  top:clamp(18px,calc(50% + var(--map-y-scale)*var(--map-height)),calc(100% - 42px))
+ }
+ .location-map-pin[data-active="true"]{
+  left:clamp(70px,calc(50% + var(--map-x-scale)*var(--map-width)),calc(100% - 70px))
+ }
 }
-.bridge-map-pin{
- position:absolute;top:75%;left:61%;transform:translateX(-50%);pointer-events:auto;
- display:flex;align-items:center;gap:6px;max-width:37%;min-height:36px;padding:4px 8px;
- border:1px solid #b2dbc9;border-radius:8px;background:#123d45;color:#fff;
- font-size:clamp(.65rem,1.4cqw,.82rem);font-weight:750;text-align:left;line-height:1.15;
- box-shadow:0 2px 6px #14344866
+@media(max-width:480px){
+ .location-map-pin[data-active="true"]{max-width:36%}
+ .location-map-pin[data-board-focus="map-viaduct"]{left:82%}
 }
-.bridge-map-pin[data-state=closed]{background:#8c2e2e;border-color:#ffc1ab}
-.bridge-map-pin[data-state=works],.bridge-map-pin[data-state=attention]{background:#694111;border-color:#ffe28e}
-.bridge-map-pin svg{width:16px;height:16px;flex:none}
-.bridge-map-pin small{display:block;color:#ffdd91;font-size:.95em}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -1470,34 +1490,169 @@ function finalTeamLogo(team){
  return [1,2,3,4].includes(id)?`<img class="final-team-logo" src="./assets/team-${id}.webp" alt="" width="52" height="52">`:'';
 }
 function finalPanel(){let ranks=[...v.teams].sort((a,b)=>b.final-a.final);return `<div class="final-panel"><img class="year-scene" alt="" src="../assets/jaar/eindstand.webp"><h2>Eindstand · Jaar ${v.year}</h2><p>De eindscore houdt rekening met maatschappelijke prestaties, financiële reserves en openstaande risico’s.</p><ol>${ranks.map(t=>`<li>${finalTeamLogo(t)}<b>${esc(t.name)}</b> · ${f1(t.final)} punten<div class="small">Bereikbaarheid <b>${esc(t.b)}</b> · Leefbaarheid <b>${esc(t.l)}</b> · Veiligheid <b>${esc(t.v)}</b></div></li>`).join('')}</ol></div>`;}
-const bridgeChoices={
- 1:{A:['repaired','Brug weer open'],B:['repaired','Brug gericht hersteld'],C:['renovated','Onderdelen vervangen']},
- 7:{A:['repaired','Brug weer open'],B:['renovated','Brug gerenoveerd'],C:['replaced','Nieuwe brug in gebruik']}
+const mapEventScenes={
+ 1:[['closed','Brug gestremd'],['repaired','Brug weer open'],['repaired','Brug gericht hersteld'],['renovated','Onderdelen vervangen']],
+ 2:[['attention','Objecten ontbreken'],['attention','Planning ongewijzigd'],['audit','Gerichte data-audit'],['inventory','Areaal geïnventariseerd']],
+ 3:[['conflict','Onveilige fietsoversteek'],['communication','Bewoners geïnformeerd'],['crossing','Oversteek aangepast'],['cycle','Fietsroute heringericht']],
+ 4:[['trucks','Meer vrachtverkeer'],['trucks','Verkeersdruk blijft'],['traffic','Verkeer bijgestuurd'],['routing','Logistieke afspraken']],
+ 5:[['attention','Specialisten vertrekken'],['external','Externe inhuur'],['training','Kennisoverdracht'],['process','Werkwijzen vastgelegd']],
+ 6:[['attention','Onderhoud loopt achter'],['notice','Boete opgelegd'],['joint','Gezamenlijk verbeterplan'],['contract','Opnieuw aanbesteden']],
+ 7:[['attention','Brug valt vaker uit'],['repaired','Brug weer open'],['renovated','Brug gerenoveerd'],['replaced','Nieuwe brug in gebruik']],
+ 8:[['crack','Scheur gemeld'],['crack','Doorgang beschikbaar'],['weight','Gewichtsbeperking'],['strengthened','Viaduct versterkt']],
+ 9:[['flood','Water op de weg'],['pump','Weg weer begaanbaar'],['drainage','Afwatering verbeterd'],['basin','Waterberging aangelegd']],
+ 10:[['dry','Bomen vallen uit'],['plant','Dezelfde soorten herplant'],['resilient','Klimaatbestendige herplant'],['green','Groen gebiedsgericht aangepakt']],
+ 11:[['attention','Dashboard wijkt af'],['attention','Dashboard blijft in gebruik'],['dataLink','Datakoppeling hersteld'],['process','Informatieketen aangepast']],
+ 12:[['opportunity','Voorspellend onderhoud mogelijk'],['attention','Geen uitrol'],['pilot','Pilot bij VRI’s'],['network','Voorspelling uitgerold']],
+ 13:[['attention','Prioriteiten gewijzigd'],['notice','Programma gehandhaafd'],['priority','Deels herprioriteerd'],['program','Programma herzien']],
+ 14:[['attention','Besparing nodig'],['cut','Generieke korting'],['priority','Risicogestuurd prioriteren'],['process','Werkwijzen geoptimaliseerd']],
+ 15:[['storm','Meerdere stormincidenten'],['response','Ploegen per incident'],['coordination','Gecoördineerde inzet'],['partners','Gezamenlijke crisisaanpak']],
+ 16:[['opportunity','Kans om werk te koppelen'],['maintenance','Regulier onderhoud'],['cycle','Onderhoud en fietsveiligheid'],['combined','Gecombineerd gebiedsontwerp']]
 };
-function bridgeMapState(team, game){
+
+// Coordinates are percentages of the illustrated left half of the panorama.
+const mapStatusAnchors={
+ bridge:[71,74],data:[46,28],cycle:[36,79],logistics:[81,40],staff:[29,55],
+ viaduct:[89,77],water:[75,52],green:[14,46],policy:[29,16],area:[48,71]
+};
+const mapArtAnchors={
+ 3:[29,73],4:[83,30],8:[84,68],9:[77,43],10:[25,37],
+ 12:[60,21],15:[46,45],16:[42,82]
+};
+const mapDecisionIcons={
+ attention:'alert',opportunity:'info',audit:'target',inventory:'check',
+ external:'users',training:'book',process:'layers',notice:'book',joint:'users',contract:'refresh',
+ dataLink:'check',pilot:'target',network:'layers',priority:'target',program:'refresh',cut:'coins'
+};
+const mapArtwork=new Map([
+ // Physical changes use symbols and paths attached to the drawn infrastructure.
+ ['conflict','<path d="M-33 10 31-9M-14-17 12 19" stroke="#ffe075" stroke-width="4" stroke-dasharray="6 4"/><circle r="12" fill="#a83629"/><path d="M0-6V1m0 5h.1" stroke="white" stroke-width="3"/>'],
+ ['communication','<path d="M-25 8h50" stroke="#fef0a0" stroke-width="4" stroke-dasharray="6 5"/><path d="M-9-17H9v13h-8l-5 5v-5h-5z" fill="#ffda59"/>'],
+ ['crossing','<path d="m-28 11 56-23" stroke="#f9f9e9" stroke-width="16"/><path d="m-24 10 53-22" stroke="#277f61" stroke-width="8" stroke-dasharray="5 6"/>'],
+ ['cycle','<path d="M-45 21Q-19 18-16 5T17-9L44-17" stroke="#123b44" stroke-width="10"/><path d="M-45 21Q-19 18-16 5T17-9L44-17" stroke="#76e1bc" stroke-width="6"/><path d="m34-20 10 3-5 9" stroke="#edf9de" stroke-width="3"/>'],
+ ['trucks','<path d="M-49 14Q-27-9 12 0l38 8" stroke="#e97852" stroke-width="9" stroke-dasharray="7 7"/><use href="#ndd-truck" x="-14" y="-3"/><use href="#ndd-truck" x="30" y="3"/>'],
+ ['traffic','<path d="M-44 12Q-15-9 46 8" stroke="#fbd772" stroke-width="5"/><path d="m37-1 9 9-11 5" stroke="#fff4c4" stroke-width="3"/><use href="#ndd-truck" x="-10"/>'],
+ ['routing','<path d="M-44 12Q-15-9 46 8" stroke="#74d9b8" stroke-width="5" stroke-dasharray="8 5"/><path d="m37-1 9 9-11 5" stroke="#edffed" stroke-width="3"/><use href="#ndd-truck" x="-14"/>'],
+ ['crack','<path d="M-42-10 42 13" stroke="#ed8866" stroke-width="5" stroke-dasharray="7 5"/><path d="m-8-12 9 8-7 6 12 9" stroke="#fff5c3" stroke-width="4"/>'],
+ ['weight','<path d="M-42-10 42 13" stroke="#f0c250" stroke-width="5" stroke-dasharray="7 5"/><circle r="13" fill="#fffcf0" stroke="#bc4035" stroke-width="4"/><use href="#ndd-truck" transform="scale(.68)"/>'],
+ ['strengthened','<path d="M-42-10 42 13" stroke="#7ee0c3" stroke-width="6"/><path d="M-32-3v10m19-5v11m20-5v13m20-7v12" stroke="#d7f0e2" stroke-width="4"/>'],
+ ['flood','<path d="M-56 4Q-39-22-9-15T55-8Q49 21 9 16T-56 4Z" fill="#4a9edc" fill-opacity=".72" stroke="#a8e7ff" stroke-width="2"/><use href="#ndd-waves"/>'],
+ ['pump','<path d="M-29 10q22 9 44-1" stroke="#80c7ef" stroke-width="4" stroke-dasharray="5 5"/><path d="M-12 7V-8h14V7h-14m14-4h13v-10h8" stroke="#faca60" stroke-width="4"/>'],
+ ['drainage','<path d="M-45 9Q-14 15 13-1l29-13" stroke="#7cd4ed" stroke-width="7"/><path d="m32-16 10 2-4 10" stroke="#d7f6ff" stroke-width="3"/>'],
+ ['basin','<ellipse rx="43" ry="15" fill="#398fb5" fill-opacity=".82" stroke="#9de9ba" stroke-width="4"/><use href="#ndd-waves"/>'],
+ ['dry','<ellipse rx="42" ry="14" fill="#ab6e35" fill-opacity=".62"/><path d="M-24 5v-17m0 7-7-5m7 4 7-8M18 7v-17m0 8-6-5m6 4 7-7" stroke="#f3d9a0" stroke-width="3"/>'],
+ ['plant','<use href="#ndd-tree" x="-20" transform="scale(.75)"/><use href="#ndd-tree" x="16" transform="scale(.75)"/>'],
+ ['resilient','<use href="#ndd-tree" x="-19"/><use href="#ndd-tree" x="17" y="3"/>'],
+ ['green','<ellipse rx="46" ry="16" fill="#4da66c" fill-opacity=".72"/><use href="#ndd-tree" x="-29"/><use href="#ndd-tree" x="-4" y="-6"/><use href="#ndd-tree" x="22"/>'],
+ ['storm','<path d="M-38-6h60q32 0 25-15M-43 4h39m-20 10h49q21 0 16 13" stroke="#e4edfb" stroke-width="4"/><path d="M-33 18l8 9m30-13 8 9" stroke="#ef9a52" stroke-width="4"/>'],
+ ['response','<use href="#ndd-truck" x="-32" y="-9"/><use href="#ndd-truck" x="27" y="12"/><path d="m-15-7-12 19m32 4 14-22" stroke="#ffda59" stroke-width="3" stroke-dasharray="4 4"/>'],
+ ['coordination','<path d="M-38 14 0-10 38 14" stroke="#7de4ce" stroke-width="5"/><circle cy="-10" r="6" fill="#ffdd73"/><use href="#ndd-truck" x="-38" y="14"/><use href="#ndd-truck" x="38" y="14"/>'],
+ ['partners','<path d="m-42 14 42-27 42 27H-42" stroke="#7de4ce" stroke-width="4"/><circle cy="-13" r="8" fill="#eaffd3"/><use href="#ndd-truck" x="-42" y="14"/><use href="#ndd-truck" x="42" y="14"/>'],
+ ['pilot','<path d="M-20 8h40" stroke="#fff4b1" stroke-width="2" stroke-dasharray="3 4"/><circle r="8" fill="#227888" stroke="#bafcde" stroke-width="3"/><circle r="17" stroke="#bafcde" stroke-width="2" stroke-dasharray="5 4"/>'],
+ ['network','<path d="M-29 12 0-11 30 9" stroke="#9fead7" stroke-width="3"/><circle cx="-29" cy="12" r="6" fill="#87e5c7"/><circle cy="-11" r="7" fill="#eefcd4"/><circle cx="30" cy="9" r="6" fill="#87e5c7"/>'],
+ ['maintenance','<path d="m-37 14 72-26" stroke="#f2bc62" stroke-width="8" stroke-dasharray="6 6"/>'],
+ ['combined','<path d="m-46 17 58-19" stroke="#8fe0bc" stroke-width="6" stroke-dasharray="7 4"/><ellipse cx="22" cy="8" rx="22" ry="8" fill="#77cce6" stroke="#d0faef" stroke-width="2"/><use href="#ndd-tree" x="-18" y="-7"/><use href="#ndd-tree" x="14" y="-12"/>']
+]);
+const mapSymbols=`<defs>
+ <g id="ndd-truck" stroke="#273d49" stroke-width="1.5"><path d="M-10-6H3v9h-13zM3-3h4l4 4v2H3z" fill="#ffe1a3"/><circle cx="-6" cy="4" r="2.5" fill="#273d49"/><circle cx="7" cy="4" r="2.5" fill="#273d49"/></g>
+ <g id="ndd-tree"><path d="M0 5v7" stroke="#5b452c" stroke-width="3"/><path d="M-10 4Q-10-3-4-5Q-4-13 2-12Q10-11 10 0Q12 8 0 8Q-9 8-10 4Z" fill="#56b76d" stroke="#dbf29b" stroke-width="2"/></g>
+ <path id="ndd-waves" d="M-23-4q6-4 12 0t12 0t12 0t12 0m-39 8q6-4 12 0t12 0t12 0" fill="none" stroke="#dcf8ff" stroke-width="2"/>
+ </defs>`;
+
+const constrainedMapScenes={
+ 12:['pilot','Uitrol beperkt door voorbereiding'],
+ 14:['notice','Optimalisatie beperkt uitvoerbaar'],
+ 15:['response','Gezamenlijke inzet loopt stroef']
+};
+
+function locationMapStates(team,game){
  const sequence=game.eventSequence||G.EVENT_SEQUENCE;
  const current=Number(game.event?.id);
- const active=!game.finished&&game.phase!=='PLAN'&&Object.hasOwn(bridgeChoices,current);
- const last=sequence.slice(0,game.year).findLast(id=>Object.hasOwn(bridgeChoices,id)&&team.events?.[id]?.result);
- const id=active?current:last;
- if(!id)return null;
-
- const record=team.events?.[id];
- const risks=(team.risks||[]).filter(r=>r.open&&Object.hasOwn(bridgeChoices,r.origin));
- const year=sequence.indexOf(id)+1;
- const history=(team.history||[]).findLast(entry=>entry.stage==='ACT'&&Number(entry.event)===Number(id)&&entry.year===year);
- if(active&&!record?.result){
-  if(current===7&&record?.choice==='C')return {art:'works',title:'Vervanging gekozen',note:'Het team heeft de vervanging vastgelegd. De uitkomst wordt zichtbaar bij Check.',risks};
-  if(current===1)return {art:'closed',title:'Brug gestremd',note:'De brug is uitgevallen. Het verkeer moet omrijden.',risks};
-  return {art:'attention',title:'Brug valt vaker uit',note:'De brug heeft steeds vaker storingen. Het team bepaalt de aanpak.',risks};
- }
- const [art,title]=bridgeChoices[id]?.[record?.choice]||['attention','Beperkingen bij de brug'];
- const choice=record?.choiceLabel||caseGuide[id]?.options[record?.choice]?.name||(record?.choice==='N'?'Noodmaatregel':'');
- return {art,title,year,choice,risks,measures:history?.labels||[]};
+ const revealed=!game.finished&&game.phase!=='PLAN';
+ const played=sequence.slice(0,game.year).map((id,index)=>({id:Number(id),year:index+1,record:team.events?.[id]}))
+   .filter(entry=>entry.record?.result);
+ return zones.flatMap(zone=>{
+  const history=played.filter(entry=>zone.events.includes(entry.id)).reverse();
+  const active=revealed&&zone.events.includes(current);
+  const event=active?{id:current,year:game.year,record:team.events?.[current]}:history[0];
+  if(!event)return [];
+  const {id,record}=event;
+  const results=mapEventScenes[id];
+  const choice=record?.choice;
+  const option=record?.result?['A','B','C'].indexOf(choice)+1:0;
+  let [art,title]=results[option];
+  if(active&&id===7&&choice==='C'&&!record?.result)[art,title]=['works','Vervanging gekozen'];
+  if(record?.result&&!option)[art,title]=['attention','Noodmaatregel uitgevoerd'];
+  const constrained=option===3&&constrainedMapScenes[id]&&record.result.notes?.some(note=>note.includes('Beperkte uitvoeringsgereedheid'));
+  if(constrained)[art,title]=constrainedMapScenes[id];
+  const risks=(team.risks||[]).filter(r=>r.open&&zone.events.includes(Number(r.origin)));
+  return [{zone,active,art,title,id,option,history,risks,constrained}];
+ });
 }
 
-// Dimensions and paths refer to the visible left half of the playfield panorama.
-function bridgeMapMarkup(state){
+function eventMapArtwork(state){
+ const {id,art,option}=state;
+ if(id===1||id===7)return bridgeMapArtwork(art);
+ const anchor=mapArtAnchors[id];
+ if(!anchor)return '';
+ const temporary=(id===9&&art==='pump')||(id===15&&['storm','response'].includes(art));
+ if(temporary&&!state.active)return '';
+ const physical=mapArtwork.get(art);
+ const effect=physical||`<circle r="20" fill="#${option?'317970':'98722a'}" fill-opacity=".56" stroke="#fff1ba" stroke-width="2" stroke-dasharray="5 4"/>`;
+ const otherIncidents=id===15&&art==='storm'?' <g transform="translate(475 296) scale(.48)">'+physical+'</g><g transform="translate(657 319) scale(.48)">'+physical+'</g>':'';
+ return `<g transform="translate(${anchor[0]*8.36} ${anchor[1]*4.705})">${effect}</g>${otherIncidents}`;
+}
+
+function locationMapMarkup(states){
+ if(!states.length)return '';
+ const effects=states.map(eventMapArtwork).join('');
+ const pins=states.map(({zone,id,art,title,option,active,risks,constrained})=>{
+  const [x,y]=mapStatusAnchors[zone.id];
+  const risk=risks.length>0;
+  const tone=art==='closed'?'closed':risk||constrained||['attention','works'].includes(art)||option<=1?'attention':'settled';
+  const decisionIcon=mapDecisionIcons[art];
+  return `<button type="button" class="location-map-pin" style="--map-x:${x}%;--map-y:${y}%;--map-x-scale:${(x-50)/100};--map-y-scale:${(y-50)/100}"
+   data-tone="${tone}" data-active="${active}" data-board-focus="map-${zone.id}" aria-haspopup="dialog"
+   aria-label="${esc(zone.name+' · '+title+(risk?' · Open risico':''))}" title="${esc(zone.name+' · '+title)}"
+   onclick="showMapLocation('${zone.id}')">
+   ${eventIcon(id)}${risk?'<span class="location-map-risk" aria-hidden="true">!</span>':decisionIcon?`<span class="location-map-change" aria-hidden="true">${icon(decisionIcon,11)}</span>`:''}
+   ${active?`<span class="location-map-caption">${esc(title)}</span>`:''}</button>`;
+ }).join('');
+ return `<div class="location-map-art"><svg viewBox="0 0 836 470.5" aria-hidden="true">${mapSymbols}${effects}</svg></div>
+  <div class="location-map-pins">${pins}</div>`;
+}
+
+window.showMapLocation=zoneId=>{
+ const sequence=v.eventSequence||G.EVENT_SEQUENCE;
+ const team=v.me;
+ const state=team&&locationMapStates(team,v).find(entry=>entry.zone.id===zoneId);
+ if(!state)return;
+ const dialog=document.getElementById('detail-dialog');
+ dialog.querySelector('h2').textContent=state.zone.name;
+ const sections=[state.title];
+ if(state.art==='closed')sections.push('De brug is uitgevallen. Het verkeer moet omrijden.');
+ if(state.art==='works')sections.push('Het team heeft de vervanging vastgelegd. De uitkomst wordt zichtbaar bij Check.');
+ const riskOrigins=new Set(state.risks.map(r=>Number(r.origin)));
+ for(const {id,record,year} of state.history){
+  const scene=mapEventScenes[id][['A','B','C'].indexOf(record.choice)+1];
+  const choice=record.choiceLabel||caseGuide[id]?.options[record.choice]?.name||(record.choice==='N'?'Noodmaatregel':scene[1]);
+  const act=(team.history||[]).findLast(entry=>entry.stage==='ACT'&&Number(entry.event)===id&&entry.year===year);
+  const label=caseGuide[id]?.title||state.zone.name;
+  const delta=record.result?.delta||{};
+  const effects=[['b','Bereikbaarheid'],['l','Leefbaarheid'],['v','Veiligheid']]
+   .filter(([key])=>Number.isFinite(delta[key])&&delta[key]!==0)
+   .map(([key,name])=>`${name} ${signedScore(delta[key])}`);
+  sections.push([`Jaar ${year} · ${label}`,`Do: ${choice}`,effects.join(' · '),act?.labels?.length?`Act: ${act.labels.join(' · ')}`:'',riskOrigins.has(id)?'Risico staat open.':''].filter(Boolean).join('\n'));
+  riskOrigins.delete(id);
+ }
+ if(riskOrigins.size){
+  const years=[...riskOrigins].map(id=>sequence.findIndex(entry=>Number(entry)===id)+1).filter(Boolean);
+  sections.push('Risico staat open.'+(years.length?' · Jaar '+years.join(', '):''));
+ }
+ dialog.querySelector('.detail-body').textContent=sections.join('\n\n');
+ dialog.addEventListener('close',()=>document.querySelector(`[data-board-focus="map-${zoneId}"]`)?.focus({preventScroll:true}),{once:true});
+ dialog.showModal();
+};
+function bridgeMapArtwork(art){
  const barrier='<path d="M0 10V1m32 9V1" stroke="#293b49" stroke-width="2.5"/><path d="M0 1h32" stroke="#fff9ee" stroke-width="8"/><path d="m3 4 5-6m6 6 5-6m6 6 5-6" stroke="#db4228" stroke-width="4"/>';
  const illustrations={
   closed:`<path d="M409 316 570 286" stroke="#b33431" stroke-width="15" opacity=".46"/><path d="M402 325C353 335 283 349 239 328S160 272 157 253" fill="none" stroke="#172f47" stroke-width="6" stroke-dasharray="9 7"/><path d="M402 325C353 335 283 349 239 328S160 272 157 253" fill="none" stroke="#ffda59" stroke-width="3.5" stroke-dasharray="9 7"/><path d="m151 267 6-14 13 7" fill="none" stroke="#ffda59" stroke-width="4"/><g transform="translate(386 322) rotate(-12)">${barrier}</g><g transform="translate(558 289) rotate(-12)">${barrier}</g>`,
@@ -1507,29 +1662,12 @@ function bridgeMapMarkup(state){
   renovated:'<path d="m416 313 139-25m-123 10 101-17" stroke="#b7f5de" stroke-width="3.5" stroke-linecap="round"/>',
   replaced:'<path d="m400 317 164-29" stroke="#172f45" stroke-width="12"/><path d="m400 314 164-29" stroke="#e8f4f4" stroke-width="7"/><path d="m402 312 161-29" stroke="#417a92" stroke-width="3"/><path d="M423 308q50-65 119-21m-103 6v11m20-23v19m23-23v19m25-15v11m19-8v4" fill="none" stroke="#12394b" stroke-width="5"/><path d="M423 308q50-65 119-21m-103 6v11m20-23v19m23-23v19m25-15v11m19-8v4" fill="none" stroke="#b9e2f0" stroke-width="2.5"/>'
  };
- const risk=state.risks.length?' · Open risico':'';
- return `<div class="bridge-map-layer"><svg viewBox="0 0 836 470.5" aria-hidden="true">${illustrations[state.art]}</svg>
-  <button type="button" class="bridge-map-pin" data-state="${state.art}" data-board-focus="bridge-status"
-   aria-haspopup="dialog" aria-label="Brug De Zeepoort · ${esc(state.title+risk)}" onclick="showBridgeMap()">
-   ${state.risks.length?icon('alert',15):eventIcon(7)}<span>${esc(state.title)}${state.risks.length?'<small>Open risico</small>':''}</span>
-  </button></div>`;
+ return illustrations[art]||'';
 }
-window.showBridgeMap=()=>{
- const state=bridgeMapState(v.me,v);
- if(!state)return;
- const dialog=document.getElementById('detail-dialog');
- dialog.querySelector('h2').textContent='Brug De Zeepoort';
- const sections=[state.title,state.note,state.choice?`Jaar ${state.year} · Do: ${state.choice}`:'',
-  state.measures?.length?`Act: ${state.measures.join(' · ')}`:'',
-  state.risks.length?`${state.risks.length===1?'Openstaand risico':'Openstaande risico’s'} · ${state.risks.map(r=>`jaar ${r.year??(v.eventSequence||G.EVENT_SEQUENCE).indexOf(r.origin)+1}`).join(', ')}`:''];
- dialog.querySelector('.detail-body').textContent=sections.filter(Boolean).join('\n\n');
- dialog.addEventListener('close',()=>document.querySelector('[data-board-focus="bridge-status"]')?.focus({preventScroll:true}),{once:true});
- dialog.showModal();
-};
 function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a,b)=>b.score-a.score).findIndex(x=>x.id===t.id)+1;
  const zone=v.finished?null:activeEventZone();
  const phase=v.phase, id=v.event?.id;
- const bridge=!v.finished&&phase!=='PLAN'?bridgeMapState(t,v):null;
+ const mapStates=phase!=='PLAN'||v.finished?locationMapStates(t,v):[];
  const key=[t.id,v.year,id,phase].join('-');
  const label=phase==='DO'?'Bekijk de gebeurtenis':phase==='CHECK'?'Bekijk de bevindingen':'Bekijk de terugblik';
  const open=zone&&document.querySelector('.scene-card:not([hidden])')?.dataset.key===key;
@@ -1538,7 +1676,7 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const photo=id===1?(phase==='DO'?'../assets/speelvlak/bridge.webp':'../assets/speelvlak/reopened.webp'):(illustrationYear ? '../assets/jaar/'+illustrationYear+'.webp?v=2' : null);
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
  const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header>${photo?`<img alt="" src="${photo}">`:''}${details}</aside>`:'';
- return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${!v.finished&&phase==='PLAN'?'office':''}"><div class="scene-location">${bridge?bridgeMapMarkup(bridge):''}${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="${v.finished?'Eindstand':'Actuele vraag en toelichting'}">${v.finished?`<section class="task task-fixed final-task">${finalPanel()}</section>`:taskPanel(t)}</div></div></div></div>`;
+ return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${!v.finished&&phase==='PLAN'?'office':''}"><div class="scene-location">${locationMapMarkup(mapStates)}${sceneButton}${resources(t,key)}</div>${card}<div class="focus-action" aria-label="${v.finished?'Eindstand':'Actuele vraag en toelichting'}">${v.finished?`<section class="task task-fixed final-task">${finalPanel()}</section>`:taskPanel(t)}</div></div></div></div>`;
 }
 window.closeMapStatus=source=>{
  const details=source.closest('details');details.open=false;details.querySelector('summary').focus({preventScroll:true});
