@@ -916,7 +916,7 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-dialog-legend{display:flex;flex-wrap:wrap;gap:6px 13px;color:#425968;margin:8px 0 0;font-size:.72rem}
 @media(max-width:1050px){.dev-dialog-main{grid-template-columns:1fr}.dev-dialog-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dev-dialog-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}dialog.dev-dialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}}
-.dev-dialog-tabs{grid-template-columns:repeat(8,minmax(0,1fr))}
+.dev-dialog-tabs{grid-template-columns:repeat(7,minmax(0,1fr))}
 .dev-project-info{display:grid;gap:6px;margin:.45rem 0 0}
 .dev-project-info div{border-top:1px solid #e6eceb;padding-top:5px}
 .dev-project-info dt{font-size:.77rem;font-weight:750;color:#183748}
@@ -970,7 +970,7 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-emblem{display:inline-grid;flex:none;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--dev-tint,#eff5f5);color:var(--dev-accent,#21686a)}
 .dev-emblem svg{display:block;position:static;width:auto;height:auto;pointer-events:none}
 .dev-dialog-tabs .path-chip{grid-template-columns:auto minmax(0,1fr) auto}
-.dev-dialog-tabs .path-chip:first-child{grid-template-columns:1fr}
+.dev-dialog-tabs .path-chip b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dev-dialog-tabs .path-chip .dev-emblem{width:24px;height:24px;border-radius:7px}
 .dev-dialog-tabs .path-chip:not(.active){border-bottom:2px solid var(--dev-accent)}
 .dev-tree-heading>strong{display:flex;gap:8px;align-items:center}
