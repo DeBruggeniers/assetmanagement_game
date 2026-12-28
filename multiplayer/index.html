@@ -846,6 +846,46 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .dev-details small{display:block;color:#435760}.dev-details summary{cursor:pointer;font-size:.76rem}
 .dev-related{background:none;border:0;text-decoration:underline;color:#155a69;font:inherit;padding:0}
 .btn.dev-choose{background:#116975;color:#fff;white-space:nowrap;min-height:36px;font-size:.78rem}
+.dev-hub-board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.33fr) minmax(0,1fr);grid-template-areas:"O art S" "L art M" "P art I" ". E .";gap:9px;align-items:stretch;width:100%;margin:auto 0;padding:13px;border:1px solid #e6decb;border-radius:12px;background:#faf6ed}
+.dev-hub-art{grid-area:art;display:grid;place-items:center;min-width:0;margin:0}
+.dev-hub-art img{width:100%;max-height:250px;object-fit:contain;display:block;border-radius:12px;mix-blend-mode:multiply}
+.dev-hub-theme{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:56px;padding:8px 10px;text-align:left;border:1px solid #d6e0e1;border-radius:8px;background:#fffdf8;color:#183748}
+.dev-hub-theme:hover,.dev-hub-theme:focus-visible{border-color:#168092;background:#ecf7f7}
+.dev-hub-theme strong{font-size:.77rem;line-height:1.12;overflow-wrap:anywhere}
+.dev-hub-score{font-size:.92rem;font-weight:800;line-height:1;color:#206554;font-variant-numeric:tabular-nums}
+.dev-hub-score small{font-size:.71rem;font-weight:600;color:#52666e}
+.dev-hub-level{height:4px;border-radius:5px;background:#e8edeb;overflow:hidden;margin-top:3px}
+.dev-hub-level i{display:block;height:100%;background:#359474;border-radius:inherit}
+.dev-hub-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.dev-hub-heading span{color:#246651;background:#e6f4e9;border-radius:20px;padding:3px 10px;white-space:nowrap;font-size:.75rem;font-weight:750}
+dialog.dev-dialog{position:fixed;inset:0;width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;border:1px solid #c6d5d9;border-radius:14px;background:#fffaf0;color:#15374a;box-shadow:0 18px 70px #112c3b66}
+dialog.dev-dialog::backdrop{background:#102e41aa}
+.dev-dialog-shell{display:grid;gap:13px;padding:clamp(12px,1.5vw,25px)}
+.dev-dialog-header,.dev-dialog-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dev-dialog-header h2{margin:0;font-size:clamp(1.2rem,2vw,1.65rem)}
+.dev-dialog-close{min-width:42px}
+.dev-dialog-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.dev-dialog-tabs button{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px;text-align:left;overflow-wrap:anywhere;font-weight:750}
+.dev-dialog-tabs button span{font-size:.72rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dev-dialog-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,22%);gap:13px;align-items:start}
+.dev-dialog-map{min-width:0}
+.dev-dialog .dev-tree-heading{margin-bottom:7px}
+.dev-dialog .dev-tree-scroll{scrollbar-gutter:auto}
+.dev-dialog .dev-tree{min-width:655px;height:370px}
+.dev-dialog .dev-card{height:77px;gap:5px;padding:6px 8px;font-size:clamp(.75rem,1vw,.94rem)}
+.dev-dialog .dev-card.chosen,.dev-dialog .dev-card[aria-pressed=true]{padding:5px 7px}
+.dev-dialog .dev-card small{display:flex;flex-wrap:wrap;gap:3px 7px;font-size:.68rem}
+.dev-dialog .dev-card small b{white-space:nowrap}
+.dev-dialog .dev-details{align-items:flex-start;flex-direction:column;gap:12px;font-size:.96rem;padding:13px}
+.dev-dialog .dev-details small{margin-top:5px;font-size:.78rem}
+.dev-dialog .dev-details strong{display:block;line-height:1.25}
+.dev-dialog .dev-details .dev-description{font-size:.83rem;color:#364f5c;margin:7px 0}
+.dev-dialog .dev-details details{margin-top:8px}
+.dev-dialog .dev-details button{white-space:normal;text-align:left}
+.dev-dialog-footer{padding-top:10px;border-top:1px solid #e4dccb;flex-wrap:wrap;font-size:.83rem}
+.dev-dialog-legend{display:flex;flex-wrap:wrap;gap:6px 13px;color:#425968;margin:8px 0 0;font-size:.72rem}
+@media(max-width:1050px){.dev-dialog-main{grid-template-columns:1fr}.dev-dialog-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.dev-hub-board{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"art art" "O S" "L M" "P I" "E E";padding:8px}.dev-hub-art img{max-height:170px}.dev-hub-theme{min-height:50px;padding:6px}.dev-dialog-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}dialog.dev-dialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -955,6 +995,7 @@ function startFullscreen(){
  }
 }
 function renderLogin(){
+ window.closeDevelopmentDialog?.();
  document.getElementById('bar').innerHTML='';
  document.getElementById('app').innerHTML=`<main class="game-start">
   <div class="game-start__hero">
@@ -1369,7 +1410,7 @@ function planTreeTotal(team, selected){
 }
 function planTreeGraph(projects, focus){
  const points=new Map(), xs=[30,285,540,795];
- const rows={1:[148],2:[82,214],3:[54,154,254]};
+ const rows={1:[146],2:[76,221],3:[52,146,240]};
  for(const [index,level] of [2,3,4,5].entries()){
   const column=projects.filter(project=>project.level===level);
   column.forEach((project,row)=>points.set(project.id,{x:xs[index],y:rows[column.length][row]}));
@@ -1377,9 +1418,9 @@ function planTreeGraph(projects, focus){
  const paths=projects.flatMap(project=>project.required.flat().flatMap(id=>{
   if(!points.has(id))return [];
   const start=points.get(id), end=points.get(project.id);
-  const x=start.x+197, y=start.y+30, dx=end.x-4, dy=end.y+30;
+  const x=start.x+197, y=start.y+38, dx=end.x-4, dy=end.y+38;
   if(dx-x<100)return [`<path d="M${x},${y} C${x+24},${y} ${dx-24},${dy} ${dx},${dy}"/>`];
-  const rail=y<165?42:330;
+  const rail=y<165?41:344;
   return [`<path d="M${x},${y} h19 V${rail} H${dx-16} V${dy} H${dx}"/>`];
  })).join('');
  const cards=projects.map(project=>{
@@ -1387,11 +1428,11 @@ function planTreeGraph(projects, focus){
   const selected=!!drafts.plans[project.id];
   const state=project.done?'Afgerond':selected?'Gekozen':project.available?'Beschikbaar':'Gesloten';
   const symbol=project.done||selected?'✓':project.available?'○':'▣';
-  return `<button type="button" class="dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" style="left:${point.x/10.25}%;top:${point.y}px" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} OF" aria-pressed="${focus?.id===project.id}" onclick="focusDevelopment('${project.id}')"><span>${esc(planProjectName(project.id))}</span><small>${symbol} ${state}<b>${project.cost} OF</b></small></button>`;
+  return `<button type="button" class="dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" style="left:${point.x/10.25}%;top:${point.y}px" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} OF" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')"><span>${esc(planProjectName(project.id))}</span><small>${symbol} ${state}<b>${project.cost} OF</b></small></button>`;
  }).join('');
  return `<div class="dev-tree-scroll"><div class="dev-tree">
  ${xs.map((x,index)=>`<span class="dev-stage" style="left:${x/10.25}%">Niveau ${index+2}</span>`).join('')}
- <svg viewBox="0 0 1025 342" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#667f89" stroke-width="1.5"/></marker></defs><g fill="none" stroke="#667f89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dev-arrow)">${paths}</g></svg>
+ <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#667f89" stroke-width="1.5"/></marker></defs><g fill="none" stroke="#667f89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dev-arrow)">${paths}</g></svg>
  ${cards}</div></div>`;
 }
 function planTreeDetails(team, project, selected){
@@ -1399,48 +1440,122 @@ function planTreeDetails(team, project, selected){
  const picked=!!drafts.plans[project.id];
  const required=project.required.map(group=>group.map(id=>esc(planProjectName(id))).join(' + ')).join(' óf ');
  const relation=planTreeLinks.filter(([from,to])=>[from,to].includes(project.id));
- const affordable=planTreeTotal(team,[...selected,project])<=team.ip;
- const button=!team.plans[v.year]&&!project.done&&project.available?`<button type="button" class="btn ${picked?'secondary':'dev-choose'}" onclick="toggleDevelopment('${project.id}')" ${!picked&&!affordable?'disabled':''}>${picked?'Uit plan halen':`Project kiezen · ${project.cost} OF`}</button>`:'';
- return `<div class="dev-details"><div><strong>${esc(planProjectName(project.id))}</strong>
+ const affordable=picked||planTreeTotal(team,[...selected,project])<=team.ip;
+ const description=DB.ontwikkelprojecten.find(item=>item.id===project.id)?.omschrijving;
+ const button=!team.plans[v.year]&&!project.done&&project.available?`<button type="button" class="btn ${picked?'secondary':'dev-choose'}" data-development-focus="choose-project" onclick="toggleDevelopment('${project.id}')" ${!picked&&!affordable?'disabled':''}>${picked?'Uit plan halen':`Project kiezen · ${project.cost} OF`}</button>`:'';
+ return `<aside class="dev-details"><div><strong>${esc(planProjectName(project.id))}</strong>
+ ${description?`<p class="dev-description">${esc(description)}</p>`: ''}
  ${required?`<small>Vooraf nodig: ${required}${project.unlocked?' ✓':''}</small>`:''}
  ${!project.levelAvailable&&!project.done?`<small>Bereik eerst niveau ${project.level-1}.</small>`:''}
  ${project.available&&!affordable&&!picked&&!team.plans[v.year]?'<small>Onvoldoende Ontwikkelfiches voor dit project.</small>':''}
  ${relation.length?`<details><summary>Verbanden met andere thema’s</summary>${relation.map(([from,to])=>{
   const other=from===project.id?to:from;
   return `<small><button type="button" class="dev-related" onclick="focusDevelopment('${other}')">${from===project.id?'Naar':'Van'} ${esc(planProjectName(other))}</button></small>`;
- }).join('')}</details>`:''}</div>${button}</div>`;
+ }).join('')}</details>`:''}</div>${button}</aside>`;
+}
+function developmentHub(team){
+ const average=PATHS.reduce((score,path)=>score+team.levels[path.code],0)/PATHS.length;
+ const themeCards=PATHS.map(path=>{
+  const score=team.levels[path.code];
+  return `<button type="button" class="dev-hub-theme" style="grid-area:${path.code}" aria-haspopup="dialog" aria-label="${esc(path.naam)}, ${f1(score)} uit 5. Bekijk ontwikkelprojecten" data-board-focus="development-hub-${path.code}" onclick="openDevelopmentDialog('${path.code}',this)"><strong>${esc(path.naam)}</strong><span class="dev-hub-score">${f1(score)} <small>/ 5</small></span><span class="dev-hub-level" aria-hidden="true"><i style="width:${score*20}%"></i></span></button>`;
+ }).join('');
+ return `<div class="dev-hub-heading"><h2>Jullie organisatieontwikkeling</h2><span>Gemiddeld ${f1(average)} / 5</span></div><div class="dev-hub-board"><figure class="dev-hub-art"><img src="assets/ontwikkeling-diorama.webp" width="640" height="640" alt="Miniatuur van een brug, dijk en fietspad in Noordzeeland"></figure>${themeCards}</div>`;
 }
 function developmentPlanUI(team){
  const selected=planTreeSelected(team);
  const used=planTreeTotal(team,selected);
  const saved=team.plans[v.year];
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-used} Ontwikkel Fiches beschikbaar`;
- let body, label, action;
- if(taskPane==='overview'){
-  const picks=saved?.picks||selected.map(project=>({projectId:project.id}));
-  body=`<h2>Kies jullie ontwikkelplan</h2><div class="plan-review-list">${picks.length?picks.map(pick=>`<div class="plan-review-item"><strong>${esc(planProjectName(pick.projectId))}</strong>${!saved?`<button class="btn secondary" type="button" onclick="toggleDevelopment('${pick.projectId}')">Verwijderen</button>`:''}</div>`).join(''):'<p>Geen ontwikkelprojecten gekozen.</p>'}</div>`;
-  label='Plan vastleggen';action='submitDevelopment()';
- }else if(taskPane==='projects'){
-  const theme=PATHS.find(path=>path.code===planFocus)||PATHS[0];
-  const projects=(planTreeOrder[theme.code]||[]).map(id=>team.development.projects.find(project=>project.id===id)).filter(Boolean);
-  const focus=projects.find(project=>project.id===planTreeProject)||projects.find(project=>project.available)||projects[0];
-  body=`<h2>Ontwikkelboom</h2><div class="path-chips">${PATHS.map(path=>`<button class="path-chip ${theme.code===path.code?'active':''}" aria-pressed="${theme.code===path.code}" type="button" onclick="chooseDevelopmentTheme('${path.code}')">${esc(short[path.code])}</button>`).join('')}</div>
-  <div class="dev-tree-heading"><strong>${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div>
-  ${planTreeGraph(projects,focus)}${planTreeDetails(team,focus,selected)}`;
-  label='Naar overzicht';action="showTaskPane('overview')";
- }else{
-  body=`<h2>Kies jullie ontwikkelpad</h2><div class="path-list">${PATHS.map(path=>`<button type="button" class="path-row dev-theme" onclick="chooseDevelopmentTheme('${path.code}')"><strong>${esc(path.naam)}</strong><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</div>`;
-  label='Naar projecten';action="showTaskPane('projects')";
- }
- return `${tabs([['paths','1. Ontwikkelpaden'],['projects','2. Projecten'],['overview','3. Overzicht']])}<div class="task-pane-content plan-content dev-plan" role="tabpanel">${body}</div>
- <div class="task-footer"><span>${esc(summary)}</span>${!(saved&&taskPane==='overview')?`<button type="button" class="btn primary" onclick="${action}" ${used>team.ip&&taskPane==='overview'?'disabled':''}>${label} ${icon('arrow',16)}</button>`:''}</div>`;
+ const overview=taskPane==='overview';
+ const picks=saved?.picks||selected.map(project=>({projectId:project.id}));
+ const body=overview
+  ?`<h2>Kies jullie ontwikkelplan</h2><div class="plan-review-list">${picks.length?picks.map(pick=>`<div class="plan-review-item"><strong>${esc(planProjectName(pick.projectId))}</strong>${!saved?`<button class="btn secondary" type="button" onclick="toggleDevelopment('${pick.projectId}')">Verwijderen</button>`:''}</div>`).join(''):'<p>Geen ontwikkelprojecten gekozen.</p>'}</div>`
+  :developmentHub(team);
+ const action=overview
+  ?saved?'':`<button type="button" class="btn primary" onclick="submitDevelopment()" ${used>team.ip?'disabled':''}>Plan vastleggen ${icon('check',16)}</button>`
+  :`<button type="button" class="btn primary" aria-haspopup="dialog" data-board-focus="development-hub-open" onclick="openDevelopmentDialog(planFocus,this)">Naar ontwikkelingen ${icon('arrow',16)}</button>`;
+ return `${tabs([['paths','1. Ontwikkelpaden'],['overview','2. Overzicht']])}<div class="task-pane-content plan-content dev-plan" role="tabpanel">${body}</div><div class="task-footer"><span>${esc(summary)}</span>${action}</div>`;
 }
-window.chooseDevelopmentTheme=code=>{planTreeProject='';showPlanFocus(code);};
+
+let developmentDialogTrigger='';
+function getDevelopmentDialog(){
+ let dialog=document.getElementById('development-dialog');
+ if(dialog)return dialog;
+ dialog=document.createElement('dialog');
+ dialog.id='development-dialog';
+ dialog.className='dev-dialog';
+ dialog.setAttribute('aria-labelledby','development-dialog-heading');
+ dialog.addEventListener('close',()=>{
+  const trigger=developmentDialogTrigger;
+  developmentDialogTrigger='';
+  document.querySelectorAll('[data-board-focus]').forEach(button=>{
+   if(button.dataset.boardFocus===trigger)button.focus({preventScroll:true});
+  });
+ });
+ document.body.append(dialog);
+ return dialog;
+}
+function renderDevelopmentDialog(dialog=document.getElementById('development-dialog')){
+ if(!dialog)return;
+ const team=v?.me;
+ if(!team?.development||v.phase!=='PLAN'||v.finished){
+  if(dialog.open)dialog.close();
+  return;
+ }
+ const currentFocus=dialog.contains(document.activeElement)?document.activeElement?.dataset.developmentFocus:'';
+ const scroll=dialog.querySelector('.dev-tree-scroll')?.scrollLeft||0;
+ const detailsOpen=dialog.querySelector('.dev-details details')?.open;
+ const theme=PATHS.find(path=>path.code===planFocus)||PATHS[0];
+ const sameTheme=dialog.dataset.theme===theme.code;
+ dialog.dataset.theme=theme.code;
+ const projects=(planTreeOrder[theme.code]||[]).map(id=>team.development.projects.find(project=>project.id===id)).filter(Boolean);
+ const focus=projects.find(project=>project.id===planTreeProject)||projects.find(project=>project.available)||projects[0];
+ const selected=planTreeSelected(team);
+ const saved=team.plans[v.year];
+ const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
+ dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
+ <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${theme.code===path.code?'active':''}" type="button" aria-pressed="${theme.code===path.code}" data-development-focus="theme-${path.code}" onclick="chooseDevelopmentTheme('${path.code}')">${esc(short[path.code])}<span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
+ <div class="dev-dialog-main"><div class="dev-dialog-map"><div class="dev-tree-heading"><strong>${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div>${planTreeGraph(projects,focus)}<p class="dev-dialog-legend"><span>→ Vereiste voorloper</span><span>✓ Afgerond of gekozen</span><span>○ Beschikbaar</span><span>▣ Gesloten</span></p></div>${planTreeDetails(team,focus,selected)}</div>
+ <footer class="dev-dialog-footer"><strong>${esc(summary)}</strong><button class="btn primary" type="button" data-development-focus="overview" onclick="openDevelopmentOverview()">Naar overzicht ${icon('arrow',16)}</button></footer></div>`;
+ const restoredScroll=dialog.querySelector('.dev-tree-scroll');
+ if(restoredScroll&&sameTheme)restoredScroll.scrollLeft=scroll;
+ const details=dialog.querySelector('.dev-details details');
+ if(details)details.open=Boolean(detailsOpen);
+ if(currentFocus)dialog.querySelectorAll('[data-development-focus]').forEach(button=>{
+  if(button.dataset.developmentFocus===currentFocus)button.focus({preventScroll:true});
+ });
+}
+window.openDevelopmentDialog=(code, trigger)=>{
+ if(!v?.me?.development||v.phase!=='PLAN'||v.finished)return;
+ if(code!==planFocus)planTreeProject='';
+ planFocus=PATHS.some(path=>path.code===code)?code:PATHS[0].code;
+ const dialog=getDevelopmentDialog();
+ developmentDialogTrigger=trigger?.dataset.boardFocus||'development-hub-open';
+ renderDevelopmentDialog(dialog);
+ if(!dialog.open)dialog.showModal();
+};
+window.closeDevelopmentDialog=()=>document.getElementById('development-dialog')?.close();
+window.openDevelopmentOverview=()=>{
+ window.closeDevelopmentDialog();
+ showTaskPane('overview');
+ document.querySelector('#task .task-tab.active')?.focus({preventScroll:true});
+};
+window.chooseDevelopmentTheme=code=>{
+ planTreeProject='';
+ planFocus=code;
+ renderDevelopmentDialog();
+};
 window.focusDevelopment=id=>{
  const project=v.me?.development?.projects.find(item=>item.id===id);
  if(!project)return;
- planTreeProject=id;showPlanFocus(project.theme);
+ planTreeProject=id;
+ planFocus=project.theme;
+ renderDevelopmentDialog();
+ const card=document.querySelector(`#development-dialog [data-development-focus="project-${project.id}"]`);
+ card?.focus({preventScroll:true});
+ card?.scrollIntoView({block:'nearest',inline:'nearest'});
 };
+
 window.toggleDevelopment=id=>{
  const team=v.me;
  const project=team?.development?.projects.find(item=>item.id===id);
@@ -2152,6 +2267,8 @@ function render(){
  if(bram&&!bram.complete)bram.addEventListener('load',positionBoardNote,{once:true});
  positionBoardNote();
  refreshStakeholderLayout();
+ const developmentDialog=document.getElementById('development-dialog');
+ if(developmentDialog?.open)renderDevelopmentDialog(developmentDialog);
  updateRiskCard();
 }
 async function boot(){
