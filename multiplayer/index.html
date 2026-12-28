@@ -1003,6 +1003,8 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-link-mark{display:grid;place-items:center;min-width:12px;padding:0 2px;height:12px;border-radius:4px;background:var(--dev-connection);color:white;font-size:8px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
 @media(max-width:600px){.dev-hub-theme>.dev-emblem.dev-emblem-3d{width:29px;height:29px}}
 .dev-emblem.dev-emblem-3d[data-dev-sheet='projects']{background-image:url('assets/ontwikkel-projecticonen-3d.webp')}
+.dev-tint-definitions{position:absolute;width:0;height:0;pointer-events:none}
+.dev-emblem.dev-emblem-3d[data-dev-theme]{filter:var(--dev-tone,none)}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -1571,12 +1573,44 @@ const developmentProjectSymbols={
  E4A:'gauge', E4B:'flask', E5A:'book', E5B:'refresh'
 };
 
+function developmentTintRamp(color){
+ const rgb=color.slice(1).match(/.{2}/g).map(channel=>parseInt(channel,16));
+ const blend=(from,to,amount)=>from.map((value,index)=>value+(to[index]-value)*amount);
+ const shadow=blend(rgb,[11,19,23],.84);
+ // Map the midtones to the theme hue and leave the embossed highlights ivory.
+ const stops=[
+  [0,[5,9,13]],
+  [.18,shadow],
+  [.43,rgb],
+  [.65,blend(rgb,[255,248,225],.34)],
+  [.78,blend(rgb,[255,248,225],.55)],
+  [.89,[246,234,201]],
+  [1,[255,253,241]]
+ ];
+ return Array.from({length:65},(_,index)=>{
+  const at=index/64;
+  const upper=stops.findIndex(([threshold])=>threshold>=at);
+  if(upper===0)return stops[0][1];
+  const [a,start]=stops[upper-1], [b,end]=stops[upper];
+  return blend(start,end,(at-a)/(b-a));
+ });
+}
+
+function installDevelopmentTintFilters(){
+ const filters=Object.entries(developmentThemeVisuals).map(([code,theme])=>{
+  const ramp=developmentTintRamp(theme.color);
+  const channel=index=>ramp.map(point=>(point[index]/255).toFixed(4)).join(' ');
+  return `<filter id="dev-theme-tint-${code}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="${channel(0)}"/><feFuncG type="table" tableValues="${channel(1)}"/><feFuncB type="table" tableValues="${channel(2)}"/></feComponentTransfer></filter>`;
+ }).join('');
+ document.body.insertAdjacentHTML('beforeend',`<svg class="dev-tint-definitions" aria-hidden="true" focusable="false" width="0" height="0"><defs>${filters}</defs></svg>`);
+}
+
 function developmentEmblem(code, projectId, size=21){
  const symbol=developmentProjectSymbols[projectId];
  const tile=developmentProjectTokens[symbol]??developmentThemeVisuals[code].tile;
  const sheet=tile>=16?'projects':'themes';
  const column=tile%4, row=Math.floor(tile%16/4);
- return `<span class="dev-emblem dev-emblem-3d" aria-hidden="true" data-dev-token="${tile}" data-dev-sheet="${sheet}" style="--dev-token-x:${column*100/3}%;--dev-token-y:${row*100/3}%;--dev-token-size:${size}px"></span>`;
+ return `<span class="dev-emblem dev-emblem-3d" aria-hidden="true" data-dev-token="${tile}" data-dev-sheet="${sheet}" data-dev-theme="${code}" style="--dev-tone:url(#dev-theme-tint-${code});--dev-token-x:${column*100/3}%;--dev-token-y:${row*100/3}%;--dev-token-size:${size}px"></span>`;
 }
 
 function developmentLinkMarks(projectId){
@@ -2629,6 +2663,7 @@ async function boot(){
  setInterval(refreshDashboard,1200);
  document.addEventListener('visibilitychange',refreshDashboard);
 }
+installDevelopmentTintFilters();
 boot();
 })();
 </script></body></html>
