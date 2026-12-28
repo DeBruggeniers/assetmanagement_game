@@ -1002,6 +1002,7 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-link-marks{display:inline-flex;gap:2px;align-items:center}
 .dev-link-mark{display:grid;place-items:center;min-width:12px;padding:0 2px;height:12px;border-radius:4px;background:var(--dev-connection);color:white;font-size:8px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
 @media(max-width:600px){.dev-hub-theme>.dev-emblem.dev-emblem-3d{width:29px;height:29px}}
+.dev-emblem.dev-emblem-3d[data-dev-sheet='projects']{background-image:url('assets/ontwikkel-projecticonen-3d.webp')}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -1533,18 +1534,49 @@ const developmentThemeVisuals={
  I:{color:'#197183',tint:'#e5f4f6',tile:5},
  E:{color:'#5a732c',tint:'#eff4e5',tile:6}
 };
-const developmentFocusTiles={omgeving:7,signaal:8,risico:9,toekomst:10,alternatief:11,organisatie:12,uitvoering:13,leren:14};
 const developmentLinkColors=['#0072b2','#b34026','#1b7837','#84439e','#007c83','#945a00','#b13270','#4149aa','#567321','#505b68'];
 
 function developmentVisualStyle(code){
  const theme=developmentThemeVisuals[code];
  return `--dev-accent:${theme.color};--dev-tint:${theme.tint}`;
 }
+const developmentProjectTokens={
+ leaf:0,map:1,target:2,team:3,scales:4,database:5,refresh:6,dialogue:7,
+ inspect:8,risk:9,clock:10,routes:11,hierarchy:12,wrench:13,book:14,star:15,
+ calendar:16,handshake:17,checklist:18,dashboard:19,chain:20,key:21,report:22,lightning:23,
+ gavel:24,gauge:25,question:26,forecast:27,cone:28,flask:29,folders:30,gear:31
+};
+
+const developmentProjectSymbols={
+ // Omgeving: mensen, signalen, hinder en samenwerking.
+ O2A:'team', O2B:'dialogue', O3A:'dialogue', O3B:'cone',
+ O4A:'forecast', O4B:'routes', O5A:'handshake', O5B:'refresh',
+ // Strategie: van doelen en plannen naar programmeren en koppelkansen.
+ S2A:'target', S2B:'calendar', S3A:'report', S3B:'risk',
+ S4A:'folders', S4B:'wrench', S5A:'dashboard', S5B:'chain',
+ // Leiderschap: sturen, bevoegdheden en regie.
+ L2A:'gavel', L2B:'key', L3A:'gauge', L3B:'lightning',
+ L4A:'gear', L4B:'handshake', L5A:'refresh', L5B:'risk',
+ // Organisatie: rollen, processen, vakmanschap en capaciteit.
+ M2A:'hierarchy', M2B:'checklist', M3A:'gear', M3B:'wrench',
+ M4A:'chain', M4B:'calendar', M5A:'refresh', M5B:'team',
+ // Besluitvorming: criteria, risico, waardering en onzekerheid.
+ P2A:'checklist', P2B:'risk', P3A:'scales', P3B:'target',
+ P4A:'scales', P4B:'question', P5A:'folders', P5B:'star',
+ // Informatie: registratie, eigenaarschap en toepassing.
+ I2A:'checklist', I2B:'database', I3A:'report', I3B:'key',
+ I4A:'forecast', I4B:'risk', I5A:'dashboard', I5B:'chain',
+ // Evaluatie: terugkijken, oorzaken toetsen en verbeteren.
+ E2A:'calendar', E2B:'report', E3A:'inspect', E3B:'checklist',
+ E4A:'gauge', E4B:'flask', E5A:'book', E5B:'refresh'
+};
+
 function developmentEmblem(code, projectId, size=21){
- const project=projectId&&DB.ontwikkelprojecten.find(item=>item.id===projectId);
- const tile=developmentFocusTiles[project?.focus]??developmentThemeVisuals[code].tile;
- const column=tile%4, row=Math.floor(tile/4);
- return `<span class="dev-emblem dev-emblem-3d" aria-hidden="true" data-dev-token="${tile}" style="--dev-token-x:${column*100/3}%;--dev-token-y:${row*100/3}%;--dev-token-size:${size}px"></span>`;
+ const symbol=developmentProjectSymbols[projectId];
+ const tile=developmentProjectTokens[symbol]??developmentThemeVisuals[code].tile;
+ const sheet=tile>=16?'projects':'themes';
+ const column=tile%4, row=Math.floor(tile%16/4);
+ return `<span class="dev-emblem dev-emblem-3d" aria-hidden="true" data-dev-token="${tile}" data-dev-sheet="${sheet}" style="--dev-token-x:${column*100/3}%;--dev-token-y:${row*100/3}%;--dev-token-size:${size}px"></span>`;
 }
 
 function developmentLinkMarks(projectId){
