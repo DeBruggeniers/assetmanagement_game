@@ -976,6 +976,32 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-cross-number{paint-order:stroke;stroke:#fffdf9;stroke-width:3px}
 .dev-details .dev-emblem{display:inline-grid;margin-right:6px;vertical-align:middle;width:29px;height:29px}
 @media(max-width:600px){.dev-hub-theme{grid-template-columns:32px minmax(0,1fr);min-height:58px}.dev-hub-theme>.dev-emblem{width:29px;height:29px}}
+.dev-emblem.dev-emblem-3d{
+ background-color:transparent;
+ background-image:url('assets/ontwikkel-iconen-3d.webp');
+ background-size:400% 400%;
+ background-position:var(--dev-token-x) var(--dev-token-y);
+ background-repeat:no-repeat;
+ width:calc(var(--dev-token-size,21px)*1.5);
+ height:calc(var(--dev-token-size,21px)*1.5);
+ border-radius:0;
+}
+.dev-hub-theme>.dev-emblem.dev-emblem-3d{width:37px;height:37px}
+.dev-dialog .dev-dialog-tabs .dev-emblem.dev-emblem-3d{width:24px;height:24px}
+.dev-dialog .dev-tree-heading .dev-emblem.dev-emblem-3d{width:30px;height:30px}
+.dev-dialog .dev-all-theme .dev-emblem.dev-emblem-3d{width:26px;height:26px}
+.dev-dialog .dev-all-card .dev-emblem.dev-emblem-3d{width:16px;height:16px}
+.dev-dialog .dev-details .dev-emblem.dev-emblem-3d{width:29px;height:29px}
+.dev-all-cross,.dev-all-cross.emphasis{stroke:var(--dev-connection);opacity:.94}
+.dev-all-cross.emphasis{stroke-width:2.8;opacity:1}
+.dev-all-cross.muted{opacity:.17}
+.dev-cross-number{fill:var(--dev-connection)}
+.dev-follow-link,.dev-follow-link .dev-related{color:var(--dev-connection,#453274)}
+.dev-dialog .dev-all-card.has-links{grid-template-columns:15px minmax(0,1fr) max-content 10px;column-gap:3px}
+.dev-dialog .dev-all-card.linked{border-color:var(--dev-linked-color);background:#fffafa}
+.dev-link-marks{display:inline-flex;gap:2px;align-items:center}
+.dev-link-mark{display:grid;place-items:center;min-width:12px;padding:0 2px;height:12px;border-radius:4px;background:var(--dev-connection);color:white;font-size:8px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
+@media(max-width:600px){.dev-hub-theme>.dev-emblem.dev-emblem-3d{width:29px;height:29px}}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -1499,23 +1525,32 @@ function planTreeTotal(team, selected){
  return Math.max(0,selected.reduce((sum,project)=>sum+project.cost,0)-(selected.length?Number(learning)+Number(leadership):0));
 }
 const developmentThemeVisuals={
- O:{color:'#247953',tint:'#eaf5e9',icon:'leaf'},
- S:{color:'#315f9b',tint:'#eaf1fb',icon:'map'},
- L:{color:'#9b5920',tint:'#fff1df',icon:'target'},
- M:{color:'#7a4b95',tint:'#f3ebf8',icon:'users'},
- P:{color:'#9a4f54',tint:'#fbeeed',icon:'layers'},
- I:{color:'#197183',tint:'#e5f4f6',icon:'info'},
- E:{color:'#5a732c',tint:'#eff4e5',icon:'refresh'}
+ O:{color:'#247953',tint:'#eaf5e9',tile:0},
+ S:{color:'#315f9b',tint:'#eaf1fb',tile:1},
+ L:{color:'#9b5920',tint:'#fff1df',tile:2},
+ M:{color:'#7a4b95',tint:'#f3ebf8',tile:3},
+ P:{color:'#9a4f54',tint:'#fbeeed',tile:4},
+ I:{color:'#197183',tint:'#e5f4f6',tile:5},
+ E:{color:'#5a732c',tint:'#eff4e5',tile:6}
 };
-const developmentFocusIcons={omgeving:'leaf',signaal:'alert',risico:'shield',toekomst:'clock',alternatief:'layers',organisatie:'users',uitvoering:'wrench',leren:'book'};
+const developmentFocusTiles={omgeving:7,signaal:8,risico:9,toekomst:10,alternatief:11,organisatie:12,uitvoering:13,leren:14};
+const developmentLinkColors=['#0072b2','#b34026','#1b7837','#84439e','#007c83','#945a00','#b13270','#4149aa','#567321','#505b68'];
+
 function developmentVisualStyle(code){
  const theme=developmentThemeVisuals[code];
  return `--dev-accent:${theme.color};--dev-tint:${theme.tint}`;
 }
 function developmentEmblem(code, projectId, size=21){
  const project=projectId&&DB.ontwikkelprojecten.find(item=>item.id===projectId);
- const glyph=developmentFocusIcons[project?.focus]||developmentThemeVisuals[code].icon;
- return `<span class="dev-emblem" aria-hidden="true">${icon(glyph,size)}</span>`;
+ const tile=developmentFocusTiles[project?.focus]??developmentThemeVisuals[code].tile;
+ const column=tile%4, row=Math.floor(tile/4);
+ return `<span class="dev-emblem dev-emblem-3d" aria-hidden="true" data-dev-token="${tile}" style="--dev-token-x:${column*100/3}%;--dev-token-y:${row*100/3}%;--dev-token-size:${size}px"></span>`;
+}
+
+function developmentLinkMarks(projectId){
+ const indices=planTreeLinks.flatMap(([from,to],index)=>from===projectId||to===projectId?[index]:[]);
+ if(!indices.length)return '';
+ return `<span class="dev-link-marks">${indices.map(index=>`<span class="dev-link-mark" data-development-marker="${index+1}" style="--dev-connection:${developmentLinkColors[index]}" title="Verbinding ${index+1}: ${esc(planProjectName(planTreeLinks[index][0]))} → ${esc(planProjectName(planTreeLinks[index][1]))}">${index+1}</span>`).join('')}</span>`;
 }
 
 function developmentConnections(positions, stages, cardWidth, focus){
@@ -1550,13 +1585,14 @@ function developmentConnections(positions, stages, cardWidth, focus){
   const channel=stages[gap]+cardWidth+8+laneCount[gap]++*7;
   const a=port(start,gap,channel,index,false), b=port(end,gap,channel,index,true);
   const active=index===developmentConnection;
+  const color=developmentLinkColors[index];
   const related=focus?.id===from||focus?.id===to;
   const muted=developmentConnection>=0&&!active;
   const path=`M${a.x},${a.y} ${a.path} V${b.rail} ${b.reverse||`H${b.x}`}`;
   for(const entry of [a,b]){
-   labels.push(`<text x="${channel+2}" y="${entry.rail-3}" class="dev-cross-number${active?' emphasis':''}${muted?' muted':''}">${index+1}</text>`);
+   labels.push(`<text x="${channel+2}" y="${entry.rail-3}" class="dev-cross-number${active?' emphasis':''}${muted?' muted':''}" style="--dev-connection:${color}">${index+1}</text>`);
   }
-  links.push(`<path data-development-link="${from}-${to}" data-development-gutter="${gap+1}" class="dev-all-cross${active||related?' emphasis':''}${muted?' muted':''}" d="${path}" marker-end="url(#dev-all-cross)"><title>${esc(planProjectName(from))} → ${esc(planProjectName(to))}</title></path>`);
+  links.push(`<path data-development-link="${from}-${to}" data-development-gutter="${gap+1}" class="dev-all-cross${active||related?' emphasis':''}${muted?' muted':''}" d="${path}" style="--dev-connection:${color}" marker-end="url(#dev-all-cross-${index})"><title>${esc(planProjectName(from))} → ${esc(planProjectName(to))}</title></path>`);
  }
  return {links,labels};
 }
@@ -1639,7 +1675,8 @@ function developmentAllMap(team, focus) {
    const state=project.done?'Afgerond':selected?'Gekozen':project.available?'Beschikbaar':'Gesloten';
    const connection=planTreeLinks[developmentConnection];
    const linked=connection?.includes(project.id);
-   cards.push(`<button type="button" class="dev-all-card dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}${linked?' linked':''}" style="left:${x}px;top:${y}px;width:${cardWidth}px;${developmentVisualStyle(project.theme)}" title="${esc(planProjectName(project.id))} · ${project.cost} OF" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} OF" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id,11)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span><small aria-hidden="true">${project.done||selected?'✓':project.available?'○':'▣'}</small></button>`);
+   const marks=developmentLinkMarks(project.id);
+   cards.push(`<button type="button" class="dev-all-card dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}${linked?' linked':''}${marks?' has-links':''}" style="left:${x}px;top:${y}px;width:${cardWidth}px;${developmentVisualStyle(project.theme)};${linked?'--dev-linked-color:'+developmentLinkColors[developmentConnection]:''}" title="${esc(planProjectName(project.id))} · ${project.cost} OF" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} OF" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id,11)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span>${marks}<small aria-hidden="true">${project.done||selected?'✓':project.available?'○':'▣'}</small></button>`);
   }));
  }
  for(const project of projects.values()){
@@ -1658,7 +1695,7 @@ function developmentAllMap(team, focus) {
  const {links,labels}=developmentConnections(positions,stages,cardWidth,focus);
  const scale=developmentMapScale(width,nextTop);
  return `<div class="dev-all-scroll${developmentAllFit?' fit':''}" data-map-width="${width}" data-map-height="${nextTop}" style="--dev-all-fit:${scale}"><div class="dev-all-canvas" style="width:${width}px;height:${nextTop}px">
- <svg viewBox="0 0 ${width} ${nextTop}" aria-hidden="true"><defs><marker id="dev-all-required" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#516c78" stroke-width="1.5"/></marker><marker id="dev-all-cross" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#6255a2" stroke-width="1.5"/></marker></defs>${bands.join('')}${links.join('')}${lines.join('')}${labels.join('')}</svg>
+ <svg viewBox="0 0 ${width} ${nextTop}" aria-hidden="true"><defs><marker id="dev-all-required" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#516c78" stroke-width="1.5"/></marker>${developmentLinkColors.map((color,index)=>`<marker id="dev-all-cross-${index}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="${color}" stroke-width="1.5"/></marker>`).join('')}</defs>${bands.join('')}${links.join('')}${lines.join('')}${labels.join('')}</svg>
  ${stages.map((x,index)=>`<span class="dev-all-stage" style="left:${x}px">Niveau ${index+2}</span>`).join('')}${headings.join('')}${cards.join('')}</div></div>`;
 }
 function developmentMapOverview(team,focus,selected){
@@ -1668,7 +1705,7 @@ function developmentMapOverview(team,focus,selected){
  <button type="button" class="btn secondary" data-development-focus="map-fit" aria-pressed="${developmentAllFit}" onclick="toggleDevelopmentFit()">${developmentAllFit?'Vergroten':'Hele kaart'}</button>
  </div><span class="dev-dialog-legend"><span>→ Vereiste voorloper</span><span class="dev-all-optional">┄ Optioneel verband tussen thema’s</span></span></div>
  ${developmentAllMap(team,focus)}
- ${link?`<p class="dev-follow-link"><b>${developmentConnection+1}.</b> ${link.map(id=>`<button type="button" class="dev-related" data-development-focus="connection-${id}" onclick="focusDevelopment('${id}')">${esc(planProjectName(id))}</button>`).join(' → ')}</p>`:''}
+ ${link?`<p class="dev-follow-link" style="--dev-connection:${developmentLinkColors[developmentConnection]}"><b>${developmentConnection+1}.</b> ${link.map(id=>`<button type="button" class="dev-related" data-development-focus="connection-${id}" onclick="focusDevelopment('${id}')">${esc(planProjectName(id))}</button>`).join(' → ')}</p>`:''}
  ${developmentMapDetail&&focus?`<section class="dev-map-detail" aria-label="Projectinformatie"><button class="btn secondary dev-map-detail-close" type="button" data-development-focus="map-detail-close" onclick="closeDevelopmentMapDetail()">Sluiten</button>${planTreeDetails(team,focus,selected)}</section>`:''}</div>`;
 }
 window.toggleDevelopmentFit=()=>{
