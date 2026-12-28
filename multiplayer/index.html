@@ -1489,8 +1489,8 @@ function scoreEmblem(kind){
  return `<svg class="score-emblem" width="27" height="27" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x2=".7" y2="1"><stop stop-color="${light}"/><stop offset=".52" stop-color="${face}"/><stop offset="1" stop-color="${edge}"/></linearGradient></defs><g fill="${edge}" stroke="${edge}" stroke-linejoin="round" transform="translate(0 2)">${body}</g><g fill="url(#${id})" stroke="${light}" stroke-width=".8" stroke-linejoin="round">${body}</g><g stroke-linecap="round" stroke-linejoin="round">${detail}</g></svg>`;
 }
 function scores(team,rank){const changes=checkScoreChanges(team);return `<div class="score-row${v.teams.length===1?' solo-scores':''}">${boardScores.map(([key,label,ico])=>{const n=team[key],change=changes.find(item=>item.key===key);return `<button type="button" class="score-stat" style="cursor:pointer;text-align:left;font-family:inherit" aria-haspopup="dialog" data-score-history="${key}" title="Bekijk het scoreverloop" onclick="showScoreHistory(this,'${key}')"><span>${scoreEmblem(ico)} ${label}</span><strong>${n}<small>/100</small></strong>${change?`<span class="board-score-shift" aria-label="${esc(label)} van ${change.before} naar ${change.after}">${change.before} → ${change.after} <b class="${change.delta<0?'loss':'gain'}">(${signedScore(change.delta)})</b></span>${change.earlierLoss?`<small class="board-risk-impact">Eerder openstaand risico −${change.earlierLoss}</small>`:''}`:''}<div class="bar-rail"><i style="width:${n}%" class="${n<60?'poor':n<80?'medium':''}"></i></div></button>`;}).join('')}<div class="score-stat finance"><span><i class="budget-coins" aria-hidden="true"></i> Budget</span><strong>${money(team.reserve)}</strong><small>+€ 1,0 mln per jaar · Kredietlimiet −€ 2,0 mln</small></div>
-  <div class="resource-budget"><i class="game-chip development" aria-hidden="true">${icon('layers',21)}</i><div><strong>${team.ip}</strong><span>Ontwikkel Fiches</span><small>${team.development?('+'+team.development.income+' per jaar, max. '+team.development.carry+' meenemen'):'+6 per jaar, maximaal 8'}</small></div></div>
-  <div class="resource-budget"><i class="game-chip action" aria-hidden="true">${icon('wrench',21)}</i><div><strong>${team.vp}</strong><span>Actie Fiches</span><small>+3 per jaar, maximaal 5</small></div></div>
+  <div class="resource-budget"><i class="game-chip development" aria-hidden="true">${icon('layers',21)}</i><div><strong>${team.ip}</strong><span>Ontwikkel Fiches</span><small>${team.development?('+'+team.development.income+' per jaar, max. '+team.development.carry+' meenemen'):'+10 per jaar, max. 3 meenemen'}</small></div></div>
+  <div class="resource-budget"><i class="game-chip action" aria-hidden="true">${icon('wrench',21)}</i><div><strong>${team.vp}</strong><span>Actie Fiches</span><small>+${team.development?.actionIncome??3} per jaar, maximaal ${team.development?.actionMax??5}</small></div></div>
 ${v.teams.length>1?`<div class="score-stat rank-stat" aria-label="Positie ${rank} van ${v.teams.length}"><div class="rank-stat-row"><span>${scoreEmblem('award')} Positie</span><strong>${rank} <small>/ ${v.teams.length}</small></strong></div></div>`:''}</div>`;}
 window.showThemeProjects=function(button){
  const dialog=document.createElement('dialog');
@@ -1718,9 +1718,10 @@ function planTreeGraph(projects, focus, themeCode){
  <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#667f89" stroke-width="1.5"/></marker></defs><g fill="none" stroke="#667f89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dev-arrow)">${paths}</g></svg>
  ${cards}</div></div>`;
 }
+function developmentAnnualBenefit(id){const of=({L2A:1,L3B:1,L4A:2,M2A:1,M3B:1,M4B:2})[id];const af=({E3B:1,E4B:1})[id];return of?`+${of} Ontwikkel Fiches/jaar`:af?`+${af} Actie Fiche/jaar`:'';}
 function developmentShortBenefit(id){
  const benefit=DB.ontwikkelprojecten.find(item=>item.id===id)?.spelvoordeel;
- return ({cost:'Tot € 0,1 mln voordeel',b:'Tot 1 pt behoud bereikbaarheid',l:'Tot 1 pt behoud leefbaarheid',v:'Tot 1 pt behoud veiligheid',info:'Extra beslisinformatie'})[benefit]||'';
+ return [({cost:'Tot € 0,1 mln voordeel',b:'Tot 1 pt behoud bereikbaarheid',l:'Tot 1 pt behoud leefbaarheid',v:'Tot 1 pt behoud veiligheid',info:'Extra beslisinformatie'})[benefit],developmentAnnualBenefit(id)].filter(Boolean).join(' · ');
 }
 const developmentBenefitText={
  cost:'Bij passende gebeurtenissen tot € 0,1 mln lagere kosten.',
@@ -1835,6 +1836,7 @@ function planTreeDetails(team, project, selected){
   ['Status',project.done?'Afgerond':picked?'Gekozen':project.available?'Beschikbaar':'Gesloten'],
   ['Wat levert het op?',source?.informatie_effect],
   ['Speleffect',developmentBenefitText[source?.spelvoordeel]],
+  ['Jaarlijkse bonus vanaf volgend jaar',developmentAnnualBenefit(project.id)],
   ['Aandachtspunt voor CHECK',source?.check_vraag],
  ].filter(([,value])=>value).map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('');
  const button=!team.plans[v.year]&&!project.done&&project.available?`<button type="button" class="btn ${picked?'secondary':'dev-choose'}" data-development-focus="choose-project" onclick="toggleDevelopment('${project.id}')" ${!picked&&!affordable?'disabled':''}>${picked?'Uit plan halen':`Project kiezen · ${project.cost} Ontwikkel Fiches`}</button>`:'';
