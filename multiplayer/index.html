@@ -1501,8 +1501,19 @@ let developmentMapDetail=false;
 function developmentMapScale(width,height){
  const viewportWidth=window.innerWidth||1200;
  const viewportHeight=window.innerHeight||900;
- const chrome=viewportWidth<=600?345:viewportWidth<=1050?260:215;
+ const chrome=viewportWidth<=600?345:viewportWidth<=1050?290:275;
  return Math.max(.18,Math.min(1.2,(viewportHeight-chrome)/height,(viewportWidth-66)/width));
+}
+
+function syncDevelopmentMapSize(dialog){
+ if(!dialog?.open)return;
+ const map=dialog.querySelector('.dev-all-scroll.fit');
+ const shell=dialog.querySelector('.dev-dialog-shell');
+ if(!map?.clientWidth||!shell?.offsetHeight)return;
+ const chrome=shell.offsetHeight-map.offsetHeight;
+ const width=Number(map.dataset.mapWidth),height=Number(map.dataset.mapHeight);
+ const scale=Math.min(1.2,(map.clientWidth-4)/width,(window.innerHeight-34-chrome)/height);
+ if(scale>0)map.style.setProperty('--dev-all-fit',scale);
 }
 
 function developmentAllMap(team, focus) {
@@ -1699,6 +1710,7 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  <footer class="dev-dialog-footer"><strong>${esc(summary)}</strong><button class="btn primary" type="button" data-development-focus="overview" onclick="openDevelopmentOverview()">Naar overzicht ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
+ syncDevelopmentMapSize(dialog);
  const details=dialog.querySelector('.dev-details details');
  if(details)details.open=Boolean(detailsOpen);
  if(currentFocus)dialog.querySelectorAll('[data-development-focus]').forEach(button=>{
@@ -1713,6 +1725,7 @@ window.openDevelopmentDialog=(code, trigger)=>{
  developmentDialogTrigger=trigger?.dataset.boardFocus||'development-hub-open';
  renderDevelopmentDialog(dialog);
  if(!dialog.open)dialog.showModal();
+ syncDevelopmentMapSize(dialog);
 };
 window.closeDevelopmentDialog=()=>document.getElementById('development-dialog')?.close();
 window.openDevelopmentOverview=()=>{
@@ -2388,8 +2401,7 @@ function refreshStakeholderLayout(){
 }
 
 window.addEventListener('resize',()=>{
- const map=document.querySelector('#development-dialog[open] .dev-all-scroll.fit');
- if(map)map.style.setProperty('--dev-all-fit',developmentMapScale(Number(map.dataset.mapWidth),Number(map.dataset.mapHeight)));
+ syncDevelopmentMapSize(document.getElementById('development-dialog'));
  if(!v||view!=='game')return;
  fitTaskToViewport();
  positionBoardNote();
