@@ -1024,6 +1024,15 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-emblem.dev-emblem-3d[data-dev-sheet='projects']{background-image:url('assets/ontwikkel-projecticonen-3d.webp')}
 .dev-tint-definitions{position:absolute;width:0;height:0;pointer-events:none}
 .dev-emblem.dev-emblem-3d[data-dev-theme]{filter:var(--dev-tone,none)}
+</style><style id="development-card-fit-final">
+#development-dialog .dev-dialog-map .dev-card{box-sizing:border-box;height:100px;display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;align-items:center;gap:2px 5px;padding:4px 5px!important;font-size:12px;line-height:1.12;overflow:hidden}
+#development-dialog .dev-dialog-map .dev-card .dev-emblem{grid-column:1;grid-row:1 / 4;width:24px;height:24px;align-self:center}
+#development-dialog .dev-dialog-map .dev-card-name{grid-column:2;grid-row:1;font-size:12px;line-height:1.12;display:block;overflow-wrap:anywhere;white-space:normal;min-width:0;font-weight:750}
+#development-dialog .dev-dialog-map .dev-card-meta{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;column-gap:5px;row-gap:1px;font-size:10px;line-height:1.1;min-width:0}
+#development-dialog .dev-dialog-map .dev-card-meta span{font-weight:400}
+#development-dialog .dev-dialog-map .dev-card-meta b{font-size:10px;white-space:normal}
+#development-dialog .dev-dialog-map .dev-card-effect{grid-column:2;grid-row:3;font-size:10px;line-height:1.12;white-space:normal;overflow-wrap:anywhere;color:#207e50;font-weight:600;min-width:0}
+@media(max-width:850px){#development-dialog .dev-dialog-map .dev-tree{min-width:720px}#development-dialog .dev-dialog-map .dev-tree-scroll{overflow-x:auto}}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkelfiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -1702,7 +1711,7 @@ function planTreeGraph(projects, focus, themeCode){
   const selected=!!drafts.plans[project.id];
   const state=project.done?'Afgerond':selected?'Gekozen':project.available?'Beschikbaar':'Gesloten';
   const symbol=project.done||selected?'✓':project.available?'○':'▣';
-  return `<button type="button" class="dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" style="left:${point.x/10.25}%;top:${point.y}px" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} Ontwikkelfiches" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span><small>${symbol} ${state}<b>${project.cost} Ontwikkelfiches</b></small><span class="dev-card-effect">${esc(developmentShortBenefit(project.id))}</span></button>`;
+  return `<button type="button" class="dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" style="left:${point.x/10.25}%;top:${point.y}px" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} Ontwikkelfiches" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span><div class="dev-card-meta"><span>${symbol} ${state}</span><b>${project.cost} Ontwikkelfiches</b></div><span class="dev-card-effect">${esc(developmentShortBenefit(project.id))}</span></button>`;
  }).join('');
  return `<div class="dev-tree-scroll" style="${developmentVisualStyle(themeCode)}"><div class="dev-tree">
  ${xs.map((x,index)=>`<span class="dev-stage" style="left:${x/10.25}%">Niveau ${index+2}</span>`).join('')}
@@ -1711,7 +1720,7 @@ function planTreeGraph(projects, focus, themeCode){
 }
 function developmentShortBenefit(id){
  const benefit=DB.ontwikkelprojecten.find(item=>item.id===id)?.spelvoordeel;
- return ({cost:'Tot € 0,1 mln voordeel',b:'Tot 1 pt minder verlies bereikbaarheid',l:'Tot 1 pt minder verlies leefbaarheid',v:'Tot 1 pt minder verlies veiligheid',info:'Extra beslisinformatie'})[benefit]||'';
+ return ({cost:'Tot € 0,1 mln voordeel',b:'Tot 1 pt behoud bereikbaarheid',l:'Tot 1 pt behoud leefbaarheid',v:'Tot 1 pt behoud veiligheid',info:'Extra beslisinformatie'})[benefit]||'';
 }
 const developmentBenefitText={
  cost:'Bij passende gebeurtenissen tot € 0,1 mln lagere kosten.',
