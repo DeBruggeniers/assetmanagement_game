@@ -40,7 +40,7 @@
     "situation": "Wegobjecten ontbreken in de onderhoudsplanning.",
     "cause": "15% van de weggegevens is onvolledig of verouderd.",
     "best": "B",
-    "reason": "Een gerichte audit vindt de weggegevens die de onderhoudsplanning vertekenen. Een volledige inventarisatie kost meer en is vooral zinvol bij bredere twijfel.",
+    "reason": "Een gerichte audit vindt de weggegevens die de onderhoudsplanning vertekenen. Een volledige inventarisatie kost meer en is vooral zinvol bij bredere twijfel. Een nieuw systeem lost ontbrekende gegevens niet op.",
     "options": {
       "A": {
         "name": "Planning ongewijzigd",
@@ -49,7 +49,8 @@
         "act": "Ontbrekende weggegevens alsnog registreren",
         "actWhy": "Controleer de objecten die ontbreken en corrigeer de registratie vóór herprogrammering.",
         "af": 3,
-        "cost": 0.48
+        "cost": 0.48,
+        "retired": true
       },
       "B": {
         "name": "Gerichte data-audit",
@@ -68,6 +69,15 @@
         "actWhy": "Controleer de vernieuwde inventaris op ontbrekende objecten en vervallen gegevens.",
         "af": 2,
         "cost": 0.15
+      },
+      "D": {
+        "name": "Nieuw beheersysteem aanschaffen",
+        "check": "Het nieuwe systeem toont dezelfde gaten in de gegevens. Vul eerst de registratie aan voordat je op de planning stuurt.",
+        "checkWhy": "De gegevens zijn ongewijzigd overgezet. Of ze kloppen en of het pakket geschikt is, is niet onderzocht.",
+        "act": "Overgezette gegevens controleren",
+        "actWhy": "Vergelijk de overgezette wegvakken met werkbonnen en recente inspecties en corrigeer de fouten.",
+        "af": 2,
+        "cost": 0.15
       }
     }
   },
@@ -75,8 +85,8 @@
     "title": "Bewoners eisen veiligere fietsroutes",
     "situation": "Bewoners van Windhaven melden onveilige fietsconflicten.",
     "cause": "Er is breed draagvlak voor een gecombineerde maatregel; ondernemersbelangen verschillen.",
-    "best": "B",
-    "reason": "Pak de onveilige oversteken eerst aan. Een integrale herinrichting levert meer op voor de leefomgeving, maar vraagt meer budget en veroorzaakt extra hinder.",
+    "best": "C",
+    "reason": "Een integrale herinrichting haalt fietsers en autoverkeer op de hele route uit elkaars rijlijn en verbetert de leefomgeving. Gerichte maatregelen passen beter als budget of draagvlak voor hinder ontbreekt. Een lagere snelheid is goedkoop, maar kost bereikbaarheid.",
     "options": {
       "A": {
         "name": "Alleen communicatie",
@@ -85,7 +95,8 @@
         "act": "Onveilige fietsoversteek fysiek aanpassen",
         "actWhy": "Breng na de beperkte communicatieactie alsnog een zichtbare snelheids- en oversteekvoorziening aan.",
         "af": 3,
-        "cost": 0.63
+        "cost": 0.63,
+        "retired": true
       },
       "B": {
         "name": "Gerichte veiligheidsmaatregelen",
@@ -102,6 +113,15 @@
         "checkWhy": "De schouw laat concreet zien waar verkeersstromen elkaar niet meer kruisen. De duur van de winst en de verhouding tot de hinder zijn nog niet gemeten.",
         "act": "Hinder bij herinrichting beperken",
         "actWhy": "Plan de resterende werkzaamheden en tijdelijke fietsroute samen met bewoners.",
+        "af": 2,
+        "cost": 0.2
+      },
+      "D": {
+        "name": "Snelheid voor autoverkeer verlagen",
+        "check": "De lagere snelheid geeft meer reactietijd. Volg of bestuurders zich eraan houden en wat er in de woonstraten gebeurt.",
+        "checkWhy": "Snelheid en reistijd zijn gemeten. De inrichting van de oversteken is niet onderzocht en voor- en nadelen zijn niet afgewogen.",
+        "act": "Doorstroming op de hoofdroute verbeteren",
+        "actWhy": "Stem de verkeerslichten af op de lagere snelheid en houd doorgaand verkeer uit de woonstraten.",
         "af": 2,
         "cost": 0.2
       }
@@ -184,7 +204,7 @@
     "situation": "Een onderhoudsaannemer haalt de afgesproken prestaties niet.",
     "cause": "Onduidelijke prestatieafspraken en gebrekkige contractsturing veroorzaken het probleem.",
     "best": "B",
-    "reason": "Maak met de aannemer concrete afspraken over prestatie en opvolging. Een boete verduidelijkt de prestatie-eisen niet.",
+    "reason": "Maak met de aannemer concrete afspraken over prestatie en opvolging. Opnieuw aanbesteden of zelf uitvoeren lost onduidelijke prestatie-eisen niet vanzelf op.",
     "options": {
       "A": {
         "name": "Contractuele boete",
@@ -193,7 +213,8 @@
         "act": "Contractachterstand gezamenlijk herstellen",
         "actWhy": "Maak met de aannemer een toetsbare herstelplanning en herstel de slechtst bediende objecten.",
         "af": 3,
-        "cost": 0.32
+        "cost": 0.32,
+        "retired": true
       },
       "B": {
         "name": "Gezamenlijk verbeterplan",
@@ -212,6 +233,15 @@
         "actWhy": "Beperk achterstanden en risico’s in de periode rond de heraanbesteding.",
         "af": 2,
         "cost": 0.15
+      },
+      "D": {
+        "name": "Onderhoud in eigen beheer uitvoeren",
+        "check": "De voortgang is beter te zien. Breng in beeld welke kennis en capaciteit ontbreken voordat je meer werk overneemt.",
+        "checkWhy": "De eigen ploegen misten voor enkele installaties mensen en materieel. De kosten zijn niet met die van de aannemer vergeleken.",
+        "act": "Eigen ploegen inwerken op het onderhoud",
+        "actWhy": "Laat ervaren monteurs de eigen ploegen begeleiden bij de urgente werkzaamheden.",
+        "af": 2,
+        "cost": 0.15
       }
     }
   },
@@ -220,7 +250,7 @@
     "situation": "Brug De Zeepoort heeft steeds vaker storingen.",
     "cause": "Hydrauliek verouderd; hoofdconstructie kan nog circa twintig jaar mee.",
     "best": "B",
-    "reason": "Renovatie pakt de verouderde hydrauliek aan en benut de resterende levensduur van de hoofdconstructie.",
+    "reason": "Renovatie pakt de verouderde hydrauliek in één keer aan en benut de resterende levensduur van de hoofdconstructie. Gefaseerd werken spreidt de kosten, maar laat het storingsrisico openstaan.",
     "options": {
       "A": {
         "name": "Storingen blijven herstellen",
@@ -229,7 +259,8 @@
         "act": "Hydraulische installatie Zeepoort duurzaam herstellen",
         "actWhy": "Pak de nog versleten componenten aan die bij het incidentele herstel niet zijn vervangen.",
         "af": 3,
-        "cost": 0.58
+        "cost": 0.58,
+        "retired": true
       },
       "B": {
         "name": "Gerichte renovatie",
@@ -248,6 +279,15 @@
         "actWhy": "Verbeter de tijdelijke ontsluiting voor hulpdiensten en openbaar vervoer.",
         "af": 2,
         "cost": 0.2
+      },
+      "D": {
+        "name": "Renovatie gefaseerd uitvoeren",
+        "check": "De ergste slijtage is weg, maar de rest blijft kwetsbaar. Leg de tweede fase vast voordat de storingen terugkomen.",
+        "checkWhy": "Alleen de slechtste onderdelen zijn vervangen. De kosten van twee fasen zijn niet vergeleken met één renovatie.",
+        "act": "Tweede renovatiefase vervroegen",
+        "actWhy": "Vervang ook de versleten hydraulische onderdelen die in de eerste fase zijn blijven zitten.",
+        "af": 3,
+        "cost": 0.7
       }
     }
   },
@@ -400,7 +440,7 @@
     "situation": "Een leverancier biedt storingsvoorspelling voor VRI’s aan.",
     "cause": "Techniek werkt mits historische data en werkprocessen voldoende zijn.",
     "best": "B",
-    "reason": "Met een beperkte pilot kun je de voorspellingen toetsen voordat je geld vastlegt voor een volledige uitrol.",
+    "reason": "Met een beperkte pilot kun je de voorspellingen toetsen voordat je geld vastlegt. Zijn gegevens en werkprocessen op orde, dan is volledige implementatie goed verdedigbaar.",
     "options": {
       "A": {
         "name": "Niet investeren",
@@ -409,7 +449,8 @@
         "act": "Beperkte pilot met betrouwbare VRI-data starten",
         "actWhy": "Test voorspellend onderhoud eerst op een beheersbaar aantal geschikte verkeerslichten.",
         "af": 2,
-        "cost": 0.3
+        "cost": 0.3,
+        "retired": true
       },
       "B": {
         "name": "Beperkte pilot",
@@ -426,6 +467,15 @@
         "checkWhy": "Opvolging maakt een waarschuwing bruikbaar voor het werk. Betrouwbaarheid en tijdwinst moeten nog per objectgroep worden gemeten.",
         "act": "Systeemimplementatie in werkproces herstellen",
         "actWhy": "Herstel storende datakoppelingen en taakafspraken; sluit een eventueel implementatierisico.",
+        "af": 2,
+        "cost": 0.3
+      },
+      "D": {
+        "name": "Zelf een voorspelmodel ontwikkelen",
+        "check": "Het model werkt bij een kleine groep installaties. Regel beheer en kennisdeling voordat je het breder inzet.",
+        "checkWhy": "Het model is getest op een kleine groep met volledige gegevens. Een vergelijking met de leverancier ontbreekt.",
+        "act": "Beheer van het model beleggen",
+        "actWhy": "Leg vast wie het model onderhoudt en vergelijk de voorspellingen met eerdere storingen.",
         "af": 2,
         "cost": 0.3
       }
