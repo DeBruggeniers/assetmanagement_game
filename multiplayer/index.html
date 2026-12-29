@@ -1547,10 +1547,82 @@ button.maturity-row:is(:hover,:focus-visible){outline-color:var(--brand-teal-dee
 .stakeholder-disclosure summary:is(:hover,:focus-visible) .stakeholder-toggle-label{background:var(--brand-teal-soft)}
 .stakeholder-toggle-label small{color:var(--brand-teal-deep)}
 .stakeholder-portrait{border-color:#fff}
+/* Spelleider — dashboard, casusadvies, teamstatus, resultaten en sessiebeheer. */
+.topbar:not(.team-topbar) .topright .team-symbol{background:var(--brand-teal);border-color:#ffffffb3}
 .guide{color:var(--brand-navy)}
-.guide h1,.guide h2,.guide-event>header{border-left-color:var(--brand-orange)}
-.guide-event>header,.guide thead{background:var(--brand-navy-soft)}
-.guide-card,.guide .team-decisions,.guide th,.guide td,.guide-event aside,.cloud-admin,.cloud-admin input{border-color:var(--brand-line)}
+.guide h1{color:var(--brand-navy);border-left-color:var(--brand-orange)}
+.guide h2{color:var(--brand-navy);border-left-color:var(--brand-teal)}
+.guide h3,.guide h4{color:var(--brand-navy)}
+.guide-card,.guide .team-decisions{
+ background:#fff;border-color:var(--brand-line);box-shadow:var(--brand-shadow);
+}
+.guide-title>.btn.secondary{background:var(--brand-teal-soft);border-color:var(--brand-teal-deep);color:var(--brand-navy)}
+.guide-title>.btn.secondary:hover:not(:disabled){background:var(--brand-teal);color:var(--brand-navy-deep)}
+.guide .guide-controls{
+ background:var(--brand-navy);color:#fff;border-color:var(--brand-navy);
+ box-shadow:0 2px 6px #202c5e24;
+}
+.guide-controls>strong{color:#fff}
+.guide-controls small{color:#e9ecf5}
+.guide-controls .phase-list span{background:#ffffff14;color:#f4f6f9;border:1px solid #ffffff40}
+.guide-controls .phase-list span.active{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-navy-deep)}
+.guide-controls .btn:not(.primary){background:#fff;border-color:var(--brand-border);color:var(--brand-navy)}
+.guide-controls .btn:not(.primary):hover:not(:disabled){background:var(--brand-navy-soft)}
+.guide-controls .btn.primary:disabled{background:var(--brand-line);color:var(--brand-muted);border-color:var(--brand-gray);opacity:1;box-shadow:none}
+.guide-readiness,.guide-status,.guide-phase-tag,.guide-risk-count{
+ display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border:1px solid var(--brand-line);
+ border-radius:6px;max-width:100%;font-size:.84em;font-weight:700;line-height:1.35;
+}
+.guide-readiness.ready,.guide-status.ready,.guide-risk-count.no-risk{background:var(--brand-green-soft);border-color:#c4dec0;color:var(--brand-green-deep)}
+.guide-readiness.waiting,.guide-status.waiting{background:var(--brand-orange-soft);border-color:#e5b697;color:var(--brand-orange-deep)}
+.guide-status.inactive{background:var(--brand-paper);color:var(--brand-muted);border-color:var(--brand-line)}
+.guide-phase-tag{background:var(--brand-navy-soft);color:var(--brand-navy);border-color:#d4d9e8;font-variant-numeric:tabular-nums}
+.guide-risk-count.has-risk{background:var(--brand-risk-soft);color:var(--brand-risk);border-color:#e4b7b2}
+.guide-risk-count{min-width:28px;justify-content:center}
+.guide-event>header{background:var(--brand-teal-soft);border-left-color:var(--brand-teal);border-radius:8px}
+.guide-event>header h2{border:0;padding:0;margin:.3em 0;line-height:1.2}
+.guide-event>header small{color:var(--brand-teal-deep);font-weight:700}
+.guide-event aside{border-top-color:var(--brand-line);background:var(--brand-paper);border-radius:8px;padding:12px}
+.guide-advice article{background:var(--brand-paper);border:1px solid var(--brand-line);border-top:3px solid var(--brand-teal)}
+.guide-advice article>strong{color:var(--brand-teal-deep);font-size:.86rem}
+.guide-advice h4{color:var(--brand-navy)}
+.guide p,.guide table{color:var(--brand-navy)}
+.guide small,.guide .team-decisions small{color:var(--brand-muted)}
+.guide .guide-controls small{color:#e9ecf5}
+.guide .guide-scroll,.guide .decision-scroll{border:1px solid var(--brand-line);border-radius:8px}
+.guide-scroll:focus-visible,.guide .decision-filters select:focus-visible,.guide .rename-row input:focus-visible{outline:2px solid var(--brand-teal-deep);outline-offset:2px}
+.guide th,.guide td{border-color:var(--brand-line)}
+.guide thead,.guide thead th{background:var(--brand-navy);color:#fff;border-bottom-color:var(--brand-navy)}
+.guide tbody tr{background:#fff}
+.guide tbody tr:nth-child(even){background:var(--brand-paper)}
+.guide tbody tr:last-child :is(th,td){border-bottom:0}
+.guide tbody th{color:var(--brand-navy)}
+.guide-delta.positive{color:var(--brand-green-deep);font-weight:750}
+.guide-delta.negative{color:var(--brand-risk);font-weight:750}
+.guide-delta.neutral{color:var(--brand-muted)}
+.guide-cash.inflow{color:var(--brand-green-deep);font-weight:750}
+.guide-cash.outflow{color:var(--brand-orange-deep);font-weight:750}
+.guide-cash.neutral{color:var(--brand-muted)}
+.guide .decision-filters label,.guide .rename-row label{color:var(--brand-navy)}
+.guide .decision-filters select,.guide .rename-row input{
+ background:#fff;color:var(--brand-navy);border:1px solid var(--brand-border);border-radius:6px;
+}
+.guide .decision-filters select{min-height:36px}
+.guide summary{color:var(--brand-teal-deep)}
+.guide .rename-row .small-btn{background:var(--brand-teal-soft);border-color:var(--brand-teal);color:var(--brand-navy)}
+.guide .rename-row .small-btn:hover:not(:disabled){background:var(--brand-teal)}
+.guide footer .small-btn{color:var(--brand-risk);border-color:#e4b7b2}
+.guide footer .small-btn:hover:not(:disabled){background:var(--brand-risk-soft);border-color:var(--brand-risk)}
+.login-form:has(.cloud-admin){background:#fff;color:var(--brand-navy);border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
+.cloud-admin{background:var(--brand-paper);border-color:var(--brand-line)}
+.cloud-admin input{background:#fff;color:var(--brand-navy);border-color:var(--brand-border)}
+.cloud-admin input:focus-visible{outline-color:var(--brand-teal-deep)}
+.cloud-admin .btn.danger-ghost{background:#fff;color:var(--brand-risk);border-color:#e4b7b2}
+.cloud-admin .btn.danger-ghost:hover:not(:disabled){background:var(--brand-risk-soft);border-color:var(--brand-risk)}
+#cloud-admin-result:not(:empty){background:#fff;color:var(--brand-navy);border:1px solid var(--brand-line);border-radius:8px;padding:9px}
+.cloud-codes>div{background:var(--brand-paper);border:1px solid var(--brand-line);border-radius:6px;padding:7px 8px;align-items:center}
+.cloud-codes code{color:var(--brand-navy);background:var(--brand-teal-soft);border-radius:4px;padding:2px 5px}
+
 
 /* All dialogs; the development themes retain their distinguishing accents */
 dialog.dev-dialog,#year-start,#phase-guide,#detail-dialog,#risk-card,.theme-project-dialog{
@@ -1757,7 +1829,7 @@ function renderLogin(){
 }
 function renderSessionManagement(){
  document.getElementById('bar').innerHTML='';
- document.getElementById('app').innerHTML=`<main class="login"><div class="login-hero"><div class="login-badge">NOORDZEELAND</div><h1>De Assetmanagement Game - Noordzeeland Draait Door</h1></div><section class="login-form"><h2>Sessiebeheer</h2><div class="cloud-admin"><label for="admin-secret">Cloudflare-beheercode</label><input id="admin-secret" type="password" autocomplete="off" placeholder="Beheercode (alleen voor de spelleider)"/><button class="btn secondary wide" onclick="createCloudSession()">Start sessie / toon codes</button><button class="btn danger-ghost wide" onclick="deleteCloudSession()">Sessie en resultaten definitief wissen</button><div id="cloud-admin-result" role="status"></div></div><p><a href="./">Naar het startscherm</a></p></section></main>`;
+ document.getElementById('app').innerHTML=`<main class="login"><div class="login-hero"><div class="login-badge">NOORDZEELAND</div><h1>De Assetmanagement Game - Noordzeeland Draait Door</h1></div><section class="login-form"><h2>Sessiebeheer</h2><div class="cloud-admin"><label for="admin-secret">Cloudflare-beheercode</label><input id="admin-secret" type="password" autocomplete="off" placeholder="Beheercode (alleen voor de spelleider)"/><button class="btn primary wide" onclick="createCloudSession()">Start sessie / toon codes</button><button class="btn danger-ghost wide" onclick="deleteCloudSession()">Sessie en resultaten definitief wissen</button><div id="cloud-admin-result" role="status"></div></div><p><a href="./">Naar het startscherm</a></p></section></main>`;
 }
 window.createCloudSession=async()=>{const key=document.getElementById('admin-secret')?.value||'';const el=document.getElementById('cloud-admin-result');if(!key){el.textContent='Vul de beheercode in.';return;}try{const r=await fetch(api('/api/admin/session'),{method:'POST',headers:{'X-Admin-Key':key},cache:'no-store'});const j=await r.json();if(!r.ok)throw new Error(j.error||'Kan sessie niet starten.');setTeamOptions(j.teams);document.getElementById('admin-secret').value='';el.innerHTML='<strong>De sessie is gestart. Deel alleen de juiste code per team.</strong><div class="cloud-codes">'+[['leider','Spelleider'],...teamOptions.map(({id,name})=>['team'+id,name])].filter(([role])=>Object.hasOwn(j.codes,role)).map(([role,name])=>'<div><span>'+esc(name)+'</span><code>'+esc(j.codes[role])+'</code></div>').join('')+'</div><button class="btn primary wide" id="cloud-leader-login">Open spelleidersdashboard</button>';document.getElementById('cloud-leader-login').onclick=()=>{actor='leider';pin=j.codes.leider;localStorage.setItem('at9_role',actor);sessionStorage.setItem('at9_pin',pin);window.location.replace('./');};}catch(e){el.textContent=e.message;}};
 window.deleteCloudSession=async()=>{const key=document.getElementById('admin-secret')?.value||'';const el=document.getElementById('cloud-admin-result');if(!key){el.textContent='Vul de beheercode in om de sessie te wissen.';return;}if(!confirm('Alle spelgegevens van alle teams definitief wissen? Dit kan niet ongedaan worden gemaakt.'))return;try{const r=await fetch(api('/api/admin/delete'),{method:'POST',headers:{'X-Admin-Key':key}}),j=await r.json();if(!r.ok)throw new Error(j.error||'Wissen mislukt');document.getElementById('admin-secret').value='';sessionStorage.removeItem('at9_pin');pin='';el.textContent='De sessie en alle opgeslagen resultaten zijn gewist. Je kunt een nieuwe sessie starten.';}catch(e){el.textContent=e.message;}};
@@ -3111,7 +3183,18 @@ function leaderPage(title,body){
  return `<main class="guide"><div class="guide-title"><h1>${title}</h1><button class="btn secondary" onclick="exportGame()">Exporteren</button></div>${body}<footer><button class="small-btn" onclick="restart()">Nieuw spel</button></footer></main>`;
 }
 function leaderTable(headers,rows,label,rowTeams=[]){
- return `<div class="guide-scroll" tabindex="0" aria-label="${label}"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((cells,rowIndex)=>`<tr>${cells.map((cell,i)=>i?`<td>${esc(cell)}</td>`:`<th scope="row">${rowTeams[rowIndex]?finalTeamLogo(rowTeams[rowIndex]):''}${esc(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ // Present existing statuses as badges; they do not influence game state.
+ const cellMarkup=(cell,i)=>{
+  const value=String(cell??'');
+  if(headers[i]==='Status'){
+   const tone=['Gereed','Jaar afgerond','Keuze vastgelegd'].includes(value)?'ready':['Open','Keuze open'].includes(value)?'waiting':'inactive';
+   return `<span class="guide-status ${tone}">${esc(value)}</span>`;
+  }
+  if(headers[i]==='Fase'&&G.PHASES.includes(value))return `<span class="guide-phase-tag">${esc(value)}</span>`;
+  if(headers[i]==='Open risico’s'&&value.trim()!==''&&Number.isFinite(Number(cell)))return `<span class="guide-risk-count ${Number(cell)>0?'has-risk':'no-risk'}">${esc(value)}</span>`;
+  return esc(cell);
+ };
+ return `<div class="guide-scroll" tabindex="0" aria-label="${label}"><table><thead><tr>${headers.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((cells,rowIndex)=>`<tr>${cells.map((cell,i)=>i?`<td>${cellMarkup(cell,i)}</td>`:`<th scope="row">${rowTeams[rowIndex]?finalTeamLogo(rowTeams[rowIndex]):''}${esc(cell)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 window.teamStep=()=>send('teamStep',{phase:v.phase,year:v.year});
 window.yearStep=()=>{
@@ -3157,7 +3240,7 @@ function guideLive(){
  const active=v.teams.filter(t=>t.participating);
  const done=active.filter(t=>t.phase==='ACT'&&t.ready==='gereed');
  const teamTable=v.teamPaced?leaderTable(['Team','Fase','Status'],v.teams.map(t=>[t.name,t.participating?t.phase:'—',!t.participating?'Nog geen ontwikkelplan':t.ready!=='gereed'?'Keuze open':t.phase==='ACT'?'Jaar afgerond':'Keuze vastgelegd']),'Teamstatus'):table;
- return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls">${v.teamPaced?`<strong>Jaar ${v.year} van ${v.gameYears}</strong><b>${done.length} van ${active.length} deelnemende teams klaar met ACT</b><div><button class="btn primary" ${!v.finished&&done.length&&done.length===active.length?'':'disabled'} onclick="yearStep()">${last?'Rond het spel af':'Start jaar '+(v.year+1)}</button> ${!v.finished&&(v.year>1||active.some(t=>t.phase!=='PLAN'))?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}</div>`:`<strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b>${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div>`}</section>
+ return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls">${v.teamPaced?`<strong>Jaar ${v.year} van ${v.gameYears}</strong><b class="guide-readiness ${active.length&&done.length===active.length?'ready':'waiting'}">${done.length} van ${active.length} deelnemende teams klaar met ACT</b><div><button class="btn primary" ${!v.finished&&done.length&&done.length===active.length?'':'disabled'} onclick="yearStep()">${last?'Rond het spel af':'Start jaar '+(v.year+1)}</button> ${!v.finished&&(v.year>1||active.some(t=>t.phase!=='PLAN'))?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}</div>`:`<strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b class="guide-readiness ${waiting.length===0?'ready':'waiting'}">${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div>`}</section>
  <section class="guide-card guide-event">${guideEventCard()}</section><section class="guide-card"><h2>Teamstatus</h2>${teamTable}</section>
  ${teamYearDashboard()}
  <section class="guide-card"><details><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
@@ -3192,8 +3275,10 @@ function teamYearDashboard(){
  const zero={b:0,l:0,v:0};
  const rows=[];
  function row(phase,choice,delta,cash,note=''){
-  const cells=['b','l','v'].map(k=>Number.isFinite(delta?.[k])?sign(delta[k]):'·');
-  rows.push(`<tr><th scope="row">${phase}</th><td>${esc(choice)}${note?`<small>${esc(note)}</small>`:''}</td>${cells.map(c=>`<td>${c}</td>`).join('')}<td>${Number.isFinite(cash)?(cash>0?'+':'')+currency(cash||0):'·'}</td></tr>`);
+  const cells=['b','l','v'].map(k=>({value:Number.isFinite(delta?.[k])?sign(delta[k]):'·',tone:!Number.isFinite(delta?.[k])||delta[k]===0?'neutral':delta[k]>0?'positive':'negative'}));
+  const phaseLabel=G.PHASES.includes(phase)?`<span class="guide-phase-tag">${esc(phase)}</span>`:esc(phase);
+  const cashTone=!Number.isFinite(cash)||cash===0?'neutral':cash>0?'inflow':'outflow';
+  rows.push(`<tr><th scope="row">${phaseLabel}</th><td>${esc(choice)}${note?`<small>${esc(note)}</small>`:''}</td>${cells.map(c=>`<td class="guide-delta ${c.tone}">${c.value}</td>`).join('')}<td class="guide-cash ${cashTone}">${Number.isFinite(cash)?(cash>0?'+':'')+currency(cash||0):'·'}</td></tr>`);
  }
  {
   const opening=Number.isFinite(result?.post?.reserve)&&Number.isFinite(result.cost)?result.post.reserve+result.cost:!result&&year===v.year?team.reserve:null;
