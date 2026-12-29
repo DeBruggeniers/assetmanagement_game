@@ -1295,18 +1295,24 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  .board-team .score-stat.rank-stat{padding-inline:8px}
  .board-team .rank-stat-row{gap:4px}
  .board-team .rank-stat-row>span{gap:4px;font-size:.76rem}
- .playfield .scene-pin{left:clamp(112px,calc(50% + (var(--x-number) - .5)*var(--map-width)),calc(100% - 35px))}
 }
 @media(min-width:1051px) and (max-width:1320px){
  .board-team .score-stat>span:first-child{font-size:.75rem;gap:3px}
  .board-team .score-stat>strong{font-size:.9rem}
  .board-team .score-stat{padding-inline:7px}
 }
-@media(min-width:1051px) and (max-height:800px){
+@media(min-width:1051px) and (max-width:1700px){
+ .playfield .scene-pin{left:clamp(112px,calc(50% + (var(--x-number) - .5)*var(--map-width)),calc(100% - 35px))}
+}
+/* Use the full screen height on laptops up to 1600 x 900. */
+@media(min-width:1051px) and (max-height:800px),(min-width:1051px) and (max-width:1700px) and (max-height:920px){
+ .playfield .focus-action{margin-block-end:10px}
  .board-team{padding-block-end:0}
  .board-team .team-main-row{margin-block-end:0}
  .board-team .playfield .focus-action .task.task-fixed{height:max(350px,var(--task-height,calc(100dvh - 230px)))}
  .task-fixed:has(>.task-top) .dev-hub-board{width:min(100%,680px,max(320px,calc((var(--task-height,640px) - 222px)*1.5)))}
+}
+@media(min-width:1051px) and (max-height:800px){
  .playfield .phase-panel p.do-event-summary{margin:3px 0 5px;padding:5px 10px}
  .phase-panel .phase-header{padding-block-end:5px}
  .playfield .phase-panel .task-pane-content:has(input[name="check"]){gap:5px}
@@ -2962,7 +2968,7 @@ function positionStakeholderNote(){
 
  // On a laptop screen a narrower note beside Bram is better than a note below
  // the map, because that would make the page scroll.
- const compactMap=window.innerHeight<=800?[...sides,...vertical].map(space=>({...space,compact:true})):[];
+ const compactMap=window.innerHeight<=920?[...sides,...vertical].map(space=>({...space,compact:true})):[];
  for(const space of [...sides,...vertical,...compactMap]){
   const width=Math.floor(Math.min(360,space.right-space.left));
   if(width<(space.compact?200:252)||space.bottom<=space.top)continue;
