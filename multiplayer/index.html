@@ -832,7 +832,6 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .dev-theme{width:100%;text-align:left;justify-content:space-between;font:inherit;color:inherit}
 .dev-tree-heading{display:flex;justify-content:space-between;align-items:center;padding:3px 1px;font-size:.88rem}
 .dev-tree-heading span{background:#e5f4e9;color:#226044;border-radius:20px;padding:3px 10px;font-weight:750}
-.dev-level-gate-note{color:#51636b;font-size:.78rem;margin:0 0 7px;line-height:1.25}
 .dev-tree-scroll{overflow:auto;max-width:100%;background:#fbf9f2;border:1px solid #e6e1d7;border-radius:8px}
 .dev-tree{position:relative;min-width:655px;height:342px;background-image:radial-gradient(#9b927624 .8px,transparent .8px);background-size:14px 14px}
 .dev-tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1065,7 +1064,6 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  padding:4px 12px;background:linear-gradient(#fff,var(--dev-tint));
  box-shadow:0 2px 2px #382d1016;
 }
-#development-dialog .dev-level-gate-note{color:#394e4f;margin:0 0 7px}
 #development-dialog .dev-tree-scroll{
  overflow:auto;border:1px solid color-mix(in srgb,var(--dev-accent,#879b72) 55%,#c9c4b8);border-radius:14px;
  background:var(--dev-tint,#bad2a4);box-shadow:inset 0 1px 3px #344c3440,0 3px 8px #392d1a26;
@@ -2232,7 +2230,7 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
  dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
  <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(short[path.code])}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
- <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">${theme.code==='E'?'Niveau 4 vereist alle drie de afgeronde projecten van niveau 3.':'Een project is beschikbaar zodra alle projecten met een pijl ernaartoe zijn afgerond.'}</p><div class="dev-theme-scenery" aria-hidden="true"></div>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
+ <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><div class="dev-theme-scenery" aria-hidden="true"></div>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
  <footer class="dev-dialog-footer"><strong><i class="game-chip development" aria-hidden="true">${icon('layers',21)}</i>${esc(summary)}</strong><button class="btn primary" type="button" aria-haspopup="dialog" data-development-focus="overview" onclick="openDevelopmentPlanReviewFromProjects()">${saved?'Plan bekijken':'Plan vastleggen'} ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
