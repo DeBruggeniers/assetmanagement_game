@@ -964,11 +964,9 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-dialog .dev-all-card{height:44px;font-size:11.5px;line-height:1.05;padding:3px 6px;gap:1px}
 .dev-dialog .dev-all-card[aria-pressed=true],.dev-dialog .dev-all-card.chosen{padding:2px 5px}
 .dev-dialog .dev-all-card small{font-size:9px;white-space:nowrap;line-height:1.05}
-.dev-all-requirement,.dev-all-cross{fill:none;stroke-width:1.3;stroke-linejoin:round}
+.dev-all-requirement{fill:none;stroke-width:1.3;stroke-linejoin:round}
 .dev-all-requirement{stroke:#687f86}
-.dev-all-cross{stroke:#6255a2;stroke-dasharray:4 3;opacity:.65}
-.dev-all-requirement.emphasis,.dev-all-cross.emphasis{stroke-width:2.6;opacity:1}
-.dev-all-optional{color:#5a478e;font-weight:750}
+.dev-all-requirement.emphasis{stroke-width:2.6;opacity:1}
 @media(max-width:1050px){.dev-dialog-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.dev-dialog-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dev-dialog-main.dev-dialog-all{display:block}
@@ -980,17 +978,10 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-all-scroll.fit .dev-all-canvas{zoom:var(--dev-all-fit,.8)}
 .dev-all-theme{left:15px;width:132px;font-size:12px;line-height:1.16;overflow-wrap:anywhere}
 .dev-all-theme span{display:block;margin:4px 0 0;font-size:11px}
-.dev-cross-heading{position:absolute;left:1010px;top:5px;font-size:11px;font-weight:750;color:#5a478e}
 .dev-dialog .dev-all-card{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-items:center;gap:3px;height:25px;padding:2px 6px;font-size:11px;line-height:1.03;border-radius:5px}
-.dev-dialog .dev-all-card[aria-pressed=true],.dev-dialog .dev-all-card.chosen,.dev-dialog .dev-all-card.linked{padding:1px 5px}
-.dev-dialog .dev-all-card.linked{border:2px solid #6954a1;background:#f3eefb}
+.dev-dialog .dev-all-card[aria-pressed=true],.dev-dialog .dev-all-card.chosen{padding:1px 5px}
 .dev-dialog .dev-all-card span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .dev-dialog .dev-all-card small{display:block;text-align:right;font-size:11px}
-.dev-all-cross.muted,.dev-cross-number.muted{opacity:.17}
-.dev-all-cross.emphasis{stroke:#5a438d;stroke-width:2.8;opacity:1}
-.dev-cross-number{fill:#5a478e;font-size:9px;font-weight:750;paint-order:stroke;stroke:#fffefa;stroke-width:2px;stroke-linejoin:round}
-.dev-cross-number.emphasis{font-size:10px;font-weight:850}
-.dev-follow-link{margin:6px 0 0;color:#453274;font-size:.82rem}
 .dev-map-detail{position:absolute;top:43px;right:9px;z-index:2;width:min(345px,calc(100% - 18px));max-height:calc(100% - 52px);overflow:auto;border:1px solid #bdcdd2;border-radius:9px;background:#fffdf7;box-shadow:0 6px 22px #21354932;padding:8px}
 .dev-map-detail .dev-details{border:0;background:transparent}
 .dev-map-detail-close{float:right;min-height:32px;margin:0 0 4px 6px;padding:4px 7px;font-size:.78rem}
@@ -1019,9 +1010,6 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-dialog .dev-all-card.locked{background:#f5f6f5;color:#46585e;border-left-color:#a8b7b9}
 .dev-dialog .dev-all-card .dev-emblem{display:inline-grid;width:15px;height:15px;border-radius:4px}
 .dev-dialog .dev-all-card .dev-card-name{-webkit-line-clamp:2}
-.dev-dialog .dev-all-card.linked{background:#f3eefb;border-color:#6954a1}
-.dev-all-cross{stroke-dasharray:3.5 3.5;stroke-width:1.5}
-.dev-cross-number{paint-order:stroke;stroke:#fffdf9;stroke-width:3px}
 .dev-details .dev-emblem{display:inline-grid;margin-right:6px;vertical-align:middle;width:29px;height:29px}
 .dev-emblem.dev-emblem-3d{
  background-color:transparent;
@@ -1039,15 +1027,6 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-dialog .dev-all-theme .dev-emblem.dev-emblem-3d{width:26px;height:26px}
 .dev-dialog .dev-all-card .dev-emblem.dev-emblem-3d{width:16px;height:16px}
 .dev-dialog .dev-details .dev-emblem.dev-emblem-3d{width:29px;height:29px}
-.dev-all-cross,.dev-all-cross.emphasis{stroke:var(--dev-connection);opacity:.94}
-.dev-all-cross.emphasis{stroke-width:2.8;opacity:1}
-.dev-all-cross.muted{opacity:.17}
-.dev-cross-number{fill:var(--dev-connection)}
-.dev-follow-link,.dev-follow-link .dev-related{color:var(--dev-connection,#453274)}
-.dev-dialog .dev-all-card.has-links{grid-template-columns:15px minmax(0,1fr) max-content 10px;column-gap:3px}
-.dev-dialog .dev-all-card.linked{border-color:var(--dev-linked-color);background:#fffafa}
-.dev-link-marks{display:inline-flex;gap:2px;align-items:center}
-.dev-link-mark{display:grid;place-items:center;min-width:12px;padding:0 2px;height:12px;border-radius:4px;background:var(--dev-connection);color:white;font-size:8px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
 .dev-emblem.dev-emblem-3d[data-dev-sheet='projects']{background-image:url('assets/ontwikkel-projecticonen-3d.webp')}
 .dev-tint-definitions{position:absolute;width:0;height:0;pointer-events:none}
 .dev-emblem.dev-emblem-3d[data-dev-theme]{filter:var(--dev-tone,none)}
@@ -1132,9 +1111,6 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 #development-dialog .dev-tree .dev-route-base{stroke:#665f49;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
 #development-dialog .dev-tree .dev-route-deck{stroke:#d9ceaa;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #development-dialog .dev-tree .dev-route-arrow{stroke:#fff9e6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#development-dialog .dev-tree .dev-route-labels text{
- font-size:11px;font-weight:850;fill:#253d36;stroke:#fdf9e6;stroke-width:3.5;stroke-linejoin:round;
-}
 #development-dialog .dev-project-slot{z-index:1;isolation:isolate}
 #development-dialog .dev-dialog-map .dev-project-slot{height:114px}
 #development-dialog .dev-tree[data-density="3"] .dev-project-slot{height:100px}
@@ -1824,14 +1800,19 @@ function concise(s,max=165){const z=String(s||'');return z.length>max?z.slice(0,
 function ensureTaskPane(){const def=({PLAN:'paths',DO:'information',CHECK:'results',ACT:'review'})[v?.phase]||'paths';if(!taskPane)taskPane=def;}
 let planTreeProject='';
 const planTreeOrder={O:['O2A','O2B','O3A','O3B','O4A','O5A','O4B','O5B'],S:['S2A','S2B','S3A','S3B','S4B','S4A','S5B','S5A'],L:['L2B','L2A','L3A','L3B','L4A','L4B','L5A','L5B'],M:['M2B','M2A','M3A','M3B','M4A','M4B','M5A','M5B'],P:['P2A','P2B','P3A','P3B','P4A','P4B','P5B','P5A'],I:['I2A','I2B','I3A','I3B','I4A','I4B','I5A','I5B'],E:['E2A','E2B','E3B','E3A','E4A','E4B','E5A','E5B']};
-const planTreeLinks=[['S2A','P2A'],['O3B','P4A'],['O4B','S4A'],['M3B','I4B'],['I4B','P3B'],['P3B','S3B'],['I4A','S5A'],['E3A','M5A'],['E4A','L5A'],['L4B','I5B']];
 const planProjectName=id=>DB.ontwikkelprojecten.find(project=>project.id===id)?.naam||id;
 // The server supplies the availability and the same prerequisite routes
 // that are drawn as arrows. Remove draft choices if a new response locks them.
 function syncDevelopmentChoices(team){
  const projects=team?.development?.projects;
  if(!Array.isArray(projects))return;
+ const done=new Set(projects.filter(project=>project.done).map(project=>project.id));
  for(const project of projects){
+  // Every project with an arrow to this one must be completed, on all routes.
+  // Arrows are drawn within a theme only. The server stays authoritative;
+  // this can only lock projects, never open them.
+  const sources=(project.required||[]).flat().filter(id=>projects.some(item=>item.id===id&&item.theme===project.theme));
+  if(!sources.every(id=>done.has(id)))project.available=false;
   if(!project.available||project.done)delete drafts.plans[project.id];
  }
 }
@@ -1850,7 +1831,6 @@ const developmentThemeVisuals={
  I:{color:'#197183',tint:'#e5f4f6',tile:5},
  E:{color:'#5a732c',tint:'#eff4e5',tile:6}
 };
-const developmentLinkColors=['#0072b2','#b34026','#1b7837','#84439e','#007c83','#945a00','#b13270','#4149aa','#567321','#505b68'];
 
 function developmentVisualStyle(code){
  const theme=developmentThemeVisuals[code];
@@ -1927,56 +1907,6 @@ function developmentEmblem(code, projectId, size=21){
  return `<span class="dev-emblem dev-emblem-3d" aria-hidden="true" data-dev-token="${tile}" data-dev-sheet="${sheet}" data-dev-theme="${code}" style="--dev-tone:url(#dev-theme-tint-${code});--dev-token-x:${column*100/3}%;--dev-token-y:${row*100/3}%;--dev-token-size:${size}px"></span>`;
 }
 
-function developmentLinkMarks(projectId){
- const indices=planTreeLinks.flatMap(([from,to],index)=>from===projectId||to===projectId?[index]:[]);
- if(!indices.length)return '';
- return `<span class="dev-link-marks">${indices.map(index=>`<span class="dev-link-mark" data-development-marker="${index+1}" style="--dev-connection:${developmentLinkColors[index]}" title="Verbinding ${index+1}: ${esc(planProjectName(planTreeLinks[index][0]))} → ${esc(planProjectName(planTreeLinks[index][1]))}">${index+1}</span>`).join('')}</span>`;
-}
-
-function developmentConnections(positions, stages, cardWidth, focus){
- const laneCount=[0,0,0];
- const rowCount=new Map();
- const links=[];
- const labels=[];
- function port(point,gap,channel,index,isTarget){
-  // Join directly when the project borders the channel. Any horizontal detour
-  // uses the open strip below the cards in that theme, never a project card.
-  const portGap=gap<point.column?point.column-1:point.column;
-  const onLeft=portGap<point.column;
-  const x=point.x+(onLeft?-3:cardWidth+3);
-  const y=point.y+(isTarget?18:19);
-  if(portGap===gap)return {x,y,rail:y,path:`H${channel}`};
-  const lane=rowCount.get(point.top)||0;
-  rowCount.set(point.top,lane+1);
-  const rail=point.top+point.height-17+lane*4;
-  const elbow=stages[portGap]+cardWidth+14+(index%3)*5;
-  return {x,y,rail,path:`H${elbow} V${rail} H${channel}`,reverse:`H${elbow} V${y} H${x}`};
- }
- for(const [index,[from,to]] of planTreeLinks.entries()){
-  const start=positions.get(from),end=positions.get(to);
-  if(!start||!end)continue;
-  const left=Math.min(start.column,end.column),right=Math.max(start.column,end.column);
-  const available=[0,1,2].filter(gap=>left===right?gap===left||gap===left-1:gap>=left&&gap<right);
-  const midpoint=(left+right-1)/2;
-  const gap=available.reduce((best,candidate)=>{
-   const weight=lane=>laneCount[lane]*2+Math.abs(lane-midpoint);
-   return weight(candidate)<weight(best)?candidate:best;
-  });
-  const channel=stages[gap]+cardWidth+8+laneCount[gap]++*7;
-  const a=port(start,gap,channel,index,false), b=port(end,gap,channel,index,true);
-  const active=index===developmentConnection;
-  const color=developmentLinkColors[index];
-  const related=focus?.id===from||focus?.id===to;
-  const muted=developmentConnection>=0&&!active;
-  const path=`M${a.x},${a.y} ${a.path} V${b.rail} ${b.reverse||`H${b.x}`}`;
-  for(const entry of [a,b]){
-   labels.push(`<text x="${channel+2}" y="${entry.rail-3}" class="dev-cross-number${active?' emphasis':''}${muted?' muted':''}" style="--dev-connection:${color}">${index+1}</text>`);
-  }
-  links.push(`<path data-development-link="${from}-${to}" data-development-gutter="${gap+1}" class="dev-all-cross${active||related?' emphasis':''}${muted?' muted':''}" d="${path}" style="--dev-connection:${color}" marker-end="url(#dev-all-cross-${index})"><title>${esc(planProjectName(from))} → ${esc(planProjectName(to))}</title></path>`);
- }
- return {links,labels};
-}
-
 function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
  const points=new Map(), xs=[30,285,540,795];
  const rows={1:[146],2:[65,215],3:[43,151,259]};
@@ -1986,22 +1916,14 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
  }
  const dense=[2,3,4,5].some(level=>projects.filter(project=>project.level===level).length===3);
  const cardMid=dense?48:55;
- const edgeLabels=[];
- const paths=projects.flatMap(project=>project.required.flatMap((group,groupIndex)=>group.flatMap(id=>{
+ const paths=projects.flatMap(project=>[...new Set(project.required.flat())].flatMap(id=>{
   if(!points.has(id))return [];
   const start=points.get(id), end=points.get(project.id);
   const x=start.x+197, y=start.y+cardMid, dx=end.x-4, dy=end.y+cardMid;
-  const mixed=project.required.length>1&&project.required.some(route=>route.length>1);
-  const label=themeCode==='E'?'':mixed?String.fromCharCode(65+groupIndex):project.required.length>1?'':group.length>1?'én':'';
-  if(label){
-   // Put each label along its own arrow, near the source, to keep incoming arrows legible.
-   const lx=x+18,ly=y+(dy<y?-10:dy>y?13:-9);
-   edgeLabels.push(`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="9" font-weight="700" fill="#435760" stroke="#fbf9f2" stroke-width="2.5" paint-order="stroke">${label}</text>`);
-  }
   if(dx-x<100)return [`<path d="M${x},${y} C${x+24},${y} ${dx-24},${dy} ${dx},${dy}"/>`];
   const rail=y<165?41:344;
   return [`<path d="M${x},${y} h19 V${rail} H${dx-16} V${dy} H${dx}"/>`];
- }))).join('');
+ })).join('');
  const cards=projects.map(project=>{
   const point=points.get(project.id);
   const selected=!!drafts.plans[project.id];
@@ -2013,12 +1935,10 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
   const quickActionTitle=team.plans[v.year]?'Plan is al ingediend':quickRemove?'Project uit plan halen':!affordable?'Onvoldoende Ontwikkelfiches':'Project direct kiezen';
   return `<div class="dev-project-slot" style="left:${point.x/10.25}%;top:${point.y}px"><button type="button" class="dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} Ontwikkel Fiches" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id)}<span class="dev-card-name">${planProjectName(project.id).split(/(\s+)/).map(word=>word.includes("-")?`<span class="dev-whole-word">${esc(word)}</span>`:esc(word)).join("")}</span><div class="dev-card-meta"><b>${project.cost} Ontwikkel Fiches</b></div><span class="dev-card-effect">${developmentShortBenefit(project.id).split(" · ").filter(Boolean).map(effect=>`<span style="display:block">${esc(effect)}</span>`).join("")}</span>${project.done?`<span class="dev-card-done-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m5.5 10 3 3 6-6" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}${!project.done&&!selected&&!project.available?`<span class="dev-card-lock" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#f1f3f4" stroke="currentColor" stroke-width="2"/><path d="M7.6 9V7.1a2.4 2.4 0 0 1 4.8 0V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5.5" y="8.8" width="9" height="6.4" rx="1.3" fill="currentColor"/><circle cx="10" cy="11.6" r=".8" fill="#f1f3f4"/></svg></span>`:""}</button>${quickAdd||quickRemove?`<button type="button" class="dev-card-quick-action" data-development-focus="quick-action-${esc(project.id)}" data-project-id="${esc(project.id)}" aria-label="${esc(quickRemove?`Haal ${planProjectName(project.id)} uit plan`:`Kies ${planProjectName(project.id)}`)}" title="${esc(quickActionTitle)}" onclick="${quickRemove?'quickRemoveDevelopment':'quickAddDevelopment'}(this.dataset.projectId)" ${quickActionDisabled?'disabled':''}><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">${quickRemove?`<rect x="2" y="2" width="16" height="16" rx="3" fill="#e9f3fa" stroke="currentColor" stroke-width="2"/><path d="m5.5 10 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle cx="10" cy="10" r="8" fill="#e9f3fa" stroke="currentColor" stroke-width="2"/><path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`}</svg></button>`:''}</div>`;
  }).join('');
- const mixed=projects.some(project=>project.required.length>1&&project.required.some(route=>route.length>1));
- const legend=themeCode==='E'?'':mixed?'Gelijke letters horen bij dezelfde route; één volledige route is genoeg.':projects.some(project=>project.required.some(group=>group.length>1))?'Én: alle aangegeven voorgangers zijn nodig.':'';
  return `<div class="dev-tree-scroll" style="${developmentVisualStyle(themeCode)}"><div class="dev-tree" data-density="${dense?3:2}">
  ${xs.map((x,index)=>`<span class="dev-stage" style="left:${x/10.25}%">Niveau ${index+2}</span>`).join('')}
- <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#fff9e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="dev-route-base">${paths}</g><g class="dev-route-deck">${paths}</g><g class="dev-route-arrow" marker-end="url(#dev-arrow)">${paths}</g><g class="dev-route-labels">${edgeLabels.join('')}</g></svg>
- ${cards}</div></div>${legend?`<p class="dev-level-gate-note">${legend}</p>`:''} `;
+ <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#fff9e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="dev-route-base">${paths}</g><g class="dev-route-deck">${paths}</g><g class="dev-route-arrow" marker-end="url(#dev-arrow)">${paths}</g></svg>
+ ${cards}</div></div>`;
 }
 function developmentAnnualBenefit(id){const of=({L2A:1,L3B:1,L4A:2,M2A:1,M3B:1,M4B:2})[id];const af=({E3B:1,E4B:1})[id];return of?`+${of} Ontwikkel Fiches/jaar`:af?`+${af} Actie Fiche/jaar`:'';}
 function developmentShortBenefit(id){
@@ -2092,7 +2012,6 @@ const developmentProjectExplanation={
 };
 
 let developmentAllFit=true;
-let developmentConnection=-1;
 let developmentMapDetail=false;
 
 function developmentMapScale(width,height){
@@ -2132,16 +2051,13 @@ function developmentAllMap(team, focus) {
    positions.set(project.id,{x,y,top,height,column:index});
    const selected=!!drafts.plans[project.id];
    const state=project.done?'Afgerond':selected?'Gekozen':project.available?'Beschikbaar':'Gesloten';
-   const connection=planTreeLinks[developmentConnection];
-   const linked=connection?.includes(project.id);
-   const marks=developmentLinkMarks(project.id);
-   cards.push(`<button type="button" class="dev-all-card dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}${linked?' linked':''}${marks?' has-links':''}" style="left:${x}px;top:${y}px;width:${cardWidth}px;${developmentVisualStyle(project.theme)};${linked?'--dev-linked-color:'+developmentLinkColors[developmentConnection]:''}" title="${esc(planProjectName(project.id))} · ${project.cost} Ontwikkel Fiches" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} Ontwikkel Fiches" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id,11)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span>${marks}<small aria-hidden="true">${project.done||selected?'✓':project.available?'○':'▣'}</small></button>`);
+   cards.push(`<button type="button" class="dev-all-card dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" style="left:${x}px;top:${y}px;width:${cardWidth}px;${developmentVisualStyle(project.theme)}" title="${esc(planProjectName(project.id))} · ${project.cost} Ontwikkel Fiches" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} Ontwikkel Fiches" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id,11)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span><small aria-hidden="true">${project.done||selected?'✓':project.available?'○':'▣'}</small></button>`);
   }));
  }
  for(const project of projects.values()){
   const end=positions.get(project.id);
   if(!end)continue;
-  for(const id of project.required.flat()){
+  for(const id of new Set(project.required.flat())){
    const start=positions.get(id);
    if(!start)continue;
    const x=start.x+cardWidth,y=start.y+12,dx=end.x-4,dy=end.y+12;
@@ -2151,31 +2067,20 @@ function developmentAllMap(team, focus) {
    lines.push(`<path class="dev-all-requirement${focus?.id===project.id||focus?.id===id?' emphasis':''}" d="${path}" marker-end="url(#dev-all-required)"/>`);
   }
  }
- const {links,labels}=developmentConnections(positions,stages,cardWidth,focus);
  const scale=developmentMapScale(width,nextTop);
  return `<div class="dev-all-scroll${developmentAllFit?' fit':''}" data-map-width="${width}" data-map-height="${nextTop}" style="--dev-all-fit:${scale}"><div class="dev-all-canvas" style="width:${width}px;height:${nextTop}px">
- <svg viewBox="0 0 ${width} ${nextTop}" aria-hidden="true"><defs><marker id="dev-all-required" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#516c78" stroke-width="1.5"/></marker>${developmentLinkColors.map((color,index)=>`<marker id="dev-all-cross-${index}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="${color}" stroke-width="1.5"/></marker>`).join('')}</defs>${bands.join('')}${links.join('')}${lines.join('')}${labels.join('')}</svg>
+ <svg viewBox="0 0 ${width} ${nextTop}" aria-hidden="true"><defs><marker id="dev-all-required" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#516c78" stroke-width="1.5"/></marker></defs>${bands.join('')}${lines.join('')}</svg>
  ${stages.map((x,index)=>`<span class="dev-all-stage" style="left:${x}px">Niveau ${index+2}</span>`).join('')}${headings.join('')}${cards.join('')}</div></div>`;
 }
 function developmentMapOverview(team,focus,selected){
- const link=planTreeLinks[developmentConnection];
  return `<div class="dev-all-scene"><div class="dev-all-toolbar"><div class="dev-all-tools">
- <label for="development-link">Volg een verbinding</label><select id="development-link" data-development-focus="map-link" onchange="selectDevelopmentConnection(this.value)"><option value="-1">Alle verbindingen</option>${planTreeLinks.map(([from,to],index)=>`<option value="${index}"${index===developmentConnection?' selected':''}>${index+1}. ${esc(planProjectName(from))} → ${esc(planProjectName(to))}</option>`).join('')}</select>
  <button type="button" class="btn secondary" data-development-focus="map-fit" aria-pressed="${developmentAllFit}" onclick="toggleDevelopmentFit()">${developmentAllFit?'Vergroten':'Hele kaart'}</button>
- </div><span class="dev-dialog-legend"><span>→ Vereiste voorloper</span><span class="dev-all-optional">┄ Optioneel verband tussen thema’s</span></span></div>
+ </div><span class="dev-dialog-legend"><span>→ Vereiste voorloper</span></span></div>
  ${developmentAllMap(team,focus)}
- ${link?`<p class="dev-follow-link" style="--dev-connection:${developmentLinkColors[developmentConnection]}"><b>${developmentConnection+1}.</b> ${link.map(id=>`<button type="button" class="dev-related" data-development-focus="connection-${id}" onclick="focusDevelopment('${id}')">${esc(planProjectName(id))}</button>`).join(' → ')}</p>`:''}
  ${developmentMapDetail&&focus?`<section class="dev-map-detail" aria-label="Projectinformatie"><button class="btn secondary dev-map-detail-close" type="button" data-development-focus="map-detail-close" onclick="closeDevelopmentMapDetail()">Sluiten</button>${planTreeDetails(team,focus,selected)}</section>`:''}</div>`;
 }
 window.toggleDevelopmentFit=()=>{
  developmentAllFit=!developmentAllFit;
- renderDevelopmentDialog();
-};
-window.selectDevelopmentConnection=value=>{
- const index=Number(value);
- developmentConnection=Number.isInteger(index)&&index>=0&&index<planTreeLinks.length?index:-1;
- developmentMapDetail=false;
- planTreeProject='';
  renderDevelopmentDialog();
 };
 window.closeDevelopmentMapDetail=()=>{
@@ -2271,7 +2176,7 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
  dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
  <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(short[path.code])}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
- <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">${theme.code==='E'?'Niveau 4 vereist alle drie de afgeronde projecten van niveau 3.':'Volg de pijlen per ontwikkelroute. Een andere route hoeft niet afgerond te zijn.'}</p>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
+ <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">${theme.code==='E'?'Niveau 4 vereist alle drie de afgeronde projecten van niveau 3.':'Een project is beschikbaar zodra alle projecten met een pijl ernaartoe zijn afgerond.'}</p>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
  <footer class="dev-dialog-footer"><strong>${esc(summary)}</strong><button class="btn primary" type="button" aria-haspopup="dialog" data-development-focus="overview" onclick="openDevelopmentPlanReviewFromProjects()">${saved?'Plan bekijken':'Plan vastleggen'} ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
@@ -2305,7 +2210,6 @@ window.chooseDevelopmentTheme=code=>{
  planFocus=PATHS.some(path=>path.code===code)?code:PATHS[0].code;
  if(code==='all'){
   developmentAllFit=true;
-  developmentConnection=-1;
   developmentMapDetail=false;
  }
  renderDevelopmentDialog();
