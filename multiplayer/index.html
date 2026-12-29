@@ -892,10 +892,26 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .dev-plan-actions>small{flex:1 1 125px;color:#51636b}
 .dev-plan-buttons{display:flex;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .dev-plan-buttons>.btn{flex:1 0 auto;min-height:36px;font-size:.81rem}
-.dev-plan-projects{display:grid;gap:6px;margin-top:3px}
-.dev-plan-projects>.plan-review-list{margin:0;padding:0;list-style:none}
-.dev-plan-projects>h3{margin:0;font-size:.94rem}
-.dev-plan-projects>p{margin:0;color:#51636b;font-size:.84rem}
+.dev-dialog.dev-plan-review{width:min(600px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+.dev-plan-review .dev-dialog-shell{gap:16px;padding:clamp(16px,3vw,26px)}
+.dev-plan-review .dev-dialog-header{align-items:flex-start}
+.dev-plan-review .dev-dialog-header p{margin:4px 0 0;color:#52636b;font-size:.85rem}
+.dev-plan-review h3{margin:0 0 8px;font-size:1rem}
+.dev-plan-review-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(42vh,380px);overflow:auto;overscroll-behavior:contain}
+.dev-plan-review-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #d5e0dc;border-left:4px solid var(--dev-accent,#246651);border-radius:8px;background:#fff}
+.dev-plan-review-item .dev-emblem{flex:none}
+.dev-plan-review-project{flex:1;min-width:0;display:grid;gap:3px}
+.dev-plan-review-project strong{font-size:.92rem;line-height:1.25;overflow-wrap:anywhere}
+.dev-plan-review-project small{font-size:.78rem;color:#52636b}
+.dev-plan-review-item>.btn{font-size:.75rem;min-height:32px;flex-shrink:0}
+.dev-plan-review-empty{margin:0;padding:12px;border-radius:8px;background:#fff2d6;color:#604d1c;font-size:.88rem}
+.dev-plan-review-balances{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.dev-plan-review-balances>div{flex:1 1 124px;padding:10px 12px;background:#eef5f1;border-radius:8px}
+.dev-plan-review-balances dt{font-size:.79rem;line-height:1.2;color:#435760}
+.dev-plan-review-balances dd{margin:4px 0 0;font-size:1.15rem;font-weight:800;color:#246651}
+.dev-plan-review-balances .negative{color:#9a3434}
+.dev-plan-review .dev-dialog-footer{justify-content:flex-end;gap:8px}
+@media(max-width:480px){.dev-plan-review .dev-dialog-footer>.btn{flex:1 1 100%}.dev-plan-review-item{gap:6px;padding:8px}.dev-plan-review-item>.btn{padding:5px 7px}}
 .dev-hub-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .dev-hub-heading span{color:#246651;background:#e6f4e9;border-radius:20px;padding:3px 10px;white-space:nowrap;font-size:.75rem;font-weight:750}
 dialog.dev-dialog{position:fixed;inset:0;width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;border:1px solid #c6d5d9;border-radius:14px;background:#fffaf0;color:#15374a;box-shadow:0 18px 70px #112c3b66}
@@ -1153,6 +1169,7 @@ function startFullscreen(){
 }
 function renderLogin(){
  window.closeDevelopmentDialog?.();
+ window.closeDevelopmentPlanReview?.();
  document.getElementById('bar').innerHTML='';
  document.getElementById('app').innerHTML=`<main class="game-start">
   <div class="game-start__hero">
@@ -1878,15 +1895,11 @@ function developmentPlanUI(team){
  const used=planTreeTotal(team,selected);
  const saved=team.plans[v.year];
  const summary=saved?`${saved.cost} Ontwikkelfiches besteed`:`${team.ip-used} Ontwikkelfiches beschikbaar`;
- const picks=saved?.picks||selected.map(project=>({projectId:project.id}));
  return `<div class="task-pane-content plan-content dev-plan">${developmentHub(team)}
  <div class="dev-plan-actions"><small>${esc(summary)}</small><div class="dev-plan-buttons">
  <button class="btn secondary" type="button" aria-haspopup="dialog" data-board-focus="development-hub-open" onclick="openDevelopmentDialog(this)">Naar ontwikkelingen ${icon('arrow',16)}</button>
- <button class="btn primary" type="button" data-board-focus="development-submit" onclick="submitDevelopment()" ${saved||used>team.ip?'disabled':''}>Plan vastleggen</button>
- </div></div>
- <section class="dev-plan-projects" aria-labelledby="dev-plan-projects-heading"><h3 id="dev-plan-projects-heading" tabindex="-1">Gekozen projecten</h3>
- ${picks.length?`<ul class="plan-review-list">${picks.map(({projectId})=>`<li class="plan-review-item"><strong>${esc(planProjectName(projectId))}</strong>${saved?'':`<button class="btn secondary" type="button" onclick="toggleDevelopment('${esc(projectId)}')">Verwijderen</button>`}</li>`).join('')}</ul>`:'<p>Geen ontwikkelprojecten gekozen.</p>'}
- </section></div>`;
+ <button class="btn primary" type="button" aria-haspopup="dialog" data-board-focus="development-submit" onclick="openDevelopmentPlanReview()">${saved?'Plan bekijken':'Plan vastleggen'}</button>
+ </div></div></div>`;
 }
 
 let developmentDialogTrigger='';
@@ -1957,9 +1970,7 @@ window.closeDevelopmentDialog=()=>document.getElementById('development-dialog')?
 window.openDevelopmentOverview=()=>{
  developmentDialogTrigger='';
  window.closeDevelopmentDialog();
- const heading=document.getElementById('dev-plan-projects-heading');
- heading?.focus({preventScroll:true});
- heading?.scrollIntoView({block:'nearest'});
+ document.querySelector('[data-board-focus="development-submit"]')?.focus({preventScroll:true});
 };
 window.chooseDevelopmentTheme=code=>{
  planTreeProject='';
@@ -1990,12 +2001,76 @@ window.toggleDevelopment=id=>{
  else if(project.available&&planTreeTotal(team,[...planTreeSelected(team),project])<=team.ip)drafts.plans[id]=true;
  render();
 };
+function getDevelopmentPlanReview(){
+ let dialog=document.getElementById('development-plan-review');
+ if(dialog)return dialog;
+ dialog=document.createElement('dialog');
+ dialog.id='development-plan-review';
+ dialog.className='dev-dialog dev-plan-review';
+ dialog.setAttribute('aria-labelledby','development-plan-review-heading');
+ dialog.addEventListener('close',()=>{
+  if(document.getElementById('development-dialog')?.open)return;
+  document.querySelector('[data-board-focus="development-submit"]')?.focus({preventScroll:true});
+ });
+ document.body.append(dialog);
+ return dialog;
+}
+function renderDevelopmentPlanReview(dialog=document.getElementById('development-plan-review')){
+ if(!dialog)return;
+ const team=v?.me;
+ if(!team?.development||v.phase!=='PLAN'||v.finished||dialog.dataset.year!==String(v.year)||dialog.dataset.team!==String(team.id)){
+  if(dialog.open)dialog.close();
+  return;
+ }
+ const currentFocus=dialog.contains(document.activeElement)?document.activeElement?.dataset.reviewFocus:'';
+ const scrollTop=dialog.querySelector('.dev-plan-review-list')?.scrollTop||0;
+ const selected=planTreeSelected(team);
+ const saved=team.plans[v.year];
+ const used=saved?saved.cost:planTreeTotal(team,selected);
+ const remaining=team.ip-used;
+ const discount=saved?0:selected.reduce((sum,project)=>sum+project.cost,0)-used;
+ const projects=saved?(saved.picks||[]).map(pick=>team.development.projects.find(project=>project.id===pick.projectId)||{id:pick.projectId,theme:pick.code,cost:pick.cost,name:pick.naam}):selected;
+ const rows=projects.map(project=>{
+  const theme=PATHS.find(path=>path.code===project.theme);
+  const name=project.name||planProjectName(project.id);
+  return `<li class="dev-plan-review-item" ${theme?`style="${developmentVisualStyle(theme.code)}"`:''}>${theme?developmentEmblem(theme.code,project.id,28):''}<div class="dev-plan-review-project"><strong>${esc(name)}</strong><small>${[theme?.naam,Number.isFinite(project.cost)?project.cost+' Ontwikkelfiches':null].filter(Boolean).map(esc).join(' · ')}</small></div>${saved?'':`<button class="btn secondary" type="button" data-review-focus="remove-${esc(project.id)}" data-project-id="${esc(project.id)}" onclick="toggleDevelopment(this.dataset.projectId)" aria-label="Verwijder ${esc(name)}">Verwijderen</button>`}</li>`;
+ }).join('');
+ dialog.innerHTML=`<div class="dev-dialog-shell">
+ <header class="dev-dialog-header"><div><h2 id="development-plan-review-heading">${saved?'Jullie ingediende ontwikkelplan':'Controleer jullie ontwikkelplan'}</h2><p>Jaar ${v.year} · ${esc(team.name)}</p></div><button class="btn secondary" type="button" data-review-focus="close" onclick="closeDevelopmentPlanReview()">Sluiten</button></header>
+ <section aria-labelledby="development-plan-review-projects"><h3 id="development-plan-review-projects">Gekozen projecten (${projects.length})</h3>
+ ${projects.length?`<ul class="dev-plan-review-list">${rows}</ul>`:`<p class="dev-plan-review-empty">${saved?'Er zijn geen ontwikkelprojecten ingediend.':'Jullie hebben geen ontwikkelprojecten gekozen. Je kunt alsnog een plan zonder projecten indienen.'}</p>`}</section>
+ <dl class="dev-plan-review-balances"><div><dt>${saved?'Besteed':'Benodigd'}</dt><dd>${used} Ontwikkelfiches</dd></div>${saved?'':`<div><dt>Resterend</dt><dd class="${remaining<0?'negative':''}">${remaining} Ontwikkelfiches</dd></div>`}${discount>0?`<div><dt>Korting</dt><dd>${discount} Ontwikkelfiches</dd></div>`:''}</dl>
+ ${!saved&&remaining<0?'<p class="field-error" role="alert">Onvoldoende Ontwikkelfiches. Pas jullie selectie aan.</p>':''}
+ <footer class="dev-dialog-footer">${saved?`<button class="btn primary" type="button" data-review-focus="back" onclick="closeDevelopmentPlanReview()" autofocus>Sluiten</button>`:`<button class="btn secondary" type="button" data-review-focus="back" onclick="returnToDevelopmentProjects()" autofocus>Terug naar ontwikkelingen</button><button class="btn primary" type="button" data-review-focus="submit" onclick="submitDevelopment()" ${remaining<0?'disabled':''}>Plan indienen</button>`}</footer>
+ </div>`;
+ const list=dialog.querySelector('.dev-plan-review-list');
+ if(list)list.scrollTop=scrollTop;
+ if(currentFocus){
+  const button=[...dialog.querySelectorAll('[data-review-focus]')].find(item=>item.dataset.reviewFocus===currentFocus);
+  (button||dialog.querySelector('[data-review-focus="back"]'))?.focus({preventScroll:true});
+ }
+}
+window.openDevelopmentPlanReview=()=>{
+ const team=v?.me;
+ if(!team?.development||v.phase!=='PLAN'||v.finished||busy)return;
+ const dialog=getDevelopmentPlanReview();
+ dialog.dataset.year=String(v.year);
+ dialog.dataset.team=String(team.id);
+ renderDevelopmentPlanReview(dialog);
+ if(!dialog.open)dialog.showModal();
+};
+window.closeDevelopmentPlanReview=()=>document.getElementById('development-plan-review')?.close();
+window.returnToDevelopmentProjects=()=>{
+ window.closeDevelopmentPlanReview();
+ window.openDevelopmentDialog(document.querySelector('[data-board-focus="development-hub-open"]'));
+};
 window.submitDevelopment=()=>{
  const team=v?.me;
- if(!team?.development||v.phase!=='PLAN'||v.finished||team.plans[v.year])return;
+ const dialog=document.getElementById('development-plan-review');
+ if(busy||!dialog?.open||!team?.development||v.phase!=='PLAN'||v.finished||team.plans[v.year]||dialog.dataset.year!==String(v.year)||dialog.dataset.team!==String(team.id))return;
  const selected=planTreeSelected(team);
  if(planTreeTotal(team,selected)>team.ip)return;
- if(!selected.length&&!confirm('Ontwikkelplan zonder projecten vastleggen?'))return;
+ dialog.close();
  send('plan',{picks:selected.map(project=>({code:project.theme,projectId:project.id}))});
 };
 
@@ -2697,6 +2772,8 @@ function render(){
  refreshStakeholderLayout();
  const developmentDialog=document.getElementById('development-dialog');
  if(developmentDialog?.open)renderDevelopmentDialog(developmentDialog);
+ const planReview=document.getElementById('development-plan-review');
+ if(planReview?.open)renderDevelopmentPlanReview(planReview);
  updateRiskCard();
 }
 async function boot(){
