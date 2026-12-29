@@ -1881,7 +1881,7 @@ function developmentPlanUI(team){
  const picks=saved?.picks||selected.map(project=>({projectId:project.id}));
  return `<div class="task-pane-content plan-content dev-plan">${developmentHub(team)}
  <div class="dev-plan-actions"><small>${esc(summary)}</small><div class="dev-plan-buttons">
- <button class="btn secondary" type="button" aria-haspopup="dialog" data-board-focus="development-hub-open" onclick="openDevelopmentDialog(planFocus,this)">Naar ontwikkelingen ${icon('arrow',16)}</button>
+ <button class="btn secondary" type="button" aria-haspopup="dialog" data-board-focus="development-hub-open" onclick="openDevelopmentDialog(this)">Naar ontwikkelingen ${icon('arrow',16)}</button>
  <button class="btn primary" type="button" data-board-focus="development-submit" onclick="submitDevelopment()" ${saved||used>team.ip?'disabled':''}>Plan vastleggen</button>
  </div></div>
  <section class="dev-plan-projects" aria-labelledby="dev-plan-projects-heading"><h3 id="dev-plan-projects-heading" tabindex="-1">Gekozen projecten</h3>
@@ -1942,10 +1942,11 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
   if(button.dataset.developmentFocus===currentFocus)button.focus({preventScroll:true});
  });
 }
-window.openDevelopmentDialog=(code, trigger)=>{
+window.openDevelopmentDialog=trigger=>{
  if(!v?.me?.development||v.phase!=='PLAN'||v.finished)return;
+ const code=PATHS.some(path=>path.code===planFocus)?planFocus:PATHS[0].code;
  if(code!==planFocus)planTreeProject='';
- planFocus=PATHS.some(path=>path.code===code)?code:PATHS[0].code;
+ planFocus=code;
  const dialog=getDevelopmentDialog();
  developmentDialogTrigger=trigger?.dataset.boardFocus||'development-hub-open';
  renderDevelopmentDialog(dialog);
