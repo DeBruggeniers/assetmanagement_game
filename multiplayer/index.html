@@ -1060,7 +1060,216 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 #development-dialog .dev-dialog-map .dev-card-meta b{font-size:10px;white-space:normal}
 #development-dialog .dev-dialog-map .dev-card-effect{grid-column:2;grid-row:3;font-size:10px;line-height:1.12;white-space:normal;overflow-wrap:anywhere;color:#207e50;font-weight:600;min-width:0}
 @media(max-width:850px){#development-dialog .dev-dialog-map .dev-tree{min-width:720px}#development-dialog .dev-dialog-map .dev-tree-scroll{overflow-x:auto}}
-</style><style>#development-dialog .dev-dialog-map .dev-card.locked:not([aria-pressed=true]){background:#eef0ef;color:#78838a;border-color:#d6dcdd;box-shadow:none}#development-dialog .dev-dialog-map .dev-card.locked .dev-emblem{opacity:.48;filter:saturate(.45)}#development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect{color:#71847b}#development-dialog .dev-dialog-map .dev-card.locked[aria-pressed=true]{outline:2px solid var(--dev-accent);outline-offset:1px}</style><style id="dev-card-spacing-lock">#development-dialog .dev-dialog-map .dev-card{row-gap:4px;line-height:1.2}#development-dialog .dev-dialog-map .dev-card-name{font-size:14px;line-height:1.18}#development-dialog .dev-dialog-map .dev-card-meta,#development-dialog .dev-dialog-map .dev-card-effect{line-height:1.2}#development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect{padding-right:20px}#development-dialog .dev-dialog-map .dev-card-lock{position:absolute;right:5px;bottom:5px;width:18px;height:18px;color:#738087;pointer-events:none}#development-dialog .dev-dialog-map .dev-card-lock svg{position:static;width:100%;height:100%;display:block}#development-dialog .dev-dialog-map .dev-card.done .dev-card-effect{padding-right:20px}#development-dialog .dev-dialog-map .dev-card-done-icon{position:absolute;right:5px;bottom:5px;width:18px;height:18px;color:#28794f;pointer-events:none}#development-dialog .dev-dialog-map .dev-card-done-icon svg{position:static;width:100%;height:100%;display:block}#development-dialog .dev-dialog-map .dev-card.chosen .dev-card-effect{padding-right:24px}#development-dialog .dev-dialog-map .dev-project-slot{position:absolute;width:19.2%;height:100px}#development-dialog .dev-dialog-map .dev-project-slot>.dev-card{inset:0;width:100%;height:100%}#development-dialog .dev-dialog-map .dev-card.open .dev-card-effect{padding-right:24px}#development-dialog .dev-dialog-map .dev-card-quick-action{box-sizing:border-box;position:absolute;right:0;bottom:0;z-index:1;width:28px;height:28px;padding:5px;border:0;border-radius:6px;display:grid;place-items:center;background:transparent;color:#226c9c;cursor:pointer}#development-dialog .dev-dialog-map .dev-card-quick-action svg{position:static;width:18px;height:18px;display:block;pointer-events:none}#development-dialog .dev-dialog-map .dev-card-quick-action:not(:disabled):hover{background:#d6eaf8}#development-dialog .dev-dialog-map .dev-card-quick-action:focus-visible{outline:2px solid #226c9c;outline-offset:-2px}#development-dialog .dev-dialog-map .dev-card-quick-action:disabled{opacity:.42;cursor:not-allowed}</style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
+</style><style>#development-dialog .dev-dialog-map .dev-card.locked:not([aria-pressed=true]){background:#eef0ef;color:#78838a;border-color:#d6dcdd;box-shadow:none}#development-dialog .dev-dialog-map .dev-card.locked .dev-emblem{opacity:.48;filter:saturate(.45)}#development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect{color:#71847b}#development-dialog .dev-dialog-map .dev-card.locked[aria-pressed=true]{outline:2px solid var(--dev-accent);outline-offset:1px}</style><style id="dev-card-spacing-lock">#development-dialog .dev-dialog-map .dev-card{row-gap:4px;line-height:1.2}#development-dialog .dev-dialog-map .dev-card-name{font-size:14px;line-height:1.18}#development-dialog .dev-dialog-map .dev-card-meta,#development-dialog .dev-dialog-map .dev-card-effect{line-height:1.2}#development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect{padding-right:20px}#development-dialog .dev-dialog-map .dev-card-lock{position:absolute;right:5px;bottom:5px;width:18px;height:18px;color:#738087;pointer-events:none}#development-dialog .dev-dialog-map .dev-card-lock svg{position:static;width:100%;height:100%;display:block}#development-dialog .dev-dialog-map .dev-card.done .dev-card-effect{padding-right:20px}#development-dialog .dev-dialog-map .dev-card-done-icon{position:absolute;right:5px;bottom:5px;width:18px;height:18px;color:#28794f;pointer-events:none}#development-dialog .dev-dialog-map .dev-card-done-icon svg{position:static;width:100%;height:100%;display:block}#development-dialog .dev-dialog-map .dev-card.chosen .dev-card-effect{padding-right:24px}#development-dialog .dev-dialog-map .dev-project-slot{position:absolute;width:19.2%;height:100px}#development-dialog .dev-dialog-map .dev-project-slot>.dev-card{inset:0;width:100%;height:100%}#development-dialog .dev-dialog-map .dev-card.open .dev-card-effect{padding-right:24px}#development-dialog .dev-dialog-map .dev-card-quick-action{box-sizing:border-box;position:absolute;right:0;bottom:0;z-index:1;width:28px;height:28px;padding:5px;border:0;border-radius:6px;display:grid;place-items:center;background:transparent;color:#226c9c;cursor:pointer}#development-dialog .dev-dialog-map .dev-card-quick-action svg{position:static;width:18px;height:18px;display:block;pointer-events:none}#development-dialog .dev-dialog-map .dev-card-quick-action:not(:disabled):hover{background:#d6eaf8}#development-dialog .dev-dialog-map .dev-card-quick-action:focus-visible{outline:2px solid #226c9c;outline-offset:-2px}#development-dialog .dev-dialog-map .dev-card-quick-action:disabled{opacity:.42;cursor:not-allowed}</style><style id="development-board-art">
+
+/* Development board – graphic layer only; the graph and game state remain server-driven. */
+#development-dialog{
+ background:linear-gradient(152deg,#fffcf4 0%,#f7edda 100%);
+ border:1px solid #d5c7ac;border-radius:20px;
+ box-shadow:0 24px 80px #102e4180,inset 0 1px 0 #fff;
+}
+#development-dialog .dev-dialog-shell{gap:12px;padding:clamp(12px,1.5vw,25px)}
+#development-dialog .dev-dialog-header{gap:10px}
+#development-dialog .dev-dialog-header h2{
+ display:flex;align-items:center;gap:12px;font-size:clamp(1.3rem,2.1vw,1.85rem);
+ font-weight:850;letter-spacing:-.025em;color:#17364b;
+}
+#development-dialog .dev-dialog-header h2::before{
+ content:"";flex:none;width:clamp(32px,3.8vw,52px);height:clamp(32px,3.8vw,52px);
+ background:url("assets/ontwikkelbord-iconen-a.webp") 100% 0/400% 400% no-repeat;
+ filter:drop-shadow(0 3px 2px #4c402232);
+}
+#development-dialog .dev-dialog-close{
+ border:1px solid #c7d2d3;border-radius:10px;background:linear-gradient(#f9fdff,#dfeaf1);
+ box-shadow:0 2px 0 #b6c1ca,0 3px 6px #18374816;color:#183748;
+}
+#development-dialog .dev-dialog-tabs{gap:8px}
+#development-dialog .dev-dialog-tabs .path-chip{
+ padding:6px 9px;min-height:40px;border:1px solid #d5cbb6;border-bottom:3px solid var(--dev-accent);
+ border-radius:11px;background:linear-gradient(150deg,#fffdfa,var(--dev-tint));
+ color:#17364b;box-shadow:0 2px 4px #47381718,inset 0 1px 0 #fff;transition:box-shadow .16s,background .16s;
+}
+#development-dialog .dev-dialog-tabs .path-chip.active{
+ color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--dev-accent) 70%,#fff 30%),var(--dev-accent) 62%,color-mix(in srgb,var(--dev-accent) 78%,#102535));
+ border-color:var(--dev-accent);box-shadow:0 3px 6px #1e23333b,inset 0 1px 0 #ffffff60;
+}
+#development-dialog .dev-dialog-tabs .path-chip:not(.active):hover{
+ background:var(--dev-tint);box-shadow:0 3px 8px #47381730;
+}
+#development-dialog .dev-tree-heading{margin:0 0 5px;padding:2px 0;color:#17364b}
+#development-dialog .dev-tree-heading .dev-emblem{width:32px;height:32px}
+#development-dialog .dev-tree-heading>span{
+ color:var(--dev-accent);border:1px solid color-mix(in srgb,var(--dev-accent) 24%,white);
+ padding:4px 12px;background:linear-gradient(#fff,var(--dev-tint));
+ box-shadow:0 2px 2px #382d1016;
+}
+#development-dialog .dev-level-gate-note{color:#394e4f;margin:0 0 7px}
+#development-dialog .dev-tree-scroll{
+ overflow:auto;border:1px solid #879b72;border-radius:14px;
+ background:#bad2a4;box-shadow:inset 0 1px 3px #344c3440,0 3px 8px #392d1a26;
+}
+#development-dialog .dev-tree{
+ isolation:isolate;container-type:inline-size;min-width:880px;height:370px;
+ background-color:#c3d6aa;
+ background-image:url("assets/ontwikkelbord-landschap.webp");
+ background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+#development-dialog .dev-tree::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(0deg,#f7f2ce15,#f7f2ce0a 24%,#f7f2ce14 82%,#f7f2ce0c);
+}
+#development-dialog .dev-dialog-map .dev-stage{
+ box-sizing:border-box;top:6px;height:29px;display:grid;place-items:center;
+ border-radius:50% / 32%;border:1px solid #c4b598;border-bottom:5px solid #b5a68a;
+ background:linear-gradient(180deg,#fffaf1 0%,var(--dev-tint) 75%);
+ color:var(--dev-accent);font-weight:850;font-size:clamp(11px,1.12cqw,15px);
+ box-shadow:0 4px 4px #3a4b2c4d,inset 0 1px 0 #fff;
+}
+#development-dialog .dev-tree>svg{z-index:0;overflow:visible}
+#development-dialog .dev-tree .dev-route-base{stroke:#665f49;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
+#development-dialog .dev-tree .dev-route-deck{stroke:#d9ceaa;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#development-dialog .dev-tree .dev-route-arrow{stroke:#fff9e6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#development-dialog .dev-tree .dev-route-labels text{
+ font-size:11px;font-weight:850;fill:#253d36;stroke:#fdf9e6;stroke-width:3.5;stroke-linejoin:round;
+}
+#development-dialog .dev-project-slot{z-index:1;isolation:isolate}
+#development-dialog .dev-dialog-map .dev-project-slot{height:114px}
+#development-dialog .dev-tree[data-density="3"] .dev-project-slot{height:100px}
+#development-dialog .dev-dialog-map .dev-card{
+ box-sizing:border-box;grid-template-columns:clamp(39px,4.7cqw,67px) minmax(0,1fr);
+ grid-template-rows:auto auto auto;gap:2px 5px;align-items:center;align-content:center;
+ padding:6px 6px!important;border-radius:14px;
+ border:1.5px solid #bbae94;border-bottom:4px solid #b6a58c;
+ background:linear-gradient(150deg,#fffdf5 10%,#faf3e6 68%,#ebe0cc);
+ color:#16354b;
+ box-shadow:0 4px 6px #37402955,inset 0 1px 0 #fff,inset 0 -2px 1px #e3d3b960;
+ font-size:clamp(11px,1.1cqw,14px);line-height:1.14;cursor:pointer;
+ transition:box-shadow .15s,filter .15s,border-color .15s,background .15s;
+}
+#development-dialog .dev-dialog-map .dev-card .dev-emblem.dev-emblem-3d,
+#development-dialog .dev-details .dev-emblem.dev-emblem-3d{
+ border-radius:0;background-color:transparent;filter:drop-shadow(0 2px 2px #493b252a);opacity:1;
+}
+#development-dialog .dev-dialog-map .dev-card .dev-emblem.dev-emblem-3d{
+ width:100%;height:auto;aspect-ratio:1;align-self:center;grid-row:1 / 4;
+ background-size:400% 400%;
+}
+#development-dialog :is(.dev-dialog-map .dev-card,.dev-details) .dev-emblem[data-dev-sheet="themes"]{
+ background-image:url("assets/ontwikkelbord-iconen-a.webp");
+}
+#development-dialog :is(.dev-dialog-map .dev-card,.dev-details) .dev-emblem[data-dev-sheet="projects"]{
+ background-image:url("assets/ontwikkelbord-iconen-b.webp");
+}
+#development-dialog .dev-dialog-map .dev-card-name{
+ font-size:clamp(12px,1.21cqw,16px);font-weight:800;line-height:1.13;
+ letter-spacing:-.012em;min-width:0;overflow-wrap:normal;hyphens:auto;
+}
+#development-dialog .dev-dialog-map .dev-card-meta,
+#development-dialog .dev-dialog-map .dev-card-meta b{
+ font-size:clamp(10px,1.02cqw,12.5px);line-height:1.13;white-space:normal;
+}
+#development-dialog .dev-dialog-map .dev-card-effect{
+ padding-right:21px;font-size:clamp(10px,.98cqw,12.4px);line-height:1.13;
+ font-weight:650;color:#276b42;overflow-wrap:normal;hyphens:auto;
+}
+#development-dialog .dev-tree[data-density="3"] .dev-card{
+ grid-template-columns:clamp(31px,3.75cqw,54px) minmax(0,1fr);padding:4px 6px!important;
+ gap:1px 5px;border-radius:12px;
+}
+#development-dialog .dev-tree[data-density="3"] .dev-card-name{font-size:clamp(11px,1.11cqw,14.5px)}
+#development-dialog .dev-tree[data-density="3"] .dev-card-meta,
+#development-dialog .dev-tree[data-density="3"] .dev-card-meta b,
+#development-dialog .dev-tree[data-density="3"] .dev-card-effect{font-size:clamp(9.5px,.94cqw,11.8px)}
+#development-dialog .dev-dialog-map .dev-card.open{
+ border-color:var(--dev-accent);border-bottom-color:color-mix(in srgb,var(--dev-accent) 78%,#38352a);
+ background:linear-gradient(150deg,#fffdf7,var(--dev-tint));
+}
+#development-dialog .dev-dialog-map .dev-card.done{
+ color:#244b35;border-color:#62946e;border-bottom-color:#417953;
+ background:linear-gradient(145deg,#f8fff1,#e5f1d8 75%,#c9ddbd);
+ box-shadow:0 4px 6px #344b2e44,inset 0 1px 0 #fff;
+}
+#development-dialog .dev-dialog-map .dev-card.locked{
+ color:#515854;background:linear-gradient(150deg,#f5f3e9,#e8e4d7 75%,#d4cdbc);
+ border:1.5px solid #b8b5a7;border-bottom:4px solid #aaa596;
+ box-shadow:0 3px 5px #37402935,inset 0 1px 0 #ffffffb3;
+}
+#development-dialog .dev-dialog-map .dev-card.locked:not([aria-pressed=true]){
+ background:linear-gradient(150deg,#f5f3e9,#e8e4d7 75%,#d4cdbc);
+ color:#515854;border-color:#b8b5a7;border-bottom-color:#aaa596;box-shadow:0 3px 5px #37402935,inset 0 1px 0 #ffffffb3;
+}
+#development-dialog .dev-dialog-map .dev-card.locked .dev-emblem.dev-emblem-3d{
+ opacity:.83;filter:grayscale(.88) saturate(.35) drop-shadow(0 2px 1px #453b2726);
+}
+#development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect{color:#56665b}
+#development-dialog .dev-dialog-map .dev-card.chosen{
+ border:2px solid #216e9b;border-bottom:4px solid #15577c;
+ background:linear-gradient(145deg,#f3fbff,#d9eaf4);box-shadow:0 0 0 2px #fff9,0 5px 9px #29486155,inset 0 1px 0 white;
+}
+#development-dialog .dev-dialog-map .dev-card[aria-pressed=true]{
+ outline:2px solid var(--dev-accent);outline-offset:1px;
+ box-shadow:0 0 0 3px #fff7,0 5px 9px #25354566;
+}
+#development-dialog .dev-dialog-map .dev-card:not(.locked):hover{filter:brightness(1.035);box-shadow:0 5px 10px #293e345c,inset 0 1px 0 #fff}
+#development-dialog .dev-dialog-map .dev-card:focus-visible{
+ outline:3px solid #17364b;outline-offset:2px;
+}
+#development-dialog .dev-dialog-map .dev-card-lock,
+#development-dialog .dev-dialog-map .dev-card-done-icon{right:6px;bottom:5px;width:21px;height:21px;filter:drop-shadow(0 1px 1px #3333)}
+#development-dialog .dev-dialog-map .dev-card-quick-action{
+ right:2px;bottom:2px;width:30px;height:30px;border-radius:50%;padding:4px;
+ color:#226c9c;background:transparent;
+}
+#development-dialog .dev-dialog-map .dev-card-quick-action svg{width:22px;height:22px;filter:drop-shadow(0 1px 1px #29486142)}
+#development-dialog .dev-dialog-map .dev-card-quick-action:not(:disabled):hover{background:#d7eaf6}
+#development-dialog .dev-dialog-main{grid-template-columns:minmax(0,1fr) minmax(235px,22%);align-items:start}
+#development-dialog .dev-details{
+ padding:14px;border:1px solid #d4c7b1;border-radius:15px;
+ background:linear-gradient(135deg,#fffdf7,#f8eedc);box-shadow:0 3px 0 #d9cdb7,0 5px 9px #46372124;
+ gap:12px;
+}
+#development-dialog .dev-details>div{width:100%;min-width:0}
+#development-dialog .dev-details>div>strong{
+ display:flex;align-items:center;gap:7px;line-height:1.18;color:#17364b;
+ font-size:clamp(.95rem,1.15vw,1.12rem);overflow-wrap:anywhere;
+}
+#development-dialog .dev-details .dev-emblem.dev-emblem-3d{width:clamp(43px,4vw,60px);height:clamp(43px,4vw,60px);margin:0}
+#development-dialog .dev-description{font-size:clamp(.8rem,.95vw,.9rem);line-height:1.4;margin:8px 0}
+#development-dialog .dev-project-info{gap:7px}
+#development-dialog .dev-project-info div{border-top:1px solid #dfd5c4;padding-top:6px}
+#development-dialog .dev-project-info dt{font-weight:800;font-size:.81rem}
+#development-dialog .dev-project-info dd{font-size:.82rem;line-height:1.34;color:#394b4f}
+#development-dialog .dev-details .btn.dev-choose{
+ background:linear-gradient(#28828d,#12606d);border:1px solid #0c515c;border-radius:10px;
+ box-shadow:0 3px 0 #0a444d,0 4px 6px #234d5230;font-weight:800;
+}
+#development-dialog .dev-dialog-footer{
+ border-top:1px solid #d9cdb6;padding-top:12px;min-height:44px;
+}
+#development-dialog .dev-dialog-footer>strong{display:flex;align-items:center;gap:9px;color:#17364b;font-weight:800}
+#development-dialog .dev-dialog-footer>strong::before{
+ content:"";width:32px;height:32px;flex:none;border-radius:50%;
+ background:repeating-linear-gradient(0deg,#655080 0 4px,#9476b1 4px 5px,#baa3cf 5px 6px);
+ border:2px solid #5b4975;box-shadow:inset 0 2px 1px #ffffff90,0 3px 3px #44395855;
+}
+#development-dialog .dev-dialog-footer>.btn.primary{
+ border-radius:10px;border:1px solid #d4a20b;background:linear-gradient(#ffe068,#f2b818 70%,#e0a318);
+ color:#17364b;box-shadow:0 3px 0 #b27b05,0 4px 6px #93712544;font-weight:850;
+}
+@media(max-width:1050px){
+ #development-dialog .dev-dialog-main{grid-template-columns:1fr}
+ #development-dialog .dev-dialog-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #development-dialog .dev-dialog-map .dev-tree{min-width:940px}
+}
+@media(max-width:600px){
+ #development-dialog .dev-dialog-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #development-dialog .dev-dialog-shell{padding:10px;gap:9px}
+ #development-dialog .dev-dialog-header h2{gap:6px}
+ #development-dialog .dev-dialog-tabs .path-chip{padding:5px 7px}
+}
+@media(prefers-reduced-motion:reduce){#development-dialog .dev-card,#development-dialog .path-chip{transition:none}}
+
+</style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
 <p>Jullie vormen het managementteam van Noordzeeland. Samen beheren jullie de infrastructuur. Houd de provincie bereikbaar, leefbaar en veilig en let op het geld dat jullie daarvoor uitgeven.</p>
@@ -1735,11 +1944,13 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
   const column=projects.filter(project=>project.level===level);
   column.forEach((project,row)=>points.set(project.id,{x:xs[index],y:rows[column.length][row]}));
  }
+ const dense=[2,3,4,5].some(level=>projects.filter(project=>project.level===level).length===3);
+ const cardMid=dense?48:55;
  const edgeLabels=[];
  const paths=projects.flatMap(project=>project.required.flatMap((group,groupIndex)=>group.flatMap(id=>{
   if(!points.has(id))return [];
   const start=points.get(id), end=points.get(project.id);
-  const x=start.x+197, y=start.y+48, dx=end.x-4, dy=end.y+48;
+  const x=start.x+197, y=start.y+cardMid, dx=end.x-4, dy=end.y+cardMid;
   const mixed=project.required.length>1&&project.required.some(route=>route.length>1);
   const label=mixed?String.fromCharCode(65+groupIndex):project.required.length>1?'óf':group.length>1?'én':'';
   if(label){
@@ -1764,9 +1975,9 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
  }).join('');
  const mixed=projects.some(project=>project.required.length>1&&project.required.some(route=>route.length>1));
  const legend=mixed?'Gelijke letters horen bij dezelfde route; één volledige route is genoeg.':projects.some(project=>project.required.length>1)?'Óf: één van de voorgangers is genoeg.':projects.some(project=>project.required.some(group=>group.length>1))?'Én: alle aangegeven voorgangers zijn nodig.':'';
- return `<div class="dev-tree-scroll" style="${developmentVisualStyle(themeCode)}"><div class="dev-tree">
+ return `<div class="dev-tree-scroll" style="${developmentVisualStyle(themeCode)}"><div class="dev-tree" data-density="${dense?3:2}">
  ${xs.map((x,index)=>`<span class="dev-stage" style="left:${x/10.25}%">Niveau ${index+2}</span>`).join('')}
- <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#667f89" stroke-width="1.5"/></marker></defs><g fill="none" stroke="#667f89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dev-arrow)">${paths}</g><g>${edgeLabels.join('')}</g></svg>
+ <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#fff9e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="dev-route-base">${paths}</g><g class="dev-route-deck">${paths}</g><g class="dev-route-arrow" marker-end="url(#dev-arrow)">${paths}</g><g class="dev-route-labels">${edgeLabels.join('')}</g></svg>
  ${cards}</div></div>${legend?`<p class="dev-level-gate-note">${legend}</p>`:''} `;
 }
 function developmentAnnualBenefit(id){const of=({L2A:1,L3B:1,L4A:2,M2A:1,M3B:1,M4B:2})[id];const af=({E3B:1,E4B:1})[id];return of?`+${of} Ontwikkel Fiches/jaar`:af?`+${af} Actie Fiche/jaar`:'';}
