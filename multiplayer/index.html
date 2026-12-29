@@ -1697,6 +1697,35 @@ dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail
 .theme-project-dialog[aria-labelledby=score-history-title] svg path{stroke:var(--brand-line)}
 .theme-project-dialog[aria-labelledby=score-history-title] svg :is(polyline,circle){stroke:var(--brand-teal-deep)}
 .theme-project-dialog[aria-labelledby=score-history-title] svg circle:not([fill="#fff"]){fill:var(--brand-teal-deep)}
+
+/* Visuele QA: benut ook op laptops de beschikbare hoogte, met dezelfde kaartcoördinaten. */
+@media (min-width:1000px) and (min-height:720px){
+ .board-team .playfield .focus-action .task.task-fixed{
+  height:clamp(350px,var(--task-height,calc(100dvh - 240px)),min(43vw,calc(100dvh - 250px)));
+ }
+}
+/* Projectteksten mogen iets groter zijn zodra er vier volwaardige kolommen passen. */
+@media (min-width:1180px){
+ #development-dialog .dev-dialog-map .dev-card-name{font-size:clamp(11.5px,1.12cqw,15px)}
+ #development-dialog .dev-dialog-map .dev-card-meta,#development-dialog .dev-dialog-map .dev-card-meta b{font-size:clamp(10.5px,1cqw,12.5px)}
+ #development-dialog .dev-dialog-map .dev-card-effect{font-size:clamp(10px,.95cqw,12px)}
+ #development-dialog .dev-tree[data-density="3"] .dev-card-name{font-size:clamp(11px,1.07cqw,14px)}
+ #development-dialog .dev-tree[data-density="3"] .dev-card-meta,#development-dialog .dev-tree[data-density="3"] .dev-card-meta b{font-size:clamp(10.25px,.95cqw,11.5px)}
+ #development-dialog .dev-tree[data-density="3"] .dev-card-effect{font-size:clamp(9.75px,.93cqw,11.5px)}
+}
+/* Een eindstand is een normaal resultaat, geen groene succesmelding over de hele kaart. */
+.final-task .final-panel{color:var(--brand-navy)}
+.final-task .final-panel p,.final-task .final-panel .small{color:var(--brand-muted)}
+.final-task .final-panel li{border-color:var(--brand-line)}
+.stakeholder-bubble,.stakeholder-toggle-label,.stakeholder-disclosure>.stakeholder-words{color:var(--brand-navy)}
+/* Een reactie die niet naast Bram past, staat onder de kaart. Laat de kaart zelf niet meerekken. */
+@media (min-width:851px){
+ .playfield:has(> .stakeholder-map-note[data-placement="below"]) .scene-location{grid-area:1 / 1 / 2 / 2;}
+ .playfield:has(> .stakeholder-map-note[data-placement="below"])::before{
+  position:relative;inset:auto;grid-area:1 / 1 / 2 / -1;align-self:stretch;justify-self:stretch;
+  pointer-events:none;
+ }
+}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -1851,7 +1880,7 @@ window.openPhaseGuide=()=>{
  dialog.querySelector('details').open=false;
  dialog.showModal();
 };
-function header(){const me=v.me,who=me?me.name:'Spelleider',isLead=!me,teamColor=me?teamColors[me.id-1]:'#174b6d',pct=Math.round((v.year-1+(G.PHASES.indexOf(v.phase)+1)/4)/(v.gameYears||G.GAME_YEARS||10)*100);const phaseText=v.finished?'Eindresultaat':(isLead?v.phase+' · ':'')+'Jaar '+v.year;const phases=`<div class="phases">${G.PHASES.map((p,i)=>`<span ${v.phase===p?'aria-current="step"':''} class="phase ${v.phase===p?'current':(G.PHASES.indexOf(v.phase)>i&&!v.finished)?'past':''}">${i+1}. ${p}${!isLead&&!v.finished&&p===v.phase?`<button type="button" class="phase-help" aria-haspopup="dialog" aria-label="Speluitleg voor ${p}" onclick="openPhaseGuide()"></button>`:''}</span>`).join('')}</div>`,progress=`<div class="progress" aria-label="${pct} procent gespeeld"><span style="width:${pct}%"></span></div>`;document.getElementById('bar').innerHTML=`<header class="topbar ${isLead?'':'team-topbar'}"><div class="brand"><span class="brand-symbol">▰</span><div><strong>Noordzeeland Draait Door</strong><small>De Assetmanagement Game</small></div></div>${isLead?`<nav aria-label="Hoofdnavigatie"><button class="navtab ${view==='game'?'on':''}" onclick="setView('game')">${icon('map',17)} ${isLead?'Spelbegeleiding':'Spelbord'}</button><button class="navtab ${view==='results'?'on':''}" onclick="setView('results')">${icon('target',17)} Resultaten</button><button class="navtab ${view==='history'?'on':''}" onclick="setView('history')">${icon('book',17)} ${isLead?'Spelverloop':'Historie'}</button></nav>`:''}${isLead?'':`<div class="team-round"><strong>${esc(v.finished?'Eindresultaat':'Jaar '+v.year)}</strong>${phases}${progress}</div>`}<div class="topright">${me && [1,2,3,4].includes(Number(me.id)) ? `<img class="playing-team-logo" src="./assets/team-${Number(me.id)}.webp" width="42" height="42" alt="">` : `<span class="team-symbol" style="--team:${teamColor}"></span>`}<span class="who">${esc(who)}</span>${SERVER?`<button class="small-btn" onclick="logout()" title="Afmelden">Afmelden</button>`:`<select aria-label="Dashboard kiezen" onchange="switchActor(this.value)"><option value="leider" ${isLead?'selected':''}>Spelleider</option>${teamOptions.map(({id,name})=>`<option value="team${id}" ${actor==='team'+id?'selected':''}>${esc(name)}</option>`).join('')}</select>`}</div></header>${isLead?`<div class="roundbar"><div><strong>${esc(phaseText)}</strong>${isLead?`<span class="round-sub">Centrale besturing voor ${v.teams.length} teams</span>`:''}</div>${phases}${progress}</div>`:''}`;}
+function header(){const me=v.me,who=me?me.name:'Spelleider',isLead=!me,teamColor=me?teamColors[me.id-1]:'#174b6d',pct=Math.round((v.year-1+(G.PHASES.indexOf(v.phase)+1)/4)/(v.gameYears||G.GAME_YEARS||10)*100);const phaseText=v.finished?'Eindresultaat':(isLead?v.phase+' · ':'')+'Jaar '+v.year;const phases=`<div class="phases">${G.PHASES.map((p,i)=>`<span ${v.phase===p?'aria-current="step"':''} class="phase ${v.phase===p?'current':(G.PHASES.indexOf(v.phase)>i&&!v.finished)?'past':''}">${i+1}. ${p}${!isLead&&!v.finished&&p===v.phase?`<button type="button" class="phase-help" aria-haspopup="dialog" aria-label="Speluitleg voor ${p}" onclick="openPhaseGuide()"></button>`:''}</span>`).join('')}</div>`,progress=`<div class="progress" aria-label="${pct} procent gespeeld"><span style="width:${pct}%"></span></div>`;document.getElementById('bar').innerHTML=`<header class="topbar ${isLead?'':'team-topbar'}"><div class="brand"><span class="brand-symbol">▰</span><div><strong>Noordzeeland Draait Door</strong><small>De Assetmanagement Game</small></div></div>${isLead?`<nav aria-label="Hoofdnavigatie"><button class="navtab ${view==='game'?'on':''}" onclick="setView('game')">${icon('map',17)} ${isLead?'Spelbegeleiding':'Spelbord'}</button><button class="navtab ${view==='results'?'on':''}" onclick="setView('results')">${icon('target',17)} Resultaten</button><button class="navtab ${view==='history'?'on':''}" onclick="setView('history')">${icon('book',17)} ${isLead?'Spelverloop':'Historie'}</button></nav>`:''}${isLead?'':`<div class="team-round"><strong>${esc(v.finished?'Eindresultaat':'Jaar '+v.year)}</strong>${v.finished?'':phases+progress}</div>`}<div class="topright">${me && [1,2,3,4].includes(Number(me.id)) ? `<img class="playing-team-logo" src="./assets/team-${Number(me.id)}.webp" width="42" height="42" alt="">` : `<span class="team-symbol" style="--team:${teamColor}"></span>`}<span class="who">${esc(who)}</span>${SERVER?`<button class="small-btn" onclick="logout()" title="Afmelden">Afmelden</button>`:`<select aria-label="Dashboard kiezen" onchange="switchActor(this.value)"><option value="leider" ${isLead?'selected':''}>Spelleider</option>${teamOptions.map(({id,name})=>`<option value="team${id}" ${actor==='team'+id?'selected':''}>${esc(name)}</option>`).join('')}</select>`}</div></header>${isLead?`<div class="roundbar"><div><strong>${esc(phaseText)}</strong>${isLead?`<span class="round-sub">Centrale besturing voor ${v.teams.length} teams</span>`:''}</div>${phases}${progress}</div>`:''}`;}
 // Kaartstatus = werkelijke Do + Act uitkomst, nooit uitsluitend keuze A/B/C.
 // De spelregels blijven ongewijzigd: dit is uitsluitend visualisatie.
 function actChange(record){
