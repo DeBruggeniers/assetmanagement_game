@@ -1050,19 +1050,28 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  border-radius:11px;background:linear-gradient(150deg,#fffdfa,var(--dev-tint));
  color:#17364b;box-shadow:0 2px 4px #47381718,inset 0 1px 0 #fff;transition:box-shadow .16s,background .16s;
 }
+/* Full theme names on their own row; scores and icons stay visible above them. */
+#development-dialog .dev-dialog-tabs .path-chip{
+ grid-template-columns:auto minmax(0,1fr);
+ grid-template-rows:24px auto;
+ grid-template-areas:"icon score" "name name";
+ gap:3px 6px;align-content:start;min-height:65px;
+}
+#development-dialog .dev-dialog-tabs .path-chip .dev-emblem{grid-area:icon}
+#development-dialog .dev-dialog-tabs .path-chip>b{
+ grid-area:name;white-space:normal;overflow:visible;text-overflow:clip;
+ overflow-wrap:anywhere;word-break:normal;hyphens:none;
+ font-size:clamp(11px,.84vw,14px);line-height:1.16;font-weight:750;
+}
+#development-dialog .dev-dialog-tabs .path-chip>span:not(.dev-emblem){
+ grid-area:score;justify-self:end;align-self:center;white-space:nowrap;
+}
 #development-dialog .dev-dialog-tabs .path-chip.active{
  color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--dev-accent) 70%,#fff 30%),var(--dev-accent) 62%,color-mix(in srgb,var(--dev-accent) 78%,#102535));
  border-color:var(--dev-accent);box-shadow:0 3px 6px #1e23333b,inset 0 1px 0 #ffffff60;
 }
 #development-dialog .dev-dialog-tabs .path-chip:not(.active):hover{
  background:var(--dev-tint);box-shadow:0 3px 8px #47381730;
-}
-#development-dialog .dev-tree-heading{margin:0 0 5px;padding:2px 0;color:#17364b}
-#development-dialog .dev-tree-heading .dev-emblem{width:32px;height:32px}
-#development-dialog .dev-tree-heading>span{
- color:var(--dev-accent);border:1px solid color-mix(in srgb,var(--dev-accent) 24%,white);
- padding:4px 12px;background:linear-gradient(#fff,var(--dev-tint));
- box-shadow:0 2px 2px #382d1016;
 }
 #development-dialog .dev-tree-scroll{
  overflow:auto;border:1px solid color-mix(in srgb,var(--dev-accent,#879b72) 55%,#c9c4b8);border-radius:14px;
@@ -2230,8 +2239,8 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  const saved=team.plans[v.year];
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
  dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
- <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(short[path.code])}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
- <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><div class="dev-theme-scenery" aria-hidden="true"></div>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
+ <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(path.code==='P'?'Besluitvorming':path.naam)}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
+ <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-theme-scenery" aria-hidden="true"></div>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
  <footer class="dev-dialog-footer"><strong><i class="game-chip development" aria-hidden="true">${icon('layers',21)}</i>${esc(summary)}</strong><button class="btn primary" type="button" aria-haspopup="dialog" data-development-focus="overview" onclick="openDevelopmentPlanReviewFromProjects()">${saved?'Plan bekijken':'Plan vastleggen'} ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
