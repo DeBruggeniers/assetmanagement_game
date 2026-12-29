@@ -1119,11 +1119,14 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  background:linear-gradient(0deg,#f7f2ce15,#f7f2ce0a 24%,#f7f2ce14 82%,#f7f2ce0c);
 }
 #development-dialog .dev-dialog-map .dev-stage{
- box-sizing:border-box;top:6px;height:29px;display:grid;place-items:center;
- border-radius:50% / 32%;border:1px solid #c4b598;border-bottom:5px solid #b5a68a;
- background:linear-gradient(180deg,#fffaf1 0%,var(--dev-tint) 75%);
- color:var(--dev-accent);font-weight:850;font-size:clamp(11px,1.12cqw,15px);
- box-shadow:0 4px 4px #3a4b2c4d,inset 0 1px 0 #fff;
+ box-sizing:border-box;top:7px;height:30px;width:14.8%;margin-left:2.2%;
+ display:grid;place-items:center;padding:2px 8px;line-height:1;
+ border-radius:8px;border:1px solid color-mix(in srgb,var(--dev-accent) 76%,#fff);
+ border-bottom:3px solid color-mix(in srgb,var(--dev-accent) 64%,#182b36);
+ background:linear-gradient(180deg,var(--dev-accent),color-mix(in srgb,var(--dev-accent) 84%,#142e40));
+ color:#fff;font-weight:800;font-size:clamp(11px,1.12cqw,15px);
+ letter-spacing:.015em;text-shadow:0 1px 1px #142b3b40;
+ box-shadow:0 2px 0 #2137433b,0 4px 5px #28433238,inset 0 1px 1px #ffffff60;
 }
 #development-dialog .dev-tree>svg{z-index:0;overflow:visible}
 #development-dialog .dev-tree .dev-route-base{stroke:#665f49;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
