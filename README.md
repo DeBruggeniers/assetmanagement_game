@@ -4,9 +4,9 @@
 
 ## Open de game
 
-[Start De Assetmanagement Game - Noordzeeland Draait Door](https://debruggeniers.github.io/assetmanagement_game/)
+[Start De Assetmanagement Game - Noordzeeland Draait Door](https://game.debruggeniers.nl/)
 
-> De bovenstaande link werkt zodra GitHub Pages voor deze repository is ingeschakeld.
+De hoofdpagina stuurt automatisch door naar `/multiplayer/`. De eerdere zelfstandige browserversie is beschikbaar via [`standalone.html`](standalone.html).
 
 ## Spelopzet
 
@@ -19,7 +19,7 @@
 
 Ga in deze repository naar **Settings → Pages**, kies bij **Build and deployment** als bron **Deploy from a branch**, selecteer **main** en **/(root)** en sla de instellingen op.
 
-De broncode voor deze zelfstandige browserversie staat in [index.html](index.html). Bij een wijziging van dit bestand wordt de site opnieuw gepubliceerd.
+De hoofdpagina staat in [index.html](index.html), de multiplayerinterface in [multiplayer/index.html](multiplayer/index.html) en de bewaarde zelfstandige browserversie in [standalone.html](standalone.html). Bij een wijziging op de hoofdbranch wordt de site opnieuw gepubliceerd.
 
 ## Let op: zelfstandige game
 
@@ -31,11 +31,11 @@ Deze openbare versie bevat scenario-informatie in de broncode. Gebruik hem niet 
 
 ## Nieuwe versies
 
-Bewaar voor nieuwe releases een back-up, vervang vervolgens `index.html` en werk het versienummer in dit bestand bij.
+Werk voor nieuwe multiplayerreleases `multiplayer/index.html` en de bijbehorende bestanden bij. Werk het versienummer in dit bestand bij.
 
 
-## Cloudflare multiplayer (voorbereid, nog niet live)
+## Cloudflare multiplayer
 
-De nieuwe [multiplayerinterface](multiplayer/index.html) is toegevoegd en geeft na inrichting van Cloudflare toegang aan de spelleider en drie teams. De frontend bevat **geen verborgen scenario-informatie**. De spelengine en docentinhoud komen in een afgeschermde Cloudflare Worker met een eigen D1-database.
+De [multiplayerinterface](multiplayer/index.html) geeft via Cloudflare toegang aan de spelleider en de teams. De frontend bevat **geen verborgen scenario-informatie**. De spelengine en docentinhoud komen in een afgeschermde Cloudflare Worker met een eigen D1-database.
 
-**De Cloudflare Worker en D1-database moeten nog in Cloudflare worden aangemaakt.** Daarna hoeft alleen de Worker-URL in [`multiplayer/config.js`](multiplayer/config.js) te worden ingevuld. De backendcode is bewust niet in deze openbare repository opgenomen. De huidige hoofdversie (`index.html`) blijft voorlopig de zelfstandig speelbare 0.34 en is niet geschikt als afgeschermde multiplayeromgeving, omdat daarin scenario-inhoud in de browser is opgenomen.
+De Worker-URL is ingesteld in [`multiplayer/config.js`](multiplayer/config.js). De backendcode is bewust niet in deze openbare repository opgenomen. De zelfstandige versie (`standalone.html`) bevat scenario-inhoud in de browser.
