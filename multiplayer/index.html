@@ -1067,14 +1067,35 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 }
 #development-dialog .dev-level-gate-note{color:#394e4f;margin:0 0 7px}
 #development-dialog .dev-tree-scroll{
- overflow:auto;border:1px solid #879b72;border-radius:14px;
- background:#bad2a4;box-shadow:inset 0 1px 3px #344c3440,0 3px 8px #392d1a26;
+ overflow:auto;border:1px solid color-mix(in srgb,var(--dev-accent,#879b72) 55%,#c9c4b8);border-radius:14px;
+ background:var(--dev-tint,#bad2a4);box-shadow:inset 0 1px 3px #344c3440,0 3px 8px #392d1a26;
 }
 #development-dialog .dev-tree{
  isolation:isolate;container-type:inline-size;min-width:880px;height:370px;
  background-color:#c3d6aa;
  background-image:url("assets/ontwikkelbord-landschap.webp");
  background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+}
+#development-dialog[data-theme="O"] .dev-tree{
+ background-color:#c3d6aa;background-image:url("assets/ontwikkelbord-omgeving.webp");
+}
+#development-dialog[data-theme="S"] .dev-tree{
+ background-color:#b5c3ce;background-image:url("assets/ontwikkelbord-strategie.webp");
+}
+#development-dialog[data-theme="L"] .dev-tree{
+ background-color:#dbc2a6;background-image:url("assets/ontwikkelbord-leiderschap.webp");
+}
+#development-dialog[data-theme="M"] .dev-tree{
+ background-color:#cfc3d0;background-image:url("assets/ontwikkelbord-organisatie.webp");
+}
+#development-dialog[data-theme="P"] .dev-tree{
+ background-color:#d8aa9c;background-image:url("assets/ontwikkelbord-besluitvorming.webp");
+}
+#development-dialog[data-theme="I"] .dev-tree{
+ background-color:#9bc4c2;background-image:url("assets/ontwikkelbord-informatie.webp");
+}
+#development-dialog[data-theme="E"] .dev-tree{
+ background-color:#b8c298;background-image:url("assets/ontwikkelbord-evaluatie.webp");
 }
 #development-dialog .dev-tree::after{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
