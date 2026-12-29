@@ -1577,16 +1577,13 @@ let planTreeProject='';
 const planTreeOrder={O:['O2A','O2B','O3A','O3B','O4A','O5A','O4B','O5B'],S:['S2A','S2B','S3A','S3B','S4B','S4A','S5B','S5A'],L:['L2B','L2A','L3A','L3B','L4A','L4B','L5A','L5B'],M:['M2B','M2A','M3A','M3B','M4A','M4B','M5A','M5B'],P:['P2A','P2B','P3A','P3B','P4A','P4B','P5B','P5A'],I:['I2A','I2B','I3A','I3B','I4A','I4B','I5A','I5B'],E:['E2A','E2B','E3B','E3A','E4A','E4B','E5A','E5B']};
 const planTreeLinks=[['S2A','P2A'],['O3B','P4A'],['O4B','S4A'],['M3B','I4B'],['I4B','P3B'],['P3B','S3B'],['I4A','S5A'],['E3A','M5A'],['E4A','L5A'],['L4B','I5B']];
 const planProjectName=id=>DB.ontwikkelprojecten.find(project=>project.id===id)?.naam||id;
-// Mirror the authoritative server rule so an older or cached response
-// cannot expose a project from a higher, not yet completed development level.
-function enforceDevelopmentLevels(team){
+// The server supplies the availability and the same prerequisite routes
+// that are drawn as arrows. Remove draft choices if a new response locks them.
+function syncDevelopmentChoices(team){
  const projects=team?.development?.projects;
  if(!Array.isArray(projects))return;
  for(const project of projects){
-  const levelComplete=projects.every(candidate=>candidate.theme!==project.theme||candidate.level>=project.level||candidate.done);
-  project.levelAvailable=project.levelAvailable!==false&&levelComplete;
-  project.available=!!project.available&&project.levelAvailable&&!project.done;
-  if(!project.available)delete drafts.plans[project.id];
+  if(!project.available||project.done)delete drafts.plans[project.id];
  }
 }
 const planTreeSelected=team=>team.development.projects.filter(project=>drafts.plans[project.id]&&project.available);
@@ -1738,14 +1735,22 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
   const column=projects.filter(project=>project.level===level);
   column.forEach((project,row)=>points.set(project.id,{x:xs[index],y:rows[column.length][row]}));
  }
- const paths=projects.flatMap(project=>project.required.flat().flatMap(id=>{
+ const edgeLabels=[];
+ const paths=projects.flatMap(project=>project.required.flatMap((group,groupIndex)=>group.flatMap(id=>{
   if(!points.has(id))return [];
   const start=points.get(id), end=points.get(project.id);
   const x=start.x+197, y=start.y+48, dx=end.x-4, dy=end.y+48;
+  const mixed=project.required.length>1&&project.required.some(route=>route.length>1);
+  const label=mixed?String.fromCharCode(65+groupIndex):project.required.length>1?'óf':group.length>1?'én':'';
+  if(label){
+   // Put each label along its own arrow, near the source, to keep incoming arrows legible.
+   const lx=x+18,ly=y+(dy<y?-10:dy>y?13:-9);
+   edgeLabels.push(`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="9" font-weight="700" fill="#435760" stroke="#fbf9f2" stroke-width="2.5" paint-order="stroke">${label}</text>`);
+  }
   if(dx-x<100)return [`<path d="M${x},${y} C${x+24},${y} ${dx-24},${dy} ${dx},${dy}"/>`];
   const rail=y<165?41:344;
   return [`<path d="M${x},${y} h19 V${rail} H${dx-16} V${dy} H${dx}"/>`];
- })).join('');
+ }))).join('');
  const cards=projects.map(project=>{
   const point=points.get(project.id);
   const selected=!!drafts.plans[project.id];
@@ -1757,10 +1762,12 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
   const quickActionTitle=team.plans[v.year]?'Plan is al ingediend':quickRemove?'Project uit plan halen':!affordable?'Onvoldoende Ontwikkelfiches':'Project direct kiezen';
   return `<div class="dev-project-slot" style="left:${point.x/10.25}%;top:${point.y}px"><button type="button" class="dev-card ${project.done?'done':selected?'chosen':project.available?'open':'locked'}" aria-label="${esc(planProjectName(project.id))}, ${state}, ${project.cost} Ontwikkel Fiches" aria-pressed="${focus?.id===project.id}" data-development-focus="project-${project.id}" onclick="focusDevelopment('${project.id}')">${developmentEmblem(project.theme,project.id)}<span class="dev-card-name">${esc(planProjectName(project.id))}</span><div class="dev-card-meta"><b>${project.cost} Ontwikkel Fiches</b></div><span class="dev-card-effect">${developmentShortBenefit(project.id).split(" · ").filter(Boolean).map(effect=>`<span style="display:block">${esc(effect)}</span>`).join("")}</span>${project.done?`<span class="dev-card-done-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="m5.5 10 3 3 6-6" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`:""}${!project.done&&!selected&&!project.available?`<span class="dev-card-lock" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" fill="#f1f3f4" stroke="currentColor" stroke-width="2"/><path d="M7.6 9V7.1a2.4 2.4 0 0 1 4.8 0V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="5.5" y="8.8" width="9" height="6.4" rx="1.3" fill="currentColor"/><circle cx="10" cy="11.6" r=".8" fill="#f1f3f4"/></svg></span>`:""}</button>${quickAdd||quickRemove?`<button type="button" class="dev-card-quick-action" data-development-focus="quick-action-${esc(project.id)}" data-project-id="${esc(project.id)}" aria-label="${esc(quickRemove?`Haal ${planProjectName(project.id)} uit plan`:`Kies ${planProjectName(project.id)}`)}" title="${esc(quickActionTitle)}" onclick="${quickRemove?'quickRemoveDevelopment':'quickAddDevelopment'}(this.dataset.projectId)" ${quickActionDisabled?'disabled':''}><svg viewBox="0 0 20 20" fill="none" aria-hidden="true">${quickRemove?`<rect x="2" y="2" width="16" height="16" rx="3" fill="#e9f3fa" stroke="currentColor" stroke-width="2"/><path d="m5.5 10 3 3 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle cx="10" cy="10" r="8" fill="#e9f3fa" stroke="currentColor" stroke-width="2"/><path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`}</svg></button>`:''}</div>`;
  }).join('');
+ const mixed=projects.some(project=>project.required.length>1&&project.required.some(route=>route.length>1));
+ const legend=mixed?'Gelijke letters horen bij dezelfde route; één volledige route is genoeg.':projects.some(project=>project.required.length>1)?'Óf: één van de voorgangers is genoeg.':projects.some(project=>project.required.some(group=>group.length>1))?'Én: alle aangegeven voorgangers zijn nodig.':'';
  return `<div class="dev-tree-scroll" style="${developmentVisualStyle(themeCode)}"><div class="dev-tree">
  ${xs.map((x,index)=>`<span class="dev-stage" style="left:${x/10.25}%">Niveau ${index+2}</span>`).join('')}
- <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#667f89" stroke-width="1.5"/></marker></defs><g fill="none" stroke="#667f89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dev-arrow)">${paths}</g></svg>
- ${cards}</div></div>`;
+ <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L6,3.5 L0,7" fill="none" stroke="#667f89" stroke-width="1.5"/></marker></defs><g fill="none" stroke="#667f89" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dev-arrow)">${paths}</g><g>${edgeLabels.join('')}</g></svg>
+ ${cards}</div></div>${legend?`<p class="dev-level-gate-note">${legend}</p>`:''} `;
 }
 function developmentAnnualBenefit(id){const of=({L2A:1,L3B:1,L4A:2,M2A:1,M3B:1,M4B:2})[id];const af=({E3B:1,E4B:1})[id];return of?`+${of} Ontwikkel Fiches/jaar`:af?`+${af} Actie Fiche/jaar`:'';}
 function developmentShortBenefit(id){
@@ -1944,7 +1951,6 @@ function planTreeDetails(team, project, selected){
  return `<aside class="dev-details" style="${developmentVisualStyle(project.theme)}"><div><strong>${developmentEmblem(project.theme,project.id,17)}${esc(planProjectName(project.id))}</strong>
  ${description?`<p class="dev-description">${esc(description)}</p>`:''}
  ${extra?`<dl class="dev-project-info">${extra}</dl>`:''}
- ${!project.levelAvailable&&!project.done?`<small>Rond eerst alle projecten van niveau ${project.level-1} en lager af.</small>`:''}
  ${project.available&&!affordable&&!picked&&!team.plans[v.year]?'<small>Onvoldoende Ontwikkel Fiches voor dit project.</small>':''}
  </div>${button}</aside>`;
 }
@@ -2014,7 +2020,7 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
  dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
  <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(short[path.code])}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
- <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">Rond elk niveau volledig af voordat het volgende niveau beschikbaar wordt.</p>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
+ <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">Volg de pijlen per ontwikkelroute. Een andere route hoeft niet afgerond te zijn.</p>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
  <footer class="dev-dialog-footer"><strong>${esc(summary)}</strong><button class="btn primary" type="button" aria-haspopup="dialog" data-development-focus="overview" onclick="openDevelopmentPlanReviewFromProjects()">${saved?'Plan bekijken':'Plan vastleggen'} ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
@@ -2829,7 +2835,7 @@ function updateRiskCard(){
 }
 function render(){
  if(!v)return;
- enforceDevelopmentLevels(v.me);
+ syncDevelopmentChoices(v.me);
  if(v.me)view='game';setTeamOptions(v.teams);updateBoardIntroduction();
  const previousCard=document.querySelector('.scene-card:not([hidden])');
  const cardTop=previousCard?.scrollTop||0;
