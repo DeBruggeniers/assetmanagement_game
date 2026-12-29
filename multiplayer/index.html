@@ -832,6 +832,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .dev-theme{width:100%;text-align:left;justify-content:space-between;font:inherit;color:inherit}
 .dev-tree-heading{display:flex;justify-content:space-between;align-items:center;padding:3px 1px;font-size:.88rem}
 .dev-tree-heading span{background:#e5f4e9;color:#226044;border-radius:20px;padding:3px 10px;font-weight:750}
+.dev-level-gate-note{color:#51636b;font-size:.78rem;margin:0 0 7px;line-height:1.25}
 .dev-tree-scroll{overflow:auto;max-width:100%;background:#fbf9f2;border:1px solid #e6e1d7;border-radius:8px}
 .dev-tree{position:relative;min-width:655px;height:342px;background-image:radial-gradient(#9b927624 .8px,transparent .8px);background-size:14px 14px}
 .dev-tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1576,7 +1577,19 @@ let planTreeProject='';
 const planTreeOrder={O:['O2A','O2B','O3A','O3B','O4A','O5A','O4B','O5B'],S:['S2A','S2B','S3A','S3B','S4B','S4A','S5B','S5A'],L:['L2B','L2A','L3A','L3B','L4A','L4B','L5A','L5B'],M:['M2B','M2A','M3A','M3B','M4A','M4B','M5A','M5B'],P:['P2A','P2B','P3A','P3B','P4A','P4B','P5B','P5A'],I:['I2A','I2B','I3A','I3B','I4A','I4B','I5A','I5B'],E:['E2A','E2B','E3B','E3A','E4A','E4B','E5A','E5B']};
 const planTreeLinks=[['S2A','P2A'],['O3B','P4A'],['O4B','S4A'],['M3B','I4B'],['I4B','P3B'],['P3B','S3B'],['I4A','S5A'],['E3A','M5A'],['E4A','L5A'],['L4B','I5B']];
 const planProjectName=id=>DB.ontwikkelprojecten.find(project=>project.id===id)?.naam||id;
-const planTreeSelected=team=>team.development.projects.filter(project=>drafts.plans[project.id]);
+// Mirror the authoritative server rule so an older or cached response
+// cannot expose a project from a higher, not yet completed development level.
+function enforceDevelopmentLevels(team){
+ const projects=team?.development?.projects;
+ if(!Array.isArray(projects))return;
+ for(const project of projects){
+  const levelComplete=projects.every(candidate=>candidate.theme!==project.theme||candidate.level>=project.level||candidate.done);
+  project.levelAvailable=project.levelAvailable!==false&&levelComplete;
+  project.available=!!project.available&&project.levelAvailable&&!project.done;
+  if(!project.available)delete drafts.plans[project.id];
+ }
+}
+const planTreeSelected=team=>team.development.projects.filter(project=>drafts.plans[project.id]&&project.available);
 function planTreeTotal(team, selected){
  const learning=(team.learningBenefits||[]).some(benefit=>benefit.year===v.year&&!benefit.used);
  const leadership=team.levels.L>=3&&(team.projects||[]).includes('L3B')&&team.levels.E>=3;
@@ -1875,7 +1888,7 @@ function planTreeDetails(team, project, selected){
  ${description?`<p class="dev-description">${esc(description)}</p>`:''}
  ${extra?`<dl class="dev-project-info">${extra}</dl>`:''}
  ${required?`<small>Vooraf nodig: ${required}${project.unlocked?' ✓':''}</small>`:''}
- ${!project.levelAvailable&&!project.done?`<small>Bereik eerst niveau ${project.level-1}.</small>`:''}
+ ${!project.levelAvailable&&!project.done?`<small>Rond eerst alle projecten van niveau ${project.level-1} en lager af.</small>`:''}
  ${project.available&&!affordable&&!picked&&!team.plans[v.year]?'<small>Onvoldoende Ontwikkel Fiches voor dit project.</small>':''}
  ${relation.length?`<details><summary>Verbanden met andere thema’s</summary>${relation.map(([from,to])=>{
   const other=from===project.id?to:from;
@@ -1948,7 +1961,7 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
  dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
  <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(short[path.code])}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
- <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
+ <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">Rond elk niveau volledig af voordat het volgende niveau beschikbaar wordt.</p>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
  <footer class="dev-dialog-footer"><strong>${esc(summary)}</strong><button class="btn primary" type="button" aria-haspopup="dialog" data-development-focus="overview" onclick="openDevelopmentPlanReviewFromProjects()">${saved?'Plan bekijken':'Plan vastleggen'} ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
@@ -2763,6 +2776,7 @@ function updateRiskCard(){
 }
 function render(){
  if(!v)return;
+ enforceDevelopmentLevels(v.me);
  if(v.me)view='game';setTeamOptions(v.teams);updateBoardIntroduction();
  const previousCard=document.querySelector('.scene-card:not([hidden])');
  const cardTop=previousCard?.scrollTop||0;
