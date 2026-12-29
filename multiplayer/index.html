@@ -382,7 +382,7 @@
 @media(min-width:851px) and (max-width:1180px){.score-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.score-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.rank-stat-row>strong{font-size:1.06rem}.rank-stat-row>span{font-size:.76rem}}
-button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;cursor:pointer}button.maturity-row:is(:hover,:focus-visible){outline:2px solid #35829c;outline-offset:-2px}.theme-project-dialog{width:min(390px,90vw);padding:20px;border:1px solid #b9cdd5;border-radius:10px;color:#153349}.theme-project-dialog h2{margin:0}.theme-project-dialog li{margin:7px 0}.theme-project-dialog::backdrop{background:#102e414d}.year-scene{display:block;width:100%;max-width:600px;height:auto;max-height:32vh;object-fit:contain;margin:0 auto 12px;border-radius:8px}.year-scene[hidden]{display:none}#year-start{max-width:min(92vw,540px);max-height:90vh;overflow:auto}.year-balances{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.year-balances div{flex:1 1 110px;padding:8px 10px;background:#f0f5f6;border-radius:6px}.year-balances dt{font-size:.84rem}.year-balances dd{margin:3px 0 0;font-size:1.1rem;font-weight:700}.guide-event>header{border-left:5px solid #ec7734;background:#edf5fa;padding:12px 16px}.guide-event h4{margin:.35em 0}.guide-event p{margin:.45em 0}.guide-advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.guide-advice article{background:#f4f7fa;padding:12px;border-radius:8px}.guide-event aside{margin-top:12px;border-top:1px solid #ccd7df} .dev-dialog-map .dev-tree{min-width:0;height:370px}.dev-dialog-map .dev-card{height:96px;gap:2px 4px;padding:4px;grid-template-columns:26px minmax(0,1fr);font-size:clamp(.65rem,.85vw,.85rem)}.dev-dialog-map .dev-card .dev-emblem{grid-row:span 3;width:26px;height:26px}.dev-dialog-map .dev-card small{font-size:.62rem;gap:1px 3px}.dev-dialog-map .dev-card small b{white-space:normal}.dev-dialog-map .dev-card-effect{grid-column:2;font-size:.63rem;line-height:1.1;color:#207e50}.dev-dialog-map .dev-tree-scroll{overflow:hidden}.dev-hub-art img{max-height:min(260px,29vh)}.dev-hub-board{gap:5px;padding:8px} @media(max-height:800px){.dev-hub-art img{max-height:22vh}.dev-hub-board{gap:3px;padding:5px}.dev-hub-theme{padding:4px!important;min-height:0!important}} </style>
+button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;cursor:pointer}button.maturity-row:is(:hover,:focus-visible){outline:2px solid #35829c;outline-offset:-2px}.theme-project-dialog{width:min(390px,90vw);padding:20px;border:1px solid #b9cdd5;border-radius:10px;color:#153349}.theme-project-dialog h2{margin:0}.theme-project-dialog li{margin:7px 0}.theme-project-dialog::backdrop{background:#102e414d}.year-scene{display:block;width:100%;max-width:600px;height:auto;max-height:32vh;object-fit:contain;margin:0 auto 12px;border-radius:8px}.year-scene[hidden]{display:none}#year-start{max-width:min(92vw,540px);max-height:90vh;overflow:auto}.year-balances{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.year-balances div{flex:1 1 110px;padding:8px 10px;background:#f0f5f6;border-radius:6px}.year-balances dt{font-size:.84rem}.year-balances dd{margin:3px 0 0;font-size:1.1rem;font-weight:700}.guide-event>header{border-left:5px solid #ec7734;background:#edf5fa;padding:12px 16px}.guide-event h4{margin:.35em 0}.guide-event p{margin:.45em 0}.guide-advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.guide-advice article{background:#f4f7fa;padding:12px;border-radius:8px}.guide-event aside{margin-top:12px;border-top:1px solid #ccd7df} .dev-dialog-map .dev-tree{min-width:0;height:370px}.dev-dialog-map .dev-card{height:96px;gap:2px 4px;padding:4px;grid-template-columns:26px minmax(0,1fr);font-size:clamp(.65rem,.85vw,.85rem)}.dev-dialog-map .dev-card .dev-emblem{grid-row:span 3;width:26px;height:26px}.dev-dialog-map .dev-card small{font-size:.62rem;gap:1px 3px}.dev-dialog-map .dev-card small b{white-space:normal}.dev-dialog-map .dev-card-effect{grid-column:2;font-size:.63rem;line-height:1.1;color:#207e50}.dev-dialog-map .dev-tree-scroll{overflow:hidden} </style>
 <style>.cloud-admin{margin-top:18px;padding:12px;border:1px solid #d8e4ea;border-radius:9px}.cloud-admin input{width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border:1px solid #b8cbd3;border-radius:6px}.cloud-codes{margin:10px 0;display:grid;gap:6px}.cloud-codes>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e5ecf0;padding:5px 0}.cloud-codes code{font-weight:750;font-size:1.15rem;letter-spacing:1px}</style>
 <style>
 .game-start{
@@ -851,40 +851,23 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .dev-hub-board{
  position:relative;container-type:inline-size;isolation:isolate;
  width:min(100%,680px,max(320px,calc((var(--task-height,640px) - 145px)*1.5)));
- aspect-ratio:3/2;margin:0 auto;border-radius:12px;overflow:hidden;background:#fbefd9;
+ aspect-ratio:3/2;margin:0 auto;padding:0;overflow:hidden;
 }
 .dev-hub-art{display:block;width:100%;height:auto}
-.dev-hub-theme{
- position:absolute;left:var(--hub-x);top:var(--hub-y);display:flex;align-items:center;
- max-width:42%;margin:0;transform:translateY(-50%);color:#16364a;
+.dev-hub-live-score{
+ position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+ font-size:2.65cqw;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;
+ color:#fff;text-shadow:0 1px 2px #24170d80;pointer-events:none;
 }
-.dev-hub-theme[data-theme=O]{--hub-x:7%;--hub-y:16%}
-.dev-hub-theme[data-theme=S]{--hub-x:68%;--hub-y:16%}
-.dev-hub-theme[data-theme=L]{--hub-x:2%;--hub-y:41%}
-.dev-hub-theme[data-theme=M]{--hub-x:72%;--hub-y:41%}
-.dev-hub-theme[data-theme=P]{--hub-x:2%;--hub-y:69%}
-.dev-hub-theme[data-theme=I]{--hub-x:68%;--hub-y:69%}
-.dev-hub-theme[data-theme=E]{--hub-x:34%;--hub-y:87%}
-.dev-hub-theme[data-theme=S],.dev-hub-theme[data-theme=I]{max-width:31%}
-.dev-hub-theme[data-theme=M]{max-width:27%}
-.dev-hub-token{
- position:relative;z-index:1;flex:none;display:grid;place-items:center;align-content:center;
- width:clamp(29px,11cqw,76px);aspect-ratio:1;border-radius:50%;
- border:1px solid #fff9dcb3;
- background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--dev-accent),white 16%),var(--dev-accent) 45%,color-mix(in srgb,var(--dev-accent),black 29%));
- box-shadow:inset 0 0 0 2px #ffffff38,inset 0 -4px 0 #0002,0 3px 6px #371f2055;
- color:#fff9e7;text-shadow:0 1px 2px #24170db3;
-}
-.dev-hub-score{font-size:clamp(.85rem,3.8cqw,1.8rem);font-weight:850;font-variant-numeric:tabular-nums;line-height:1}
-.dev-hub-theme>strong{
- min-width:0;margin-left:calc(-1 * clamp(6px,1.6cqw,11px));
- padding:.45em .55em .45em 1.15em;border:1px solid #fff9e1;border-radius:5px 12px 12px 5px;
- background:linear-gradient(180deg,#fff8e4,#f9e9c7);box-shadow:0 2px 4px #40250958;
- font-size:clamp(.61rem,1.9cqw,.85rem);line-height:1.13;hyphens:manual;overflow-wrap:break-word;
-}
-@container (max-width:360px){
- .dev-hub-theme[data-theme=S],.dev-hub-theme[data-theme=I]{--hub-x:63%;max-width:36%}
- .dev-hub-theme[data-theme=M]{--hub-x:64%;max-width:35%}
+.dev-hub-live-score[data-theme=O]{left:14.26%;top:12.79%}
+.dev-hub-live-score[data-theme=S]{left:73.44%;top:12.79%}
+.dev-hub-live-score[data-theme=L]{left:7.10%;top:35.84%}
+.dev-hub-live-score[data-theme=M]{left:77.80%;top:36.33%}
+.dev-hub-live-score[data-theme=P]{left:7.16%;top:62.01%}
+.dev-hub-live-score[data-theme=I]{left:67.06%;top:63.09%}
+.dev-hub-live-score[data-theme=E]{left:35.03%;top:78.61%}
+.dev-hub-live-score.dev-hub-average{
+ left:58.79%;top:95.7%;font-size:2.35cqw;color:#132b3a;text-shadow:none;
 }
 .dev-plan-actions{
  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px;
@@ -914,7 +897,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 .dev-plan-review .dev-dialog-footer{justify-content:flex-end;gap:8px}
 @media(max-width:480px){.dev-plan-review .dev-dialog-footer>.btn{flex:1 1 100%}.dev-plan-review-item{gap:6px;padding:8px}.dev-plan-review-item>.btn{padding:5px 7px}}
 .dev-hub-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.dev-hub-heading span{color:#246651;background:#e6f4e9;border-radius:20px;padding:3px 10px;white-space:nowrap;font-size:.75rem;font-weight:750}
+
 dialog.dev-dialog{position:fixed;inset:0;width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;border:1px solid #c6d5d9;border-radius:14px;background:#fffaf0;color:#15374a;box-shadow:0 18px 70px #112c3b66}
 dialog.dev-dialog::backdrop{background:#102e41aa}
 .dev-dialog-shell{display:grid;gap:13px;padding:clamp(12px,1.5vw,25px)}
@@ -1021,7 +1004,7 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  height:calc(var(--dev-token-size,21px)*1.5);
  border-radius:0;
 }
-.dev-hub-token>.dev-emblem.dev-emblem-3d{width:clamp(14px,4.6cqw,31px);height:clamp(14px,4.6cqw,31px);filter:none}
+
 .dev-dialog .dev-dialog-tabs .dev-emblem.dev-emblem-3d{width:24px;height:24px}
 .dev-dialog .dev-tree-heading .dev-emblem.dev-emblem-3d{width:30px;height:30px}
 .dev-dialog .dev-all-theme .dev-emblem.dev-emblem-3d{width:26px;height:26px}
@@ -1297,19 +1280,6 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  .board-team .rank-stat-row{gap:4px}
  .board-team .rank-stat-row>span{gap:4px;font-size:.76rem}
  .playfield .scene-pin{left:clamp(112px,calc(50% + (var(--x-number) - .5)*var(--map-width)),calc(100% - 35px))}
-}
-@media(min-width:1051px) and (max-width:1500px){
- .dev-hub-theme>strong{overflow-wrap:normal}
- .dev-hub-theme[data-theme=M]{--hub-x:69%;max-width:30%}
- @container (max-width:500px){
-  .dev-hub-theme:is([data-theme=S],[data-theme=I],[data-theme=M]){--hub-x:64%;max-width:36%}
-  .dev-hub-theme>strong{font-size:.62rem}
- }
- @container (max-width:360px){
-  .dev-hub-theme:is([data-theme=S],[data-theme=I],[data-theme=M]){--hub-x:58%;max-width:42%}
-  .dev-hub-theme>strong{font-size:.55rem;padding:.35em .4em .35em 1em}
-  .dev-hub-token{width:27px}
- }
 }
 @media(min-width:1051px) and (max-width:1320px){
  .board-team .score-stat>span:first-child{font-size:.75rem;gap:3px}
@@ -2155,13 +2125,16 @@ function planTreeDetails(team, project, selected){
 function developmentHub(team){
  const formatScore=score=>Number(score).toLocaleString('nl-NL',{maximumFractionDigits:1});
  const average=PATHS.reduce((score,path)=>score+Number(team.levels[path.code]),0)/PATHS.length;
- const themeCards=PATHS.map(path=>{
+ const averageLabel=formatScore(average);
+ const themeScores=PATHS.map(path=>{
   const score=formatScore(team.levels[path.code]);
-  const name=path.code==='O'?short.O:esc(path.naam).replace('Informatiemanagement','Informatie&shy;management');
-  return `<div class="dev-hub-theme" data-theme="${path.code}" style="${developmentVisualStyle(path.code)}"><span class="dev-hub-token"><span class="dev-hub-score">${score}</span>${developmentEmblem(path.code,null)}</span><strong>${name}</strong></div>`;
- }).join('');
- return `<div class="dev-hub-heading"><h2>Jullie organisatieontwikkeling</h2><span>Gemiddeld ${formatScore(average)}</span></div>
- <div class="dev-hub-board"><img class="dev-hub-art" src="assets/noordzeeland-speelbord.webp" width="960" height="640" alt="Miniatuur van een brug, dijk en fietspad in Noordzeeland">${themeCards}</div>`;
+  const name=path.code==='O'?short.O:path.code==='P'?'Besluitvorming':path.naam;
+  return {code:path.code,name,score};
+ });
+ const summary=themeScores.map(theme=>theme.name+' '+theme.score).join(', ')+', gemiddelde score '+averageLabel;
+ const themeCards=themeScores.map(theme=>`<span class="dev-hub-live-score" data-theme="${theme.code}" aria-hidden="true">${theme.score}</span>`).join('');
+ return `<div class="dev-hub-heading"><h2>Jullie organisatieontwikkeling</h2></div>
+ <div class="dev-hub-board" role="img" aria-label="${esc(summary)}"><img class="dev-hub-art" src="assets/plan-organisatieontwikkeling.webp" width="1536" height="1024" alt="">${themeCards}<span class="dev-hub-live-score dev-hub-average" aria-hidden="true">${averageLabel}</span></div>`;
 }
 
 function developmentPlanUI(team){
