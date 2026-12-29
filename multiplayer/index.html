@@ -1348,7 +1348,7 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 }
 </style><style id="de-bruggeniers-huisstijl">
 /* De Bruggeniers — centrale huisstijl voor de multiplayer-interface.
-   Illustraties en themaspecifieke kleuren blijven intact. */
+   Illustraties en themaspecifieke iconen blijven intact. */
 :root{
  --brand-navy:#202C5E;
  --brand-orange:#EC7734;
@@ -1468,11 +1468,18 @@ button.maturity-row:is(:hover,:focus-visible){outline-color:var(--brand-teal-dee
 .focus-action :is(.track-card.on,.project-choice.picked){box-shadow:inset 3px 0 0 var(--brand-teal-deep)}
 .board-team .path-row.selected::after,.board-team .compact-options .option.picked::after{background:var(--brand-teal-deep);color:#fff}
 .board-team :is(.path-row,.option):focus-within,.phase-panel .act-option :is(input,summary):focus-visible{outline-color:var(--brand-teal-deep)}
-.option.disabled{background:var(--brand-paper);color:var(--brand-muted)}
+.option.disabled,.board-team .compact-options .option.disabled,.phase-panel .act-option.disabled{
+ background:#e9ebef;color:var(--brand-muted);border-color:var(--brand-line);cursor:not-allowed;opacity:1;
+}
 .option-letter,.icon-box,.status-count,.act-tier,.act-tier.tier-1{background:var(--brand-navy-soft);color:var(--brand-navy);border-color:var(--brand-line)}
 .act-tier.tier-2{background:var(--brand-teal-soft);color:var(--brand-teal-deep);border-color:var(--brand-teal)}
 .act-tier.tier-3,.team-state,.focus-action .track-state.pending{background:var(--brand-orange-soft);color:var(--brand-orange-deep);border-color:#e5b697}
-.result-feedback,.phase-panel p.do-event-summary,.plan-hint,.dev-plan-review-empty{background:var(--brand-orange-soft);color:var(--brand-navy);border-color:var(--brand-orange)}
+.result-feedback,.plan-hint,.dev-plan-review-empty{background:var(--brand-orange-soft);color:var(--brand-navy);border-color:var(--brand-orange)}
+.phase-panel p.do-event-summary{
+ background:var(--brand-teal-soft);color:var(--brand-navy);border-left-color:var(--brand-teal);
+}
+.result-feedback.warn{background:var(--brand-orange-soft);border-color:var(--brand-orange)}
+.result-feedback.warn>strong{color:var(--brand-orange-deep)}
 .result-feedback.good,.completed,.final-panel,.learning-banner,.team-state.ready,.focus-action .track-state.picked,.board-impact{
  background:var(--brand-green-soft);color:var(--brand-green-deep);border-color:var(--brand-green);
 }
@@ -1480,6 +1487,36 @@ button.maturity-row:is(:hover,:focus-visible){outline-color:var(--brand-teal-dee
 .negative,.field-error,.risk-kicker,.risk-inner li strong,.status-risk h3{color:var(--brand-risk)}
 .board-impact.loss,.toast.error,.icon-box.warn{background:var(--brand-risk-soft);color:var(--brand-risk);border-color:#e4b7b2}
 .toast{background:var(--brand-green-soft);color:var(--brand-green-deep);border-color:var(--brand-green)}
+
+
+/* PDCA — dezelfde lees- en keuzehiërarchie voor alle vier de spelfasen. */
+.board-team .focus-action .task .task-pane-content :is(h2,h3),.playfield .scene-card :is(h2,h3){color:var(--brand-navy)}
+.board-team .compact-options .option strong,.phase-panel .act-option strong,.phase-panel .act-price{color:var(--brand-navy)}
+.board-team .compact-options .option.disabled strong,.phase-panel .act-option.disabled strong,.phase-panel .act-option.disabled .act-price{color:var(--brand-muted)}
+.board-team .compact-options .option.disabled small,.phase-panel .act-option.disabled small{color:var(--brand-muted)}
+.board-team .compact-options .option.picked .option-letter{background:var(--brand-teal);color:var(--brand-navy-deep)}
+.board-team .compact-options .option:not(.picked):not(.disabled):hover,.phase-panel .act-option:not(.on):not(.disabled):hover{border-color:var(--brand-teal)}
+.task-footer>span,.phase-panel .act-option .act-option-short,.act-compact-list .act-price small{color:var(--brand-muted)}
+.act-card-details{background:var(--brand-paper);border-color:var(--brand-line)}
+.phase-panel .act-option.on .act-card-details{background:#fff;border-color:#b9dedd}
+.phase-details summary,.playfield .scene-card summary,#phase-guide summary{color:var(--brand-teal-deep)}
+.phase-details p,.phase-details ul,.phase-panel .task-pane-content:has(input[name="check"]) .phase-details ul,.phase-panel .check-finding ul,.playfield .scene-card .phase-finding ul{color:var(--brand-navy)}
+.playfield .scene-card .do-fact{background:var(--brand-paper);border:1px solid var(--brand-line);border-radius:6px;padding:8px 10px}
+.playfield .scene-card .do-fact p{margin:0;color:var(--brand-navy)}
+.playfield .scene-card .do-fact.earned-fact{background:var(--brand-teal-soft);border-color:#b9dedd;border-left:3px solid var(--brand-teal)}
+.phase-results li,.phase-cost{background:var(--brand-paper);border:1px solid var(--brand-line);color:var(--brand-navy)}
+.learning-moment{border-color:#b9dedd}
+.learning-moment b,.learning-moment p{color:var(--brand-navy)}
+.learning-moment.development,.learning-moment.act{border-left:3px solid var(--brand-teal);padding-left:8px}
+.learning-moment.risk{border-left:3px solid var(--brand-risk);padding-left:8px}
+.learning-moment.risk b{color:var(--brand-risk)}
+.act-outcome-list{color:var(--brand-green-deep)}
+.dev-plan-buttons>.btn.secondary{background:var(--brand-teal);border-color:var(--brand-teal-deep);color:var(--brand-navy-deep)}
+.dev-plan-buttons>.btn.secondary:hover:not(:disabled){background:#80c7c6}
+.dev-plan-review-item{border-color:var(--brand-line);border-left-color:var(--brand-teal-deep)}
+.year-balances div{background:#fff;border:1px solid var(--brand-line)}
+.year-balances dd{color:var(--brand-navy)}
+@keyframes board-level{0%,35%{background:var(--brand-orange-soft);box-shadow:inset 0 0 0 2px var(--brand-orange)}100%{background:transparent;box-shadow:none}}
 
 /* Map information, stakeholder balloons and guide (no changes to artwork) */
 .town,.board-team .pin .board-pin-label{background:var(--brand-navy);color:#fff;border-color:var(--brand-teal)}
@@ -1522,7 +1559,7 @@ dialog.dev-dialog,#year-start,#phase-guide,#detail-dialog,#risk-card,.theme-proj
 dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail-dialog::backdrop,#risk-card::backdrop,.theme-project-dialog::backdrop{background:#151e4099}
 #risk-card{border-color:var(--brand-orange)}
 .risk-inner li{border-color:var(--brand-line)}
-.dev-plan-actions{background:var(--brand-navy-soft);border-color:var(--brand-line)}
+.dev-plan-actions{background:#fff;border-color:var(--brand-line)}
 .dev-plan-actions>small,.dev-plan-review .dev-dialog-header p,.dev-plan-review-project small,.dev-plan-review-balances dt{color:var(--brand-muted)}
 .dev-plan-review-balances>div{background:var(--brand-teal-soft)}
 .dev-plan-review-balances dd{color:var(--brand-teal-deep)}
@@ -1531,20 +1568,34 @@ dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail
 #development-dialog{background:var(--brand-paper);border-color:var(--brand-line);box-shadow:0 24px 80px #151e4066}
 #development-dialog .dev-dialog-header h2,#development-dialog .dev-dialog-footer>strong,#development-dialog .dev-details>div>strong{color:var(--brand-navy)}
 #development-dialog .dev-dialog-close{background:#fff;color:var(--brand-navy);border-color:var(--brand-border);box-shadow:var(--brand-shadow)}
-#development-dialog .dev-dialog-tabs .path-chip{background:#fff;color:var(--brand-navy);border-color:var(--brand-line);border-bottom-color:var(--dev-accent);box-shadow:var(--brand-shadow)}
-#development-dialog .dev-dialog-tabs .path-chip.active{background:var(--dev-accent);color:#fff;border-color:var(--dev-accent);box-shadow:0 2px 5px #202c5e25}
-#development-dialog .dev-dialog-tabs .path-chip:not(.active):hover{background:var(--dev-tint);box-shadow:var(--brand-shadow)}
+/* Thema's blijven herkenbaar aan hun illustratie, icoon en kleurstreep.
+   Het geselecteerde thema, de niveaukoppen en het projectbord hebben één huisstijl. */
+#development-dialog .dev-dialog-tabs .path-chip[data-development-focus="theme-O"]{--theme-tab-accent:var(--brand-green)}
+#development-dialog .dev-dialog-tabs .path-chip[data-development-focus="theme-S"]{--theme-tab-accent:var(--brand-navy)}
+#development-dialog .dev-dialog-tabs .path-chip[data-development-focus="theme-L"]{--theme-tab-accent:var(--brand-orange)}
+#development-dialog .dev-dialog-tabs .path-chip[data-development-focus="theme-I"]{--theme-tab-accent:var(--brand-teal)}
+#development-dialog .dev-dialog-tabs .path-chip{
+ background:#fff;color:var(--brand-navy);border-color:var(--brand-line);
+ border-bottom:3px solid var(--theme-tab-accent,var(--dev-accent));box-shadow:var(--brand-shadow);
+}
+#development-dialog .dev-dialog-tabs .path-chip:not(.active){border-bottom:3px solid var(--theme-tab-accent,var(--dev-accent))}
+#development-dialog .dev-dialog-tabs .path-chip.active{
+ background:var(--brand-navy);color:#fff;border-color:var(--brand-navy);
+ border-bottom-color:var(--theme-tab-accent,var(--dev-accent));box-shadow:0 2px 5px #202c5e25;
+}
+#development-dialog .dev-dialog-tabs .path-chip.active[data-development-focus="theme-S"]{border-bottom-color:var(--brand-orange)}
+#development-dialog .dev-dialog-tabs .path-chip:not(.active):hover{background:var(--brand-navy-soft);box-shadow:var(--brand-shadow)}
 #development-dialog .dev-tree-scroll{background:var(--brand-paper);border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
 #development-dialog .dev-tree{
- background:color-mix(in srgb,var(--dev-tint,var(--brand-paper)) 60%,var(--brand-paper));
- --dev-route-color:color-mix(in srgb,var(--dev-accent,var(--brand-navy)) 70%,var(--brand-navy));
+ background:var(--brand-paper);
+ --dev-route-color:var(--brand-teal-deep);
 }
 #development-dialog .dev-theme-scenery{border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
 #development-dialog .dev-dialog-map .dev-stage{
- background:var(--dev-accent);color:#fff;border:1px solid var(--dev-accent);box-shadow:var(--brand-shadow);text-shadow:none;
+ background:var(--brand-navy);color:#fff;border:1px solid var(--brand-navy);box-shadow:var(--brand-shadow);text-shadow:none;
 }
-#development-dialog .dev-dialog-map .dev-card{background:#fff;color:var(--brand-navy);border-color:var(--brand-line);border-left-color:var(--dev-accent);box-shadow:var(--brand-shadow)}
-#development-dialog .dev-dialog-map .dev-card.open{background:#fff;border-color:var(--brand-line);border-left-color:var(--dev-accent)}
+#development-dialog .dev-dialog-map .dev-card{background:#fff;color:var(--brand-navy);border-color:var(--brand-line);border-left-color:var(--brand-navy);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-dialog-map .dev-card.open{background:#fff;border-color:var(--brand-line);border-left-color:var(--brand-navy)}
 #development-dialog .dev-dialog-map .dev-card.done{background:var(--brand-green-soft);border-color:#c4dec0;border-left-color:var(--brand-green);color:var(--brand-green-deep)}
 #development-dialog .dev-dialog-map .dev-card.locked,#development-dialog .dev-dialog-map .dev-card.locked:not([aria-pressed=true]){
  background:#e9ebef;border-color:var(--brand-line);border-left-color:var(--brand-gray);color:var(--brand-muted);box-shadow:none;
@@ -1555,8 +1606,15 @@ dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail
 #development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect,#development-dialog .dev-dialog-map .dev-card-lock{color:var(--brand-muted)}
 #development-dialog .dev-dialog-map .dev-card.chosen .dev-card-meta b,#development-dialog .dev-dialog-map .dev-card-quick-action{color:var(--brand-teal-deep)}
 #development-dialog .dev-dialog-map .dev-card-quick-action:not(:disabled):hover{background:var(--brand-teal-soft)}
+#development-dialog .dev-dialog-map .dev-card[aria-pressed=true]{outline:2px solid var(--brand-orange-deep);outline-offset:2px}
 #development-dialog .dev-dialog-map .dev-card:focus-visible{outline-color:var(--brand-navy)}
+#development-dialog .dev-dialog-map .dev-card-quick-action:focus-visible{outline-color:var(--brand-teal-deep)}
+#development-dialog .dev-dialog-map .dev-card-quick-action svg [fill="#e9f3fa"]{fill:var(--brand-teal-soft)}
+#development-dialog .dev-dialog-map .dev-card-lock svg [fill="#f1f3f4"]{fill:var(--brand-paper)}
 #development-dialog .dev-details{background:#fff;border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-project-info dt{color:var(--brand-navy)}
+#development-dialog .dev-project-info div:first-child{background:var(--brand-paper);border:1px solid var(--brand-line);border-radius:6px;padding:6px 8px}
+#development-dialog .dev-project-info div:first-child dd{color:var(--brand-navy);font-weight:650}
 #development-dialog .dev-project-info div,#development-dialog .dev-dialog-footer{border-color:var(--brand-line)}
 #development-dialog .dev-project-info dd,#development-dialog .dev-description{color:var(--brand-muted)}
 .btn.dev-choose,#development-dialog .dev-details .btn.dev-choose{background:var(--brand-teal);color:var(--brand-navy-deep);border-color:var(--brand-teal-deep);box-shadow:var(--brand-shadow)}
