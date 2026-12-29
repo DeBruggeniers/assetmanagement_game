@@ -1072,30 +1072,52 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 }
 #development-dialog .dev-tree{
  isolation:isolate;container-type:inline-size;min-width:880px;height:370px;
- background-color:#c3d6aa;
- background-image:url("assets/ontwikkelbord-landschap.webp");
- background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+ background-color:var(--dev-board-base,#c3d6aa);
+ background-image:var(--dev-theme-image,url("assets/ontwikkelbord-landschap.webp"));
+ background-size:250% 225%;background-position:center;background-repeat:no-repeat;
 }
-#development-dialog[data-theme="O"] .dev-tree{
- background-color:#c3d6aa;background-image:url("assets/ontwikkelbord-omgeving.webp");
+#development-dialog .dev-theme-scenery{
+ height:clamp(84px,12dvh,112px);margin:0 0 7px;
+ border:1px solid #d5c7ac;border-radius:10px;overflow:hidden;
+ background-color:var(--dev-board-base,#c3d6aa);
+ background-image:var(--dev-theme-scenery);
+ background-repeat:no-repeat;background-size:100% 100%;background-position:center;
+ box-shadow:0 2px 4px #392d1a18;
 }
-#development-dialog[data-theme="S"] .dev-tree{
- background-color:#b5c3ce;background-image:url("assets/ontwikkelbord-strategie.webp");
+@media(min-width:1051px) and (max-height:800px){
+ #development-dialog .dev-dialog-shell{gap:8px;padding:12px}
+ #development-dialog .dev-theme-scenery{height:84px;margin-bottom:5px}
 }
-#development-dialog[data-theme="L"] .dev-tree{
- background-color:#dbc2a6;background-image:url("assets/ontwikkelbord-leiderschap.webp");
+@media(max-width:600px){
+ #development-dialog .dev-theme-scenery{height:clamp(32px,9.5vw,58px)}
 }
-#development-dialog[data-theme="M"] .dev-tree{
- background-color:#cfc3d0;background-image:url("assets/ontwikkelbord-organisatie.webp");
+#development-dialog[data-theme="O"]{
+ --dev-board-base:#c3d6aa;--dev-theme-image:url("assets/ontwikkelbord-omgeving.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-omgeving.webp");
 }
-#development-dialog[data-theme="P"] .dev-tree{
- background-color:#d8aa9c;background-image:url("assets/ontwikkelbord-besluitvorming.webp");
+#development-dialog[data-theme="S"]{
+ --dev-board-base:#b5c3ce;--dev-theme-image:url("assets/ontwikkelbord-strategie.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-strategie.webp");
 }
-#development-dialog[data-theme="I"] .dev-tree{
- background-color:#9bc4c2;background-image:url("assets/ontwikkelbord-informatie.webp");
+#development-dialog[data-theme="L"]{
+ --dev-board-base:#dbc2a6;--dev-theme-image:url("assets/ontwikkelbord-leiderschap.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-leiderschap.webp");
 }
-#development-dialog[data-theme="E"] .dev-tree{
- background-color:#b8c298;background-image:url("assets/ontwikkelbord-evaluatie.webp");
+#development-dialog[data-theme="M"]{
+ --dev-board-base:#cfc3d0;--dev-theme-image:url("assets/ontwikkelbord-organisatie.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-organisatie.webp");
+}
+#development-dialog[data-theme="P"]{
+ --dev-board-base:#d8aa9c;--dev-theme-image:url("assets/ontwikkelbord-besluitvorming.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-besluitvorming.webp");
+}
+#development-dialog[data-theme="I"]{
+ --dev-board-base:#9bc4c2;--dev-theme-image:url("assets/ontwikkelbord-informatie.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-informatie.webp");
+}
+#development-dialog[data-theme="E"]{
+ --dev-board-base:#b8c298;--dev-theme-image:url("assets/ontwikkelbord-evaluatie.webp");
+ --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-evaluatie.webp");
 }
 #development-dialog .dev-tree::after{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
@@ -2213,7 +2235,7 @@ function renderDevelopmentDialog(dialog=document.getElementById('development-dia
  const summary=saved?`${saved.cost} Ontwikkel Fiches besteed`:`${team.ip-planTreeTotal(team,selected)} Ontwikkel Fiches beschikbaar`;
  dialog.innerHTML=`<div class="dev-dialog-shell"><header class="dev-dialog-header"><h2 id="development-dialog-heading">Ontwikkelprojecten</h2><button class="btn secondary dev-dialog-close" type="button" data-development-focus="close" onclick="closeDevelopmentDialog()">Sluiten</button></header>
  <nav class="dev-dialog-tabs" aria-label="Ontwikkelthema’s">${PATHS.map(path=>`<button class="path-chip ${!all&&theme.code===path.code?'active':''}" type="button" aria-pressed="${!all&&theme.code===path.code}" data-development-focus="theme-${path.code}" style="${developmentVisualStyle(path.code)}" onclick="chooseDevelopmentTheme('${path.code}')">${developmentEmblem(path.code,null,15)}<b>${esc(short[path.code])}</b><span>${f1(team.levels[path.code])} / 5</span></button>`).join('')}</nav>
- <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">${theme.code==='E'?'Niveau 4 vereist alle drie de afgeronde projecten van niveau 3.':'Een project is beschikbaar zodra alle projecten met een pijl ernaartoe zijn afgerond.'}</p>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
+ <div class="dev-dialog-main ${all?'dev-dialog-all':''}">${all?developmentMapOverview(team,focus,selected):`<div class="dev-dialog-map"><div class="dev-tree-heading" style="${developmentVisualStyle(theme.code)}"><strong>${developmentEmblem(theme.code,null,17)}${esc(theme.naam)}</strong><span>${f1(team.levels[theme.code])} / 5</span></div><p class="dev-level-gate-note">${theme.code==='E'?'Niveau 4 vereist alle drie de afgeronde projecten van niveau 3.':'Een project is beschikbaar zodra alle projecten met een pijl ernaartoe zijn afgerond.'}</p><div class="dev-theme-scenery" aria-hidden="true"></div>${planTreeGraph(projects,focus,theme.code,team,selected)}</div>${planTreeDetails(team,focus,selected)}`}</div>
  <footer class="dev-dialog-footer"><strong><i class="game-chip development" aria-hidden="true">${icon('layers',21)}</i>${esc(summary)}</strong><button class="btn primary" type="button" aria-haspopup="dialog" data-development-focus="overview" onclick="openDevelopmentPlanReviewFromProjects()">${saved?'Plan bekijken':'Plan vastleggen'} ${icon('arrow',16)}</button></footer></div>`;
  const restoredScroll=dialog.querySelector('.dev-all-scroll, .dev-tree-scroll');
  if(restoredScroll&&sameTheme){restoredScroll.scrollLeft=scroll;restoredScroll.scrollTop=scrollTop;}
