@@ -1346,6 +1346,227 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  .playfield .phase-panel .task-pane-content:has(input[name="check"]) .option{min-height:38px;padding-block:4px}
  .playfield .phase-panel .task-pane-content:has(input[name="check"]) .result-feedback{margin:0;padding:7px 11px}
 }
+</style><style id="de-bruggeniers-huisstijl">
+/* De Bruggeniers — centrale huisstijl voor de multiplayer-interface.
+   Illustraties en themaspecifieke kleuren blijven intact. */
+:root{
+ --brand-navy:#202C5E;
+ --brand-orange:#EC7734;
+ --brand-teal:#5AB3B2;
+ --brand-green:#3EA332;
+ --brand-paper:#F4F6F9;
+ --brand-gray:#949599;
+ --brand-white:#FFFFFF;
+ --brand-navy-deep:#151e40;
+ --brand-navy-soft:#e9ecf5;
+ --brand-teal-deep:#216d6c;
+ --brand-teal-soft:#eaf7f7;
+ --brand-green-deep:#276c22;
+ --brand-green-soft:#eef7ec;
+ --brand-orange-deep:#aa4b15;
+ --brand-orange-soft:#fff1e8;
+ --brand-orange-hover:#f19664;
+ --brand-muted:#5c6170;
+ --brand-line:#d8dce2;
+ --brand-border:#b2b7c0;
+ --brand-risk:#b13e31;
+ --brand-risk-soft:#fbeceb;
+ --brand-shadow:0 2px 6px #202c5e14;
+ --ink:var(--brand-navy);--muted:var(--brand-muted);
+ --navy:var(--brand-navy);--navy2:var(--brand-navy-deep);
+ --paper:var(--brand-paper);--line:var(--brand-line);
+ --blue:var(--brand-teal-deep);--green:var(--brand-green-deep);
+ --amber:var(--brand-orange-deep);--red:var(--brand-risk);
+ --white:var(--brand-white);--focus:var(--brand-orange);
+ accent-color:var(--brand-teal-deep);
+}
+body{background:var(--brand-paper);color:var(--brand-navy)}
+a,.status-panel summary,.act-detail-link,.phase-details summary,.dev-related{color:var(--brand-teal-deep)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--brand-orange)}
+
+/* Navigation, landing and shared controls */
+.topbar{background:var(--brand-navy);color:#fff}
+.brand small{color:#dfe3ef}
+.brand-symbol{color:var(--brand-orange);border-color:var(--brand-teal)}
+.navtab{color:#e9ecf5}
+.navtab:hover,.navtab.on{border-bottom-color:var(--brand-orange)}
+.topright select,.topbar .small-btn{background:var(--brand-navy-deep);border-color:#727a9e;color:#fff}
+.topbar nav{border-top-color:#727a9e}
+.team-round .phase{color:#f4f6f9;background:#ffffff14;border-color:#ffffff40}
+.phase,.phase-list span{background:var(--brand-paper);color:var(--brand-muted);border-color:var(--brand-line)}
+.phase.current,.team-round .phase.current,.phase-list span.active{background:var(--brand-orange);border-color:var(--brand-orange);color:var(--brand-navy-deep)}
+.phase.past{background:var(--brand-green-soft);color:var(--brand-green-deep);border-color:var(--brand-green)}
+.team-round .phase.past{background:var(--brand-green-deep);border-color:var(--brand-green);color:#fff}
+.progress{background:var(--brand-line)}
+.progress span{background:var(--brand-green)}
+.btn,.small-btn{color:var(--brand-navy);border-color:var(--brand-border);background:#fff}
+.btn.secondary,.task-tab.active{background:var(--brand-navy-soft);color:var(--brand-navy);border-color:var(--brand-border)}
+.btn.secondary:hover:not(:disabled),.small-btn:hover:not(:disabled){background:var(--brand-teal-soft);border-color:var(--brand-teal)}
+.topbar .small-btn:hover:not(:disabled){background:#394575;border-color:var(--brand-teal)}
+.btn.primary,.board-team .task-footer .btn.primary,#development-dialog .dev-dialog-footer>.btn.primary,.game-start__panel button{
+ background:var(--brand-orange);color:var(--brand-navy-deep);border:1px solid var(--brand-orange-deep);box-shadow:0 2px 4px #202c5e20;
+}
+.btn.primary:hover:not(:disabled),.board-team .task-footer .btn.primary:hover:not(:disabled),#development-dialog .dev-dialog-footer>.btn.primary:hover:not(:disabled),.game-start__panel button:hover:not(:disabled){background:var(--brand-orange-hover)}
+.btn.danger-ghost{color:var(--brand-risk);border-color:#e5b7b2}
+.game-start{background:radial-gradient(ellipse at 30% 48%,var(--brand-navy),var(--brand-navy-deep));color:var(--brand-navy)}
+.login-hero{background:var(--brand-navy)}
+.login-hero p,.game-start__copy{color:var(--brand-paper)}
+.game-start__eyebrow,.game-start__copy h1 span,.login-badge{color:var(--brand-orange)}
+.game-start__panel,.login-form{background:var(--brand-paper);border-color:var(--brand-line)}
+.game-start__panel input#pin,.login-form input,.login-form select{background:#fff;color:var(--brand-navy);border-color:var(--brand-border)}
+.game-start__help{color:var(--brand-muted)}
+.game-start__panel :is(input,select,button):focus-visible,.role-choice input:focus-visible+span{outline-color:var(--brand-teal-deep)}
+.role-choice span{background:#fff;border-color:var(--brand-line)}
+.role-choice:hover span{border-color:var(--brand-teal)}
+.role-choice input:checked+span{background:var(--brand-teal-soft);border-color:var(--brand-teal-deep)}
+.role-choice input,.track-select input,.option input,.act-option input,.path-row input,.focus-action .project-choice input,.act-compact-list .act-option>label input,.phase-panel .act-option>label input{accent-color:var(--brand-teal-deep)}
+.phase-help::before{background:var(--brand-navy);color:#fff;border-color:var(--brand-teal);box-shadow:none}
+.phase-help:focus-visible{outline-color:var(--brand-orange)}
+
+/* Compact score dashboard, work surface and development strip */
+.board-team .score-stat,.board-team .resource-budget{background:var(--brand-navy);border-color:#404b7a;color:white}
+.board-team .score-stat small,.board-team .resource-budget small,.board-team .rank-stat-row small{color:#e0e4ef}
+.board-team .score-stat svg,.board-team .resource-budget>svg,.board-team .rank-stat-row svg{color:var(--brand-teal)}
+.board-team .score-stat .bar-rail{background:#586389}
+.board-team .score-stat .bar-rail i,.bar-rail i{background:var(--brand-green)}
+.board-team .score-stat .bar-rail i.medium,.bar-rail i.medium{background:var(--brand-orange)}
+.board-team .score-stat .bar-rail i.poor,.bar-rail i.poor{background:#e66a60}
+.board-score-shift .gain{color:#bce9b5}
+.board-score-shift .loss{color:#ffc4bc}
+.bar-rail,.mat-track i,.maturity-steps span{background:var(--brand-line)}
+.mat-track i.fill,.maturity-steps span.filled{background:var(--brand-green)}
+.maturity-steps>.half{background:linear-gradient(to right,var(--brand-green) 50%,var(--brand-line) 50%)}
+.board-team .focus-maturity .maturity-feature,.maturity-header{background:var(--brand-paper)}
+.board-team .focus-maturity .maturity-row{background:#fff;border-color:var(--brand-line)}
+.mat-item>b,.mat-item strong,.maturity-label,.maturity-number,.maturity-average strong{color:var(--brand-navy)}
+.mat-item span,.maturity-number small,.maturity-average strong small,.maturity-average span{color:var(--brand-muted)}
+button.maturity-row:is(:hover,:focus-visible){outline-color:var(--brand-teal-deep)}
+.game-chip{--rim:var(--brand-teal-deep);--light:#b3dddd;--face:var(--brand-teal);--edge:#216d6c}
+.game-chip.action{--rim:var(--brand-orange-deep);--light:#ffc6a5;--face:var(--brand-orange);--edge:#aa4b15}
+.game-chip svg{color:white}
+.board-team .playfield{background-color:var(--brand-paper)}
+.board-team .playfield .focus-action .task.task-fixed,.board-team .focus-action .task.task-fixed{
+ background:var(--brand-paper);border-color:var(--brand-line);box-shadow:0 4px 18px #202c5e29;
+}
+.board-team .task-footer{background:var(--brand-paper);border-color:var(--brand-line)}
+.world,.task,.micro,.aside-card,.event-spot,.leader-hero,.leader-team,.comparison,.content-page,.mission,.status-panel{border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
+.mission,.location,.board-note-dock,.history-list>div,.deltas>div,.phase-results li,.phase-cost,.year-balances div,.stat-pills span,.guide-advice article{background:var(--brand-paper);border-color:var(--brand-line)}
+.task-top,.task-footer,.phase-header,.phase-finding,.finding-group,.detail-list,.resource,.status-panel li,.aside-card h3,.focus-action .eval-section,.focus-action .eval-details{border-color:var(--brand-line)}
+.phase-header h2,.phase-panel h3,.task-top>strong,.task-intro h2,.leader-meta b,.rank-title,.rank-inline>strong,.rank-inline>span b,.rank-stat-row>strong{color:var(--brand-navy)}
+.phase-header p,.phase-panel .phase-situation,.task-intro p,.form-footer span,.task-footer>span,.option small,.act-option small,.finding-row p,.task-fixed .do-fact p{color:var(--brand-muted)}
+.task-tabs{background:var(--brand-navy-soft)}
+.task-tab{color:var(--brand-navy)}
+.task-tab:focus-visible{outline-color:var(--brand-orange)}
+.pill,.info-provenance,.info-box,.learning-moments,.focus-action .check-insights,.focus-action .eval-report,.focus-action .eval-extra,.act-review,.budget-line{
+ background:var(--brand-teal-soft);border-color:#b9dedd;color:var(--brand-navy);
+}
+.info-box>strong,.focus-action .eval-extra>strong,.focus-action .eval-heading,.focus-action .check-insights>strong,.learning-moments>strong,.do-fact-source,.finding-item strong{color:var(--brand-teal-deep)}
+.task-fixed .do-fact,.finding-item,.finding-row,.plan-review-item,.maint-box,.phase-details,.board-team .path-row,.board-team .compact-options .option,.phase-panel .act-option,.track-card{background:#fff;border-color:var(--brand-line)}
+.track-card.on,.option.picked,.act-option.on,.path-row.selected,.focus-action .track-card.on,.focus-action .project-choice.picked,.board-team .path-row.selected,.board-team .compact-options .option.picked,.phase-panel .act-option.on{
+ border-color:var(--brand-teal-deep);background:var(--brand-teal-soft);
+}
+.focus-action :is(.track-card.on,.project-choice.picked){box-shadow:inset 3px 0 0 var(--brand-teal-deep)}
+.board-team .path-row.selected::after,.board-team .compact-options .option.picked::after{background:var(--brand-teal-deep);color:#fff}
+.board-team :is(.path-row,.option):focus-within,.phase-panel .act-option :is(input,summary):focus-visible{outline-color:var(--brand-teal-deep)}
+.option.disabled{background:var(--brand-paper);color:var(--brand-muted)}
+.option-letter,.icon-box,.status-count,.act-tier,.act-tier.tier-1{background:var(--brand-navy-soft);color:var(--brand-navy);border-color:var(--brand-line)}
+.act-tier.tier-2{background:var(--brand-teal-soft);color:var(--brand-teal-deep);border-color:var(--brand-teal)}
+.act-tier.tier-3,.team-state,.focus-action .track-state.pending{background:var(--brand-orange-soft);color:var(--brand-orange-deep);border-color:#e5b697}
+.result-feedback,.phase-panel p.do-event-summary,.plan-hint,.dev-plan-review-empty{background:var(--brand-orange-soft);color:var(--brand-navy);border-color:var(--brand-orange)}
+.result-feedback.good,.completed,.final-panel,.learning-banner,.team-state.ready,.focus-action .track-state.picked,.board-impact{
+ background:var(--brand-green-soft);color:var(--brand-green-deep);border-color:var(--brand-green);
+}
+.positive,.phase-header .phase-ready,.act-effect,.focus-action .project-supported,.act-option .project-supported{color:var(--brand-green-deep)!important}
+.negative,.field-error,.risk-kicker,.risk-inner li strong,.status-risk h3{color:var(--brand-risk)}
+.board-impact.loss,.toast.error,.icon-box.warn{background:var(--brand-risk-soft);color:var(--brand-risk);border-color:#e4b7b2}
+.toast{background:var(--brand-green-soft);color:var(--brand-green-deep);border-color:var(--brand-green)}
+
+/* Map information, stakeholder balloons and guide (no changes to artwork) */
+.town,.board-team .pin .board-pin-label{background:var(--brand-navy);color:#fff;border-color:var(--brand-teal)}
+.pin,.pin.issue,.loc-icon,.loc-icon.issue,.location-map-pin{background:var(--brand-navy);color:#fff}
+.pin.limited,.loc-icon.limited{background:var(--brand-orange);color:var(--brand-navy-deep)}
+.dot.issue,.dot.limited{background:var(--brand-orange)}
+.pin.improved,.pin.upgraded,.loc-icon.improved,.loc-icon.upgraded{background:var(--brand-green-deep)}
+.dot.improved{background:var(--brand-green)}
+.pin.risk,.loc-icon.risk,.dot.risk{background:var(--brand-risk)}
+.dot.base{background:var(--brand-navy)}
+.pin.chosen,.board-team .pin.board-active{outline-color:var(--brand-orange)}
+.playfield .scene-pin{background:var(--brand-orange);color:var(--brand-navy-deep);border-color:#fff;box-shadow:0 3px 9px #202c5e55}
+.playfield .scene-pin:hover,.playfield .scene-pin[aria-expanded=true]{background:var(--brand-orange-hover)}
+.playfield .scene-pin:focus-visible{outline-color:var(--brand-navy)}
+.location-map-pin[data-tone=closed]{background:var(--brand-risk);border-color:#efb6b0}
+.location-map-pin[data-tone=attention]{background:var(--brand-orange);color:var(--brand-navy-deep);border-color:#fff}
+.location-map-pin:is(:hover,:focus-visible){outline-color:var(--brand-orange)}
+.location-map-risk{background:var(--brand-orange-soft);color:var(--brand-orange-deep);border-color:var(--brand-orange)}
+.location-map-change{background:var(--brand-teal-soft);color:var(--brand-teal-deep);border-color:var(--brand-teal)}
+.playfield .scene-card,.scene-card header,.map-status .status-panel{background:#fff;color:var(--brand-navy);border-color:var(--brand-line)}
+.playfield .scene-card>.scene-portrait{background:var(--brand-paper)}
+.map-status summary{background:#fff;color:var(--brand-navy);border-color:var(--brand-border)}
+.map-status summary b{background:var(--brand-green-soft);color:var(--brand-green-deep)}
+.map-status [data-type=risks] summary b{background:var(--brand-orange-soft);color:var(--brand-orange-deep)}
+.board-brief,.world-image .board-brief::after{background:var(--brand-orange-soft);border-color:var(--brand-orange)}
+.board-note,.stakeholder-bubble,.stakeholder-toggle-label,.stakeholder-disclosure>.stakeholder-words{color:var(--brand-navy)}
+.stakeholder-words,.stakeholder-words::before,.stakeholder-toggle-label{background:#fff;border-color:var(--brand-teal-deep)}
+.stakeholder-disclosure summary:is(:hover,:focus-visible) .stakeholder-toggle-label{background:var(--brand-teal-soft)}
+.stakeholder-toggle-label small{color:var(--brand-teal-deep)}
+.stakeholder-portrait{border-color:#fff}
+.guide{color:var(--brand-navy)}
+.guide h1,.guide h2,.guide-event>header{border-left-color:var(--brand-orange)}
+.guide-event>header,.guide thead{background:var(--brand-navy-soft)}
+.guide-card,.guide .team-decisions,.guide th,.guide td,.guide-event aside,.cloud-admin,.cloud-admin input{border-color:var(--brand-line)}
+
+/* All dialogs; the development themes retain their distinguishing accents */
+dialog.dev-dialog,#year-start,#phase-guide,#detail-dialog,#risk-card,.theme-project-dialog{
+ background:var(--brand-paper);border-color:var(--brand-line);color:var(--brand-navy);box-shadow:0 20px 60px #151e4055;
+}
+dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail-dialog::backdrop,#risk-card::backdrop,.theme-project-dialog::backdrop{background:#151e4099}
+#risk-card{border-color:var(--brand-orange)}
+.risk-inner li{border-color:var(--brand-line)}
+.dev-plan-actions{background:var(--brand-navy-soft);border-color:var(--brand-line)}
+.dev-plan-actions>small,.dev-plan-review .dev-dialog-header p,.dev-plan-review-project small,.dev-plan-review-balances dt{color:var(--brand-muted)}
+.dev-plan-review-balances>div{background:var(--brand-teal-soft)}
+.dev-plan-review-balances dd{color:var(--brand-teal-deep)}
+.dev-plan-review-balances .negative{color:var(--brand-risk)}
+.dev-dialog-footer,.dev-project-info div{border-color:var(--brand-line)}
+#development-dialog{background:var(--brand-paper);border-color:var(--brand-line);box-shadow:0 24px 80px #151e4066}
+#development-dialog .dev-dialog-header h2,#development-dialog .dev-dialog-footer>strong,#development-dialog .dev-details>div>strong{color:var(--brand-navy)}
+#development-dialog .dev-dialog-close{background:#fff;color:var(--brand-navy);border-color:var(--brand-border);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-dialog-tabs .path-chip{background:#fff;color:var(--brand-navy);border-color:var(--brand-line);border-bottom-color:var(--dev-accent);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-dialog-tabs .path-chip.active{background:var(--dev-accent);color:#fff;border-color:var(--dev-accent);box-shadow:0 2px 5px #202c5e25}
+#development-dialog .dev-dialog-tabs .path-chip:not(.active):hover{background:var(--dev-tint);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-tree-scroll{background:var(--brand-paper);border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-tree{
+ background:color-mix(in srgb,var(--dev-tint,var(--brand-paper)) 60%,var(--brand-paper));
+ --dev-route-color:color-mix(in srgb,var(--dev-accent,var(--brand-navy)) 70%,var(--brand-navy));
+}
+#development-dialog .dev-theme-scenery{border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-dialog-map .dev-stage{
+ background:var(--dev-accent);color:#fff;border:1px solid var(--dev-accent);box-shadow:var(--brand-shadow);text-shadow:none;
+}
+#development-dialog .dev-dialog-map .dev-card{background:#fff;color:var(--brand-navy);border-color:var(--brand-line);border-left-color:var(--dev-accent);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-dialog-map .dev-card.open{background:#fff;border-color:var(--brand-line);border-left-color:var(--dev-accent)}
+#development-dialog .dev-dialog-map .dev-card.done{background:var(--brand-green-soft);border-color:#c4dec0;border-left-color:var(--brand-green);color:var(--brand-green-deep)}
+#development-dialog .dev-dialog-map .dev-card.locked,#development-dialog .dev-dialog-map .dev-card.locked:not([aria-pressed=true]){
+ background:#e9ebef;border-color:var(--brand-line);border-left-color:var(--brand-gray);color:var(--brand-muted);box-shadow:none;
+}
+#development-dialog .dev-dialog-map .dev-card.chosen{background:var(--brand-teal-soft);border-color:var(--brand-teal);border-left-color:var(--brand-teal-deep);color:var(--brand-navy)}
+#development-dialog .dev-dialog-map .dev-card-meta b,#development-dialog .dev-dialog-map .dev-card.locked .dev-card-meta b{color:var(--brand-muted)}
+#development-dialog .dev-dialog-map .dev-card-effect,#development-dialog .dev-dialog-map .dev-card-done-icon{color:var(--brand-green-deep)}
+#development-dialog .dev-dialog-map .dev-card.locked .dev-card-effect,#development-dialog .dev-dialog-map .dev-card-lock{color:var(--brand-muted)}
+#development-dialog .dev-dialog-map .dev-card.chosen .dev-card-meta b,#development-dialog .dev-dialog-map .dev-card-quick-action{color:var(--brand-teal-deep)}
+#development-dialog .dev-dialog-map .dev-card-quick-action:not(:disabled):hover{background:var(--brand-teal-soft)}
+#development-dialog .dev-dialog-map .dev-card:focus-visible{outline-color:var(--brand-navy)}
+#development-dialog .dev-details{background:#fff;border-color:var(--brand-line);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-project-info div,#development-dialog .dev-dialog-footer{border-color:var(--brand-line)}
+#development-dialog .dev-project-info dd,#development-dialog .dev-description{color:var(--brand-muted)}
+.btn.dev-choose,#development-dialog .dev-details .btn.dev-choose{background:var(--brand-teal);color:var(--brand-navy-deep);border-color:var(--brand-teal-deep);box-shadow:var(--brand-shadow)}
+#development-dialog .dev-details .btn.dev-choose:hover:not(:disabled){background:#80c7c6}
+
+/* Scoreverloop is een gegevensgrafiek; het tekenwerk en de speliconen blijven ongewijzigd. */
+.theme-project-dialog[aria-labelledby=score-history-title] svg text{fill:var(--brand-navy)}
+.theme-project-dialog[aria-labelledby=score-history-title] svg path{stroke:var(--brand-line)}
+.theme-project-dialog[aria-labelledby=score-history-title] svg :is(polyline,circle){stroke:var(--brand-teal-deep)}
+.theme-project-dialog[aria-labelledby=score-history-title] svg circle:not([fill="#fff"]){fill:var(--brand-teal-deep)}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
