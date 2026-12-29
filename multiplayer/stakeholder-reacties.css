@@ -59,6 +59,28 @@
   font-weight: 780;
 }
 
+.stakeholder-emotion {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #fbe9bd;
+  color: #6b4a00;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.stakeholder-emotion[data-tone="positive"] {
+  background: #d8eee0;
+  color: #1c5a41;
+}
+
+.stakeholder-emotion[data-tone="negative"] {
+  background: #fbdad4;
+  color: #87231a;
+}
+
 .stakeholder-words dd {
   margin: 2px 0 0;
 }

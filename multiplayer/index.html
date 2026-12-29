@@ -769,9 +769,9 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 }
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
-<link rel="stylesheet" href="./stakeholder-reacties.css?v=4">
-<script src="./stakeholder-reacties.js"></script>
-<script src="./stakeholder-act.js"></script>
+<link rel="stylesheet" href="./stakeholder-reacties.css?v=5">
+<script src="./stakeholder-reacties.js?v=5"></script>
+<script src="./stakeholder-act.js?v=5"></script>
 <style>
 .playfield .scene-pin{
  display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:60%;padding:7px 10px;
@@ -3084,9 +3084,11 @@ function stakeholderReactions(eventId, team, year, phase){
  const record=team.events?.[eventId];
  const act=window.NOORDZEELAND_ACT_STAKEHOLDERS;
  if(phase!=='ACT'||!Array.isArray(record?.act)||!act){
-  return window.NOORDZEELAND_STAKEHOLDERS?.[eventId]?.[record?.choice] || [];
+  const reactions=window.NOORDZEELAND_STAKEHOLDERS?.[eventId];
+  const limited=record?.result?.notes?.some(note=>note.includes('Beperkte uitvoeringsgereedheid'));
+  return (limited&&reactions?.[record.choice+'_beperkt']) || reactions?.[record?.choice] || [];
  }
- if(!record.act.length)return act.skipped[eventId]||[];
+ if(!record.act.length)return act.skipped[`${eventId}_${record.choice}`]||act.skipped[eventId]||[];
 
  const entry=team.history?.findLast(item=>item.stage==='ACT'&&Number(item.event)===Number(eventId)&&item.year===year);
  const pairs=record.act.map(id=>{
@@ -3096,9 +3098,9 @@ function stakeholderReactions(eventId, team, year, phase){
 
   const label=entry?.labels?.[entry?.keys?.indexOf(id)];
   return [
-   ['Assetbeheerder',label?`Voor de maatregel ‘${label}’ wil ik weten wie het werk oppakt en wanneer we het resultaat kunnen controleren.`:
-    'Voor de nieuwe vervolgmaatregel wil ik weten wie het werk oppakt en wanneer we het resultaat kunnen controleren.',7],
-   ['Uitvoerder','Ik wil vóór de start weten wie ik bel als het werk gevolgen heeft voor de bereikbaarheid.',3]
+   ['Assetbeheerder',label?`Ik ben blij dat jullie kiezen voor ‘${label}’. Dit lag al te lang op de plank.`:
+    'Ik ben blij dat jullie hier nog iets aan doen. Dit lag al te lang op de plank.',7,'tevreden'],
+   ['Uitvoerder','Mijn ploeg heeft er zin in. We zien liever dat iets wordt opgelost dan dat het blijft liggen.',3,'hoopvol']
   ];
  });
  return pairs.length===1?pairs[0]:pairs.map(([reaction])=>reaction);
@@ -3109,20 +3111,30 @@ function stakeholderPortrait(portrait){
  return `<span class="stakeholder-portrait" style="--portrait-x:${x}%;--portrait-y:${y}%" aria-hidden="true"></span>`;
 }
 
-function stakeholderBubble([role,text,portrait]){
+const stakeholderTones={
+ positive:['blij','opgelucht','trots','tevreden','hoopvol','gerustgesteld'],
+ negative:['boos','teleurgesteld','ontevreden','gefrustreerd','geïrriteerd']
+};
+function stakeholderEmotion(emotion){
+ if(!emotion)return '';
+ const tone=Object.keys(stakeholderTones).find(key=>stakeholderTones[key].includes(emotion))||'uneasy';
+ return `<span class="stakeholder-emotion" data-tone="${tone}">${esc(emotion)}</span>`;
+}
+
+function stakeholderBubble([role,text,portrait,emotion]){
  return `<div class="stakeholder-bubble">
   ${stakeholderPortrait(portrait)}
-  <dl class="stakeholder-words"><dt>${esc(role)}</dt><dd>${esc(text)}</dd></dl>
+  <dl class="stakeholder-words"><dt>${esc(role)} ${stakeholderEmotion(emotion)}</dt><dd>${esc(text)}</dd></dl>
  </div>`;
 }
 
-function stakeholderDisclosure([role,text,portrait],key,position){
+function stakeholderDisclosure([role,text,portrait,emotion],key,position){
  const open=[...document.querySelectorAll('.stakeholder-disclosure[open]')].some(item=>item.dataset.key===key);
  const focus=position?`stakeholder-toggle-${position}`:'stakeholder-toggle';
  return `<details class="stakeholder-disclosure" name="stakeholder-reactions" data-key="${esc(key)}" ${open?'open':''}>
   <summary data-board-focus="${focus}">
    ${stakeholderPortrait(portrait)}
-   <span class="stakeholder-toggle-label"><strong>${esc(role)}</strong><small>Reactie ${icon('arrow',13)}</small></span>
+   <span class="stakeholder-toggle-label"><strong>${esc(role)}</strong><small>${stakeholderEmotion(emotion)} Reactie ${icon('arrow',13)}</small></span>
   </summary>
   <p class="stakeholder-words">${esc(text)}</p>
  </details>`;
