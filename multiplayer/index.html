@@ -1768,11 +1768,69 @@ function developmentShortBenefit(id){
  return [({cost:'Tot € 0,1 mln voordeel',b:'Tot 1 pt behoud bereikbaarheid',l:'Tot 1 pt behoud leefbaarheid',v:'Tot 1 pt behoud veiligheid',info:'Extra beslisinformatie'})[benefit],developmentAnnualBenefit(id)].filter(Boolean).join(' · ');
 }
 const developmentBenefitText={
- cost:'Bij passende gebeurtenissen tot € 0,1 mln lagere kosten.',
- b:'Kan verlies aan bereikbaarheid met 1 punt beperken.',
- l:'Kan verlies aan leefbaarheid met 1 punt beperken.',
- v:'Kan verlies aan veiligheid met 1 punt beperken.',
- info:'Levert aanvullende informatie voor besluitvorming.'
+ cost:'Bij een passende gebeurtenis kunnen de kosten met maximaal € 0,1 mln worden beperkt.',
+ b:'Bij een passende gebeurtenis kan maximaal 1 punt verlies aan bereikbaarheid worden voorkomen.',
+ l:'Bij een passende gebeurtenis kan maximaal 1 punt verlies aan leefbaarheid worden voorkomen.',
+ v:'Bij een passende gebeurtenis kan maximaal 1 punt verlies aan veiligheid worden voorkomen.',
+ info:'Bij passende gebeurtenissen kan het team extra beslisinformatie in DO en aanvullende bevindingen in CHECK krijgen.'
+};
+const developmentProjectExplanation={
+ O2A:["Het team brengt de stakeholders rond het areaal en hun belangen in kaart.","Belangen en mogelijke knelpunten zijn eerder bekend."],
+ O2B:["Het team legt meldingen, bewonerssignalen en ontwikkelingen in de omgeving op één plek vast.","Terugkerende problemen en nieuwe behoeften zijn sneller herkenbaar."],
+ O3A:["Bewoners, gebruikers en andere betrokkenen worden tijdig bij projecten betrokken.","Het team kan rekening houden met hun wensen en hinder beperken."],
+ O3B:["Het team analyseert de gevolgen van werkzaamheden voor verschillende gebruikers en belangen.","Bij de voorbereiding kan het team gerichter rekening houden met bereikbaarheid en hinder."],
+ O4A:["Het team onderzoekt trends zoals klimaatverandering, mobiliteit en veranderend gebruik van het areaal.","Nieuwe opgaven en risico’s worden eerder zichtbaar."],
+ O4B:["Het team werkt verschillende toekomstige ontwikkelingen in de omgeving uit.","Beheer- en investeringskeuzes kunnen worden voorbereid op veranderende omstandigheden."],
+ O5A:["Met belangrijke externe partners worden structurele afspraken gemaakt over samenwerking.","Gezamenlijke belangen worden eerder afgestemd en maatregelen beter op elkaar aangesloten."],
+ O5B:["De omgevingsstrategie wordt regelmatig aangepast aan nieuwe inzichten en veranderingen.","De organisatie kan sneller inspelen op veranderende behoeften en maatschappelijke opgaven."],
+ S2A:["Het team vertaalt beleidsambities naar concrete, toetsbare beheerdoelen.","Het wordt duidelijk welke prestaties het areaal moet leveren en waarop het team moet sturen."],
+ S2B:["Onderhoud en vervangingen worden voor meerdere jaren in samenhang gepland.","Toekomstige werkzaamheden en budgetbehoeften worden eerder zichtbaar, waardoor ad-hocuitgaven kunnen worden beperkt."],
+ S3A:["Het team werkt een strategisch assetmanagementplan (SAMP) en assetmanagementplannen (AMP’s) uit.","Beleidsdoelen worden vertaald naar samenhangende beheer- en onderhoudsstrategieën."],
+ S3B:["Het team baseert de programmering van werkzaamheden op de risico’s voor het behalen van beheerdoelen.","Werkzaamheden met de grootste risico’s krijgen eerder prioriteit."],
+ S4A:["Het team vergelijkt verschillende samenstellingen van het investeringsprogramma.","Het wordt duidelijk welke combinatie van investeringen de meeste waarde oplevert binnen het beschikbare budget."],
+ S4B:["Het team vergelijkt onderhoud, renovatie en vervanging over de gehele levensduur van assets.","Keuzes kunnen worden gebaseerd op levensduurkosten en langetermijneffecten, in plaats van alleen de directe uitgaven."],
+ S5A:["Het team actualiseert het meerjarenprogramma op basis van nieuwe risico’s, prestaties en budgetruimte.","De planning kan tijdig worden aangepast zonder de langetermijndoelen uit het oog te verliezen."],
+ S5B:["Het team stemt investeringsplannen af op andere maatschappelijke opgaven en werkzaamheden.","Maatregelen kunnen worden gecombineerd om meer waarde te realiseren en de omgeving minder te belasten."],
+ L2A:["De leiding maakt duidelijke afspraken over prioriteiten en beslissingsbevoegdheden.","Medewerkers weten welke keuzes zij zelf mogen maken en wanneer afstemming nodig is."],
+ L2B:["Per opgave wordt vastgelegd wie verantwoordelijk is voor uitvoering en opvolging.","Taken blijven minder vaak liggen en knelpunten in de uitvoering worden sneller opgepakt."],
+ L3A:["De leiding bespreekt regelmatig prestaties, risico’s en afwijkingen van doelen.","Het team kan tijdig ingrijpen bij ontwikkelingen die de beheerdoelen bedreigen."],
+ L3B:["Het team verbetert de overdracht van besluit naar uitvoering en volgt gemaakte afspraken op.","Besluiten leiden sneller tot concrete maatregelen."],
+ L4A:["De leiding organiseert veranderingen over afdelingen heen en maakt afspraken over de invoering.","Afhankelijkheden worden eerder opgelost en verbeteringen worden beter in de dagelijkse praktijk toegepast."],
+ L4B:["De leiding stuurt samen met ketenpartners op afspraken, resultaten en onderlinge afhankelijkheden.","Werkzaamheden en middelen worden beter afgestemd, waardoor dubbel werk en vertraging kunnen afnemen."],
+ L5A:["Leidinggevenden evalueren hun keuzes en manier van aansturen en passen deze aan.","Ervaringen uit eerdere besluiten worden benut bij nieuwe afwegingen."],
+ L5B:["De organisatie ontwikkelt een manier van leidinggeven waarmee tijdens een crisis snel kan worden geschakeld.","Taken en bevoegdheden zijn snel aan te passen wanneer urgente situaties daarom vragen."],
+ M2A:["Het team legt rollen, verantwoordelijkheden en taakverdeling helder vast.","Medewerkers weten bij wie ze moeten zijn voor informatie, besluiten en uitvoering."],
+ M2B:["Het team maakt werkinstructies actueel en praktisch toepasbaar.","Werkzaamheden worden op een meer voorspelbare manier uitgevoerd, met minder fouten en vertraging."],
+ M3A:["Het team maakt afspraken over processtappen, overdrachten en controles.","Afwijkingen worden eerder opgemerkt en het werk verloopt betrouwbaarder."],
+ M3B:["Medewerkers ontwikkelen kennis en vaardigheden voor inspectie, beheer en onderhoud.","Technische gebreken en onveilige situaties kunnen eerder worden herkend en aangepakt."],
+ M4A:["De betrokken afdelingen en uitvoeringspartners stemmen hun werkprocessen op elkaar af.","Overdrachten verlopen beter en onnodige werkzaamheden en herstelkosten kunnen afnemen."],
+ M4B:["Het team plant personele capaciteit en deskundigheid in samenhang met toekomstige werkzaamheden.","Benodigde mensen en kennis zijn vaker beschikbaar op het moment dat ze nodig zijn."],
+ M5A:["Werkprocessen worden doorlopend gevolgd en verbeterd op basis van hun resultaten.","Verspilling, wachttijd en herstelwerk worden eerder zichtbaar en kunnen gericht worden verminderd."],
+ M5B:["Uitvoeringsteams worden zo ingericht dat mensen, expertise en taken flexibel kunnen worden ingezet.","De organisatie kan sneller passende capaciteit vrijmaken voor urgente of onverwachte situaties."],
+ P2A:["Het team spreekt criteria af voor het beoordelen van prestaties, risico’s, kosten en kansen (PRKK).","Alternatieven worden op dezelfde gronden beoordeeld, waardoor besluiten beter te onderbouwen zijn."],
+ P2B:["Het team legt risico’s, oorzaken, gevolgen en beschikbare maatregelen systematisch vast.","Belangrijke risico’s worden eerder herkend en kunnen gericht worden beheerst."],
+ P3A:["Het team gebruikt een vaste methode om prestaties, risico’s, kosten en kansen af te wegen.","Keuzes worden beter vergelijkbaar en onnodig dure maatregelen zijn eerder herkenbaar."],
+ P3B:["Het team rangschikt mogelijke maatregelen op basis van de risico’s die ze verminderen.","De meest urgente risico’s krijgen eerder aandacht, ook als niet alles tegelijk kan worden aangepakt."],
+ P4A:["Het team weegt de kosten van maatregelen af tegen hun financiële en maatschappelijke baten.","Investeringen kunnen worden gekozen op basis van hun totale waarde, niet alleen hun aanschafprijs."],
+ P4B:["Het team brengt onzekerheden, bandbreedtes en mogelijke uitkomsten expliciet in beeld.","Besluiten kunnen worden aangepast aan de mate van onzekerheid en de gevolgen van een verkeerde keuze."],
+ P5A:["Het team heroverweegt de verdeling van investeringsmiddelen zodra risico’s, prestaties of kosten veranderen.","Budget kan worden ingezet voor de opgaven waar op dat moment de meeste waarde te behalen is."],
+ P5B:["Het team beoordeelt keuzes in samenhang met alle relevante organisatiewaarden en maatschappelijke doelen.","Afwegingen houden rekening met verschillende belangen en voorkomen een te eenzijdige focus op kosten of techniek."],
+ I2A:["Het team controleert gegevens op juistheid, volledigheid en actualiteit en verbetert fouten.","Besluiten kunnen worden gebaseerd op betrouwbaardere informatie."],
+ I2B:["Het team verbetert de registratie van assets, hun kenmerken en locatie.","Het wordt duidelijker welke assets in beheer zijn en welke informatie beschikbaar of nog nodig is."],
+ I3A:["Het team ontwikkelt rapportages over prestaties, risico’s en kosten.","Afwijkingen van beheerdoelen zijn sneller zichtbaar voor het management."],
+ I3B:["Het team legt vast wie verantwoordelijk is voor definities, kwaliteit en actualiteit van gegevens.","Informatieproblemen kunnen gerichter worden opgepakt en gegevens blijven beter bruikbaar."],
+ I4A:["Het team gebruikt historische en actuele gegevens om toekomstige ontwikkelingen te voorspellen.","Mogelijke storingen, slijtage en onderhoudsbehoeften worden eerder zichtbaar."],
+ I4B:["Het team bepaalt welke informatie nodig is op basis van de belangrijkste risico’s.","Inspecties en gegevensverzameling richten zich op de risico’s die de meeste aandacht verdienen."],
+ I5A:["Het team past de informatievoorziening steeds aan op veranderende beheerdoelen en beslisvragen.","Nieuwe ontwikkelingen kunnen sneller worden gesignaleerd en verwerkt in besluiten."],
+ I5B:["Afdelingen en ketenpartners delen actuele gegevens via gezamenlijke afspraken en systemen.","Dubbele registraties en informatieverlies bij overdrachten kunnen worden verminderd."],
+ E2A:["Het team plant vaste momenten om resultaten en uitgevoerde werkzaamheden te evalueren.","Afwijkingen en verbeterpunten worden eerder besproken in plaats van pas bij problemen."],
+ E2B:["Het team registreert resultaten en ervaringen van uitgevoerde maatregelen op een vaste manier.","Eerdere acties en hun effecten blijven beschikbaar als informatie voor nieuwe besluiten."],
+ E3A:["Het team onderzoekt systematisch waarom storingen en afwijkingen ontstaan.","Maatregelen kunnen gericht worden ingezet op de achterliggende oorzaken in plaats van alleen de symptomen."],
+ E3B:["Het team houdt verbeterpunten, acties, verantwoordelijken en voortgang bij in één register.","Verbeteringen krijgen duidelijke opvolging en lopen minder snel vast."],
+ E4A:["Het team meet of uitgevoerde maatregelen de beoogde resultaten opleveren.","Het wordt duidelijk welke maatregelen werken en welke moeten worden aangepast."],
+ E4B:["Het team beproeft nieuwe werkwijzen op beperkte schaal en stelt ze bij op basis van de resultaten.","Minder kans op kostbare invoering van een maatregel die in de praktijk niet werkt."],
+ E5A:["Ervaringen en verbeteringen worden actief gedeeld tussen teams en afdelingen.","Andere onderdelen van de organisatie kunnen succesvolle werkwijzen overnemen en fouten vermijden."],
+ E5B:["Het team gebruikt trendanalyses en evaluatiegegevens om voortdurend verbeteringen te kiezen en te volgen.","Verbeteracties sluiten beter aan bij aantoonbare knelpunten en de bereikte resultaten."],
 };
 
 let developmentAllFit=true;
@@ -1871,29 +1929,24 @@ window.closeDevelopmentMapDetail=()=>{
 function planTreeDetails(team, project, selected){
  if(!project)return '';
  const picked=!!drafts.plans[project.id];
- const required=project.required.map(group=>group.map(id=>esc(planProjectName(id))).join(' + ')).join(' óf ');
- const relation=planTreeLinks.filter(([from,to])=>[from,to].includes(project.id));
  const affordable=picked||planTreeTotal(team,[...selected,project])<=team.ip;
  const source=DB.ontwikkelprojecten.find(item=>item.id===project.id);
- const description=source?.omschrijving;
+ const [description,organizationEffect]=developmentProjectExplanation[project.id]||[source?.omschrijving,source?.informatie_effect];
+ const benefit=source?.spelvoordeel;
+ const gameEffect=developmentBenefitText[benefit];
  const extra=[
   ['Status',project.done?'Afgerond':picked?'Gekozen':project.available?'Beschikbaar':'Gesloten'],
-  ['Wat levert het op?',source?.informatie_effect],
-  ['Speleffect',developmentBenefitText[source?.spelvoordeel]],
+  ['Organisatie-effect',organizationEffect],
+  ['Speleffect',gameEffect],
   ['Jaarlijkse bonus vanaf volgend jaar',developmentAnnualBenefit(project.id)],
-  ['Aandachtspunt voor CHECK',source?.check_vraag],
  ].filter(([,value])=>value).map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('');
  const button=!team.plans[v.year]&&!project.done&&project.available?`<button type="button" class="btn ${picked?'secondary':'dev-choose'}" data-development-focus="choose-project" onclick="toggleDevelopment('${project.id}')" ${!picked&&!affordable?'disabled':''}>${picked?'Uit plan halen':`Project kiezen · ${project.cost} Ontwikkel Fiches`}</button>`:'';
  return `<aside class="dev-details" style="${developmentVisualStyle(project.theme)}"><div><strong>${developmentEmblem(project.theme,project.id,17)}${esc(planProjectName(project.id))}</strong>
  ${description?`<p class="dev-description">${esc(description)}</p>`:''}
  ${extra?`<dl class="dev-project-info">${extra}</dl>`:''}
- ${required?`<small>Vooraf nodig: ${required}${project.unlocked?' ✓':''}</small>`:''}
  ${!project.levelAvailable&&!project.done?`<small>Rond eerst alle projecten van niveau ${project.level-1} en lager af.</small>`:''}
  ${project.available&&!affordable&&!picked&&!team.plans[v.year]?'<small>Onvoldoende Ontwikkel Fiches voor dit project.</small>':''}
- ${relation.length?`<details><summary>Verbanden met andere thema’s</summary>${relation.map(([from,to])=>{
-  const other=from===project.id?to:from;
-  return `<small><button type="button" class="dev-related" onclick="focusDevelopment('${other}')">${from===project.id?'Naar':'Van'} ${esc(planProjectName(other))}</button></small>`;
- }).join('')}</details>`:''}</div>${button}</aside>`;
+ </div>${button}</aside>`;
 }
 function developmentHub(team){
  const formatScore=score=>Number(score).toLocaleString('nl-NL',{maximumFractionDigits:1});
