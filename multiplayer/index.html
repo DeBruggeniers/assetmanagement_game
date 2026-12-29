@@ -1072,9 +1072,8 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
 }
 #development-dialog .dev-tree{
  isolation:isolate;container-type:inline-size;min-width:880px;height:370px;
- background-color:var(--dev-board-base,#c3d6aa);
- background-image:var(--dev-theme-image,url("assets/ontwikkelbord-landschap.webp"));
- background-size:250% 225%;background-position:center;background-repeat:no-repeat;
+ background:var(--dev-tint,#f3f5f5);
+ --dev-route-color:color-mix(in srgb,var(--dev-accent,#315f9b) 65%,#314956);
 }
 #development-dialog .dev-theme-scenery{
  height:clamp(84px,12dvh,112px);margin:0 0 7px;
@@ -1092,36 +1091,32 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  #development-dialog .dev-theme-scenery{height:clamp(32px,9.5vw,58px)}
 }
 #development-dialog[data-theme="O"]{
- --dev-board-base:#c3d6aa;--dev-theme-image:url("assets/ontwikkelbord-omgeving.webp");
+ --dev-board-base:#c3d6aa;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-omgeving.webp");
 }
 #development-dialog[data-theme="S"]{
- --dev-board-base:#b5c3ce;--dev-theme-image:url("assets/ontwikkelbord-strategie.webp");
+ --dev-board-base:#b5c3ce;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-strategie.webp");
 }
 #development-dialog[data-theme="L"]{
- --dev-board-base:#dbc2a6;--dev-theme-image:url("assets/ontwikkelbord-leiderschap.webp");
+ --dev-board-base:#dbc2a6;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-leiderschap.webp");
 }
 #development-dialog[data-theme="M"]{
- --dev-board-base:#cfc3d0;--dev-theme-image:url("assets/ontwikkelbord-organisatie.webp");
+ --dev-board-base:#cfc3d0;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-organisatie.webp");
 }
 #development-dialog[data-theme="P"]{
- --dev-board-base:#d8aa9c;--dev-theme-image:url("assets/ontwikkelbord-besluitvorming.webp");
+ --dev-board-base:#d8aa9c;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-besluitvorming.webp");
 }
 #development-dialog[data-theme="I"]{
- --dev-board-base:#9bc4c2;--dev-theme-image:url("assets/ontwikkelbord-informatie.webp");
+ --dev-board-base:#9bc4c2;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-informatie.webp");
 }
 #development-dialog[data-theme="E"]{
- --dev-board-base:#b8c298;--dev-theme-image:url("assets/ontwikkelbord-evaluatie.webp");
+ --dev-board-base:#b8c298;
  --dev-theme-scenery:url("assets/ontwikkelbord-sfeer-evaluatie.webp");
-}
-#development-dialog .dev-tree::after{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
- background:linear-gradient(0deg,#f7f2ce15,#f7f2ce0a 24%,#f7f2ce14 82%,#f7f2ce0c);
 }
 #development-dialog .dev-dialog-map .dev-stage{
  box-sizing:border-box;top:7px;height:30px;width:14.8%;margin-left:2.2%;
@@ -1134,9 +1129,11 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  box-shadow:0 2px 0 #2137433b,0 4px 5px #28433238,inset 0 1px 1px #ffffff60;
 }
 #development-dialog .dev-tree>svg{z-index:0;overflow:visible}
-#development-dialog .dev-tree .dev-route-base{stroke:#665f49;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none;opacity:.9}
-#development-dialog .dev-tree .dev-route-deck{stroke:#d9ceaa;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-#development-dialog .dev-tree .dev-route-arrow{stroke:#fff9e6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#development-dialog .dev-tree .dev-route-arrow{
+ stroke:var(--dev-route-color);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none;
+}
+#development-dialog .dev-tree .dev-route-arrow>path{vector-effect:non-scaling-stroke}
+#development-dialog .dev-tree .dev-route-tip{fill:var(--dev-route-color)}
 #development-dialog .dev-project-slot{z-index:1;isolation:isolate}
 #development-dialog .dev-dialog-map .dev-project-slot{height:114px}
 #development-dialog .dev-tree[data-density="3"] .dev-project-slot{height:100px}
@@ -1993,7 +1990,7 @@ function planTreeGraph(projects, focus, themeCode, team, selectedProjects){
  }).join('');
  return `<div class="dev-tree-scroll" style="${developmentVisualStyle(themeCode)}"><div class="dev-tree" data-density="${dense?3:2}">
  ${xs.map((x,index)=>`<span class="dev-stage" style="left:${x/10.25}%">Niveau ${index+2}</span>`).join('')}
- <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L8,5 L1,9" fill="none" stroke="#fff9e6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g class="dev-route-base">${paths}</g><g class="dev-route-deck">${paths}</g><g class="dev-route-arrow" marker-end="url(#dev-arrow)">${paths}</g></svg>
+ <svg viewBox="0 0 1025 370" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="dev-arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path class="dev-route-tip" d="M1 1 L9 5 L1 9 Z"/></marker></defs><g class="dev-route-arrow" marker-end="url(#dev-arrow)">${paths}</g></svg>
  ${cards}</div></div>`;
 }
 function developmentAnnualBenefit(id){const of=({L2A:1,L3B:1,L4A:2,M2A:1,M3B:1,M4B:2})[id];const af=({E3B:1,E4B:1})[id];return of?`+${of} Ontwikkel Fiches/jaar`:af?`+${af} Actie Fiche/jaar`:'';}
@@ -2804,7 +2801,7 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const photo=zone?'../assets/'+(illustration||'speelvlak/bram-'+Number(id)+'.webp'):'';
  const details=zone?(phase==='DO'?doUI(t,true):phase==='CHECK'?checkUI(t,true):actUI(t,true)):'';
  const card=zone?`<aside class="scene-card" id="scene-card" data-key="${key}" aria-label="${esc(label)}" ${open?'':'hidden'}><header><h3>${esc(zone.name)}</h3><button class="small-btn" data-board-focus="scene-close" onclick="setSceneCard(false)">Sluiten ×</button></header><img${illustration?'':' class="scene-portrait"'} alt="" src="${photo}">${details}</aside>`:'';
- return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><aside class="focus-maturity">${maturity(t)}</aside><div class="playfield ${!v.finished&&phase==='PLAN'?'office':''}"><div class="scene-location">${locationMapMarkup(mapStates)}${sceneButton}${resources(t,key)}</div>${mapNote}${card}<div class="focus-action" aria-label="${v.finished?'Eindstand':'Actuele vraag en toelichting'}">${v.finished?`<section class="task task-fixed final-task">${finalPanel()}</section>`:taskPanel(t)}</div></div></div></div>`;
+ return `<div class="team-wrap board-team" style="--team:${teamColors[t.id-1]}">${scores(t,rank)}<div class="team-main-row"><div class="playfield ${!v.finished&&phase==='PLAN'?'office':''}"><div class="scene-location">${locationMapMarkup(mapStates)}${sceneButton}${resources(t,key)}</div>${mapNote}${card}<div class="focus-action" aria-label="${v.finished?'Eindstand':'Actuele vraag en toelichting'}">${v.finished?`<section class="task task-fixed final-task">${finalPanel()}</section>`:taskPanel(t)}</div></div><aside class="focus-maturity">${maturity(t)}</aside></div></div>`;
 }
 window.closeMapStatus=source=>{
  const details=source.closest('details');details.open=false;details.querySelector('summary').focus({preventScroll:true});
@@ -2954,7 +2951,10 @@ window.setView=x=>{if(x==='game'&&view!=='game'){taskPane='';planFocus='';}view=
 function fitTaskToViewport(){
  const task=document.querySelector('.focus-action .task.task-fixed');
  if(!task||window.innerWidth<=920)return;
- const available=Math.floor(window.innerHeight-task.getBoundingClientRect().top-11);
+ const maturityBar=task.closest('.team-main-row')?.querySelector('.focus-maturity');
+ const footerHeight=maturityBar?.getBoundingClientRect().height||0;
+ const rowGap=maturityBar?parseFloat(getComputedStyle(maturityBar.parentElement).rowGap)||0:0;
+ const available=Math.floor(window.innerHeight-task.getBoundingClientRect().top-11-footerHeight-rowGap);
  task.style.setProperty('--task-height',Math.max(365,available)+'px');
 }
 const desktopStakeholderLayout=matchMedia('(min-width: 851px)');
