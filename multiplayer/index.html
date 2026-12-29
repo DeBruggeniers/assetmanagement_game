@@ -1285,6 +1285,48 @@ dialog.dev-dialog::backdrop{background:#102e41aa}
  font-size:clamp(9px,.90cqw,11.5px);
 }
 #development-dialog .dev-dialog-map .dev-card-name .dev-whole-word{white-space:nowrap;}
+</style>
+<style>
+/* Laptopschermen, zoals 1366 x 768. Grotere schermen houden hun eigen maten. */
+@media(min-width:1051px) and (max-width:1500px){
+ .board-team .score-row{grid-template-columns:repeat(3,minmax(0,1.07fr)) repeat(3,minmax(0,1fr)) 112px}
+ .board-team .score-row.solo-scores{grid-template-columns:repeat(3,minmax(0,1.1fr)) repeat(3,minmax(0,1fr))}
+ .board-team .score-stat>span:first-child{font-size:.8rem;gap:5px;overflow-wrap:normal}
+ .board-team .score-stat[data-score-history]>span .score-emblem{width:28px;height:28px}
+ .board-team .score-stat.rank-stat{padding-inline:8px}
+ .board-team .rank-stat-row{gap:4px}
+ .board-team .rank-stat-row>span{gap:4px;font-size:.76rem}
+ .playfield .scene-pin{left:clamp(112px,calc(50% + (var(--x-number) - .5)*var(--map-width)),calc(100% - 35px))}
+}
+@media(min-width:1051px) and (max-width:1500px){
+ .dev-hub-theme>strong{overflow-wrap:normal}
+ .dev-hub-theme[data-theme=M]{--hub-x:69%;max-width:30%}
+ @container (max-width:500px){
+  .dev-hub-theme:is([data-theme=S],[data-theme=I],[data-theme=M]){--hub-x:64%;max-width:36%}
+  .dev-hub-theme>strong{font-size:.62rem}
+ }
+ @container (max-width:360px){
+  .dev-hub-theme:is([data-theme=S],[data-theme=I],[data-theme=M]){--hub-x:58%;max-width:42%}
+  .dev-hub-theme>strong{font-size:.55rem;padding:.35em .4em .35em 1em}
+  .dev-hub-token{width:27px}
+ }
+}
+@media(min-width:1051px) and (max-width:1320px){
+ .board-team .score-stat>span:first-child{font-size:.75rem;gap:3px}
+ .board-team .score-stat>strong{font-size:.9rem}
+ .board-team .score-stat{padding-inline:7px}
+}
+@media(min-width:1051px) and (max-height:800px){
+ .board-team{padding-block-end:0}
+ .board-team .team-main-row{margin-block-end:0}
+ .board-team .playfield .focus-action .task.task-fixed{height:max(350px,var(--task-height,calc(100dvh - 230px)))}
+ .task-fixed:has(>.task-top) .dev-hub-board{width:min(100%,680px,max(320px,calc((var(--task-height,640px) - 222px)*1.5)))}
+ .playfield .phase-panel p.do-event-summary{margin:3px 0 5px;padding:5px 10px}
+ .phase-panel .phase-header{padding-block-end:5px}
+ .playfield .phase-panel .task-pane-content:has(input[name="check"]){gap:5px}
+ .playfield .phase-panel .task-pane-content:has(input[name="check"]) .option{min-height:38px;padding-block:4px}
+ .playfield .phase-panel .task-pane-content:has(input[name="check"]) .result-feedback{margin:0;padding:7px 11px}
+}
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -2929,9 +2971,14 @@ function positionStakeholderNote(){
   {left:edge,right,top:Math.max(edge,bram.bottom+gap),bottom}
  ].sort((a,b)=>(b.bottom-b.top)-(a.bottom-a.top));
 
- for(const space of [...sides,...vertical]){
+ // On a laptop screen a narrower note beside Bram is better than a note below
+ // the map, because that would make the page scroll.
+ const compactMap=window.innerHeight<=800?[...sides,...vertical].map(space=>({...space,compact:true})):[];
+ for(const space of [...sides,...vertical,...compactMap]){
   const width=Math.floor(Math.min(360,space.right-space.left));
-  if(width<252||space.bottom<=space.top)continue;
+  if(width<(space.compact?200:252)||space.bottom<=space.top)continue;
+  if(space.compact)note.style.setProperty('--portrait-size','42px');
+  else note.style.removeProperty('--portrait-size');
   note.style.setProperty('--stakeholder-width',width+'px');
   if(note.getBoundingClientRect().height>space.bottom-space.top)continue;
   note.style.setProperty('--stakeholder-left',space.left+'px');
@@ -2940,6 +2987,7 @@ function positionStakeholderNote(){
   return;
  }
 
+ note.style.removeProperty('--portrait-size');
  note.style.setProperty('--stakeholder-width',Math.min(360,Math.floor(bounds.width-2*edge))+'px');
  note.dataset.placement='below';
 }
