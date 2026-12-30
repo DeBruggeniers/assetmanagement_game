@@ -769,7 +769,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 }
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
-<link rel="stylesheet" href="./stakeholder-reacties.css?v=7">
+<link rel="stylesheet" href="./stakeholder-reacties.css?v=8">
 <script src="./stakeholder-reacties.js?v=5"></script>
 <script src="./stakeholder-act.js?v=5"></script>
 <style>
@@ -1718,13 +1718,47 @@ dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail
 .final-task .final-panel p,.final-task .final-panel .small{color:var(--brand-muted)}
 .final-task .final-panel li{border-color:var(--brand-line)}
 .stakeholder-bubble,.stakeholder-toggle-label,.stakeholder-disclosure>.stakeholder-words{color:var(--brand-navy)}
-/* Een reactie die niet naast Bram past, staat onder de kaart. Laat de kaart zelf niet meerekken. */
+/* Houd het speelbord, beide tekstballonnen en de onderste scorebalk binnen de beschikbare schermhoogte. */
 @media (min-width:851px){
- .playfield:has(> .stakeholder-map-note[data-placement="below"]) .scene-location{grid-area:1 / 1 / 2 / 2;}
- .playfield:has(> .stakeholder-map-note[data-placement="below"])::before{
-  position:relative;inset:auto;grid-area:1 / 1 / 2 / -1;align-self:stretch;justify-self:stretch;
-  pointer-events:none;
+ .board-team:has(.playfield > .stakeholder-map-note){padding-block-end:0}
+ .board-team:has(.playfield > .stakeholder-map-note) .team-main-row{margin-block-end:0}
+ .board-team .playfield:has(> .stakeholder-map-note){
+  box-sizing:border-box;height:var(--reaction-board-height,calc(100dvh - 220px));
+  grid-template-rows:minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);background-image:none;
  }
+ .board-team .playfield:has(> .stakeholder-map-note) .focus-action{
+  grid-area:1 / 2 / 3 / 3;min-height:0;
+ }
+ .board-team .playfield:has(> .stakeholder-map-note) .focus-action .task.task-fixed{
+  height:100%;min-height:0;max-height:100%;overflow:auto;
+ }
+ .board-team .playfield:has(> .stakeholder-map-note) .scene-location{
+  grid-area:1 / 1 / 2 / 2;min-height:0;isolation:isolate;border-radius:12px;overflow:hidden;
+ }
+ /* Het kaartpanorama blijft uitgelijnd met de coördinaten van Bram en de locatie-iconen. */
+ .board-team .playfield:has(> .stakeholder-map-note) .scene-location::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("../assets/speelvlak/map.webp");
+  background-repeat:no-repeat;
+  background-size:max(200%,355.3666cqh) auto;
+  background-position:calc(50% + max(50cqw,88.84165cqh)) center;
+ }
+ .board-team .playfield:has(> .stakeholder-map-note) .scene-pin{
+  --pin-y:clamp(58px,calc(50cqh + (var(--y-number) - .5)*var(--map-height)),max(58px,calc(100cqh - 33px)));
+ }
+ .board-team .playfield:has(> .stakeholder-map-note) .scene-pin img{
+  height:clamp(54px,28cqh,140px);
+ }
+}
+/* Alleen in zeer kleine desktopvensters: benut de hele breedte voor de reacties. */
+@media (min-width:851px) and (max-width:1050px) and (max-height:700px){
+ .board-team .playfield:has(> .stakeholder-map-note) .focus-action{grid-area:1 / 2 / 2 / 3}
+ .board-team .playfield:has(> .stakeholder-map-note) .stakeholder-map-note{
+  grid-area:2 / 1 / 3 / 3;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+ }
+ .board-team .playfield:has(> .stakeholder-map-note) .stakeholder-disclosure{grid-column:1 / -1}
 }
 
 /* Origineel beeldmerk De Bruggeniers zonder achtergrondvlak. */
@@ -3387,79 +3421,33 @@ function history(){let lines=v.me?v.me.history:v.fullTeams.flatMap(x=>x.history.
 window.setView=x=>{if(x==='game'&&view!=='game'){taskPane='';planFocus='';}view=x;render();};
 function fitTaskToViewport(){
  const task=document.querySelector('.focus-action .task.task-fixed');
- if(!task||window.innerWidth<=920)return;
+ if(!task)return;
+ const playfield=task.closest('.playfield');
  const maturityBar=task.closest('.team-main-row')?.querySelector('.focus-maturity');
  const footerHeight=maturityBar?.getBoundingClientRect().height||0;
  const rowGap=maturityBar?parseFloat(getComputedStyle(maturityBar.parentElement).rowGap)||0:0;
- const available=Math.floor(window.innerHeight-task.getBoundingClientRect().top-11-footerHeight-rowGap);
- task.style.setProperty('--task-height',Math.max(365,available)+'px');
-}
-const desktopStakeholderLayout=matchMedia('(min-width: 851px)');
-
-function positionStakeholderNote(){
- const note=document.querySelector('.stakeholder-map-note');
- if(!note||!desktopStakeholderLayout.matches)return;
- const map=note.parentElement.querySelector('.scene-location');
- const pin=map?.querySelector('.scene-pin');
- if(!pin)return;
-
- const bounds=map.getBoundingClientRect();
- const button=pin.getBoundingClientRect();
- const portrait=pin.querySelector('img')?.getBoundingClientRect()||button;
- const footer=map.querySelector('.map-status')?.getBoundingClientRect();
- const edge=12,gap=16;
- const right=bounds.width-edge;
- const bottom=Math.min(bounds.height-edge,footer?.height?footer.top-bounds.top-edge:Infinity);
- const bram={
-  left:Math.min(button.left,portrait.left)-bounds.left,
-  right:Math.max(button.right,portrait.right)-bounds.left,
-  top:Math.min(button.top,portrait.top)-bounds.top,
-  bottom:Math.max(button.bottom,portrait.bottom)-bounds.top
- };
- const sides=[
-  {left:edge,right:bram.left-gap,top:edge,bottom},
-  {left:bram.right+gap,right,top:edge,bottom}
- ].sort((a,b)=>(b.right-b.left)-(a.right-a.left));
- const vertical=[
-  {left:edge,right,top:edge,bottom:Math.min(bottom,bram.top-gap)},
-  {left:edge,right,top:Math.max(edge,bram.bottom+gap),bottom}
- ].sort((a,b)=>(b.bottom-b.top)-(a.bottom-a.top));
-
- // On a laptop screen a narrower note beside Bram is better than a note below
- // the map, because that would make the page scroll.
- const compactMap=window.innerHeight<=920?[...sides,...vertical].map(space=>({...space,compact:true})):[];
- for(const space of [...sides,...vertical,...compactMap]){
-  const width=Math.floor(Math.min(360,space.right-space.left));
-  if(width<(space.compact?200:252)||space.bottom<=space.top)continue;
-  if(space.compact)note.style.setProperty('--portrait-size','42px');
-  else note.style.removeProperty('--portrait-size');
-  note.style.setProperty('--stakeholder-width',width+'px');
-  if(note.getBoundingClientRect().height>space.bottom-space.top)continue;
-  note.style.setProperty('--stakeholder-left',space.left+'px');
-  note.style.setProperty('--stakeholder-top',space.top+'px');
-  note.dataset.placement='map';
+ if(playfield?.querySelector('.stakeholder-map-note')&&matchMedia('(min-width: 851px)').matches){
+  // Reserveer vooraf ruimte voor de scorebalk. De reacties delen de hoogte van het speelbord.
+  const boardTop=playfield.getBoundingClientRect().top+window.scrollY;
+  const available=Math.floor(window.innerHeight-boardTop-footerHeight-rowGap-10);
+  playfield.style.setProperty('--reaction-board-height',Math.max(220,available)+'px');
   return;
  }
-
- note.style.removeProperty('--portrait-size');
- note.style.setProperty('--stakeholder-width',Math.min(560,Math.floor(bounds.width-2*edge))+'px');
- note.dataset.placement='below';
+ playfield?.style.removeProperty('--reaction-board-height');
+ if(window.innerWidth<=920)return;
+ const available=Math.floor(window.innerHeight-(task.getBoundingClientRect().top+window.scrollY)-11-footerHeight-rowGap);
+ task.style.setProperty('--task-height',Math.max(365,available)+'px');
 }
-
-let stakeholderLayoutFrame;
-const stakeholderLayoutObserver=new ResizeObserver(()=>{
- cancelAnimationFrame(stakeholderLayoutFrame);
- stakeholderLayoutFrame=requestAnimationFrame(positionStakeholderNote);
-});
+const stakeholderLayoutObserver=new ResizeObserver(()=>fitTaskToViewport());
 
 function refreshStakeholderLayout(){
  stakeholderLayoutObserver.disconnect();
  const note=document.querySelector('.stakeholder-map-note');
  if(!note)return;
- positionStakeholderNote();
- stakeholderLayoutObserver.observe(note);
- const map=note.parentElement.querySelector('.scene-location');
- if(map)stakeholderLayoutObserver.observe(map);
+ const board=note.closest('.board-team');
+ for(const el of [board?.querySelector('.score-row'),board?.querySelector('.focus-maturity'),document.getElementById('bar')]){
+  if(el)stakeholderLayoutObserver.observe(el);
+ }
 }
 
 window.addEventListener('resize',()=>{
@@ -3467,7 +3455,6 @@ window.addEventListener('resize',()=>{
  if(!v||view!=='game')return;
  fitTaskToViewport();
  positionBoardNote();
- positionStakeholderNote();
 });
 function updateRiskCard(){
  const dialog=document.getElementById('risk-card');
