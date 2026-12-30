@@ -211,3 +211,8 @@
 .stakeholder-portrait[data-expression="kritisch"] {
   background-image: url("./assets/stakeholder-portretten-kritisch.webp"), url("./assets/stakeholder-portretten.webp");
 }
+
+/* De eerste twee reacties zijn direct zichtbaar, met ruimte tussen de tekstballonnen. */
+.stakeholder-bubble + .stakeholder-bubble {
+  margin-top: 10px;
+}

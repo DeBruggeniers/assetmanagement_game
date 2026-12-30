@@ -769,7 +769,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 }
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
-<link rel="stylesheet" href="./stakeholder-reacties.css?v=6">
+<link rel="stylesheet" href="./stakeholder-reacties.css?v=7">
 <script src="./stakeholder-reacties.js?v=5"></script>
 <script src="./stakeholder-act.js?v=5"></script>
 <style>
@@ -3216,7 +3216,7 @@ function teamHome(){const t=v.me;if(!t)return '';const rank=[...v.teams].sort((a
  const reactionKey=[t.id,v.year,id,record?.choice,...savedAct].join('-');
  const mapNote=firstReaction?`<aside class="stakeholder-map-note${otherReactions.length>1?' compact':''}" aria-label="Stakeholderreacties">
   ${stakeholderBubble(firstReaction)}
-  ${otherReactions.map((reaction,i)=>stakeholderDisclosure(reaction,`${reactionKey}-${i}`,i)).join('')}
+  ${otherReactions.map((reaction,i)=>i===0?stakeholderBubble(reaction):stakeholderDisclosure(reaction,`${reactionKey}-${i}`,i)).join('')}
  </aside>`:'';
  const sceneButton=zone?`<button type="button" class="scene-pin ${zone.x>75?'edge':''} ${zone.y<27?'high':''}" style="--x:${zone.x}%;--y:${zone.y}%" data-board-focus="scene-pin" aria-label="${esc(zone.name+' · '+label)}" aria-controls="scene-card" aria-expanded="${!!open}" onclick="setSceneCard(true)"><img src="../assets/speelvlak/bram-${Number(id)}.webp" alt="">${icon('info',16)}<span>${esc(label)}</span>${icon('arrow',15)}</button>`:'';
  const illustration=id===1&&['A','B','C'].includes(t.events?.[id]?.choice)?'speelvlak/reopened.webp':sceneIllustrations[id];
@@ -3442,7 +3442,7 @@ function positionStakeholderNote(){
  }
 
  note.style.removeProperty('--portrait-size');
- note.style.setProperty('--stakeholder-width',Math.min(360,Math.floor(bounds.width-2*edge))+'px');
+ note.style.setProperty('--stakeholder-width',Math.min(560,Math.floor(bounds.width-2*edge))+'px');
  note.dataset.placement='below';
 }
 
@@ -3509,8 +3509,8 @@ function render(){
  document.getElementById('app').innerHTML=actor==='leider'?(view==='history'?leaderLog():view==='results'?leaderResults():guideLive()):view==='results'?results():view==='history'?history():teamHome();
  const currentCard=document.querySelector('.scene-card:not([hidden])');
  if(currentCard&&previousCard?.dataset.key===currentCard.dataset.key)currentCard.scrollTop=cardTop;
- const currentReaction=document.querySelector('.stakeholder-bubble .stakeholder-words');
- const announcement=currentReaction?`${currentReaction.querySelector('dt').textContent}. ${currentReaction.querySelector('dd').textContent}`:'';
+ const currentReactions=[...document.querySelectorAll('.stakeholder-bubble .stakeholder-words')];
+ const announcement=currentReactions.map(reaction=>`${reaction.querySelector('dt').textContent}. ${reaction.querySelector('dd').textContent}`).join(' ');
  const stakeholderLive=document.getElementById('stakeholder-live');
  if(stakeholderLive.textContent!==announcement)stakeholderLive.textContent=announcement;
  const newTask=document.querySelector('.focus-action .task');
