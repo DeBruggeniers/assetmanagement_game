@@ -769,7 +769,7 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 }
 </style>
 <link rel="stylesheet" href="../assets/speelvlak/board.css">
-<link rel="stylesheet" href="./stakeholder-reacties.css?v=5">
+<link rel="stylesheet" href="./stakeholder-reacties.css?v=6">
 <script src="./stakeholder-reacties.js?v=5"></script>
 <script src="./stakeholder-act.js?v=5"></script>
 <style>
@@ -3106,9 +3106,20 @@ function stakeholderReactions(eventId, team, year, phase){
  return pairs.length===1?pairs[0]:pairs.map(([reaction])=>reaction);
 }
 
-function stakeholderPortrait(portrait){
- const x=(portrait%4)*100/3,y=Math.floor(portrait/4)*100/3;
- return `<span class="stakeholder-portrait" style="--portrait-x:${x}%;--portrait-y:${y}%" aria-hidden="true"></span>`;
+// Gezichtsuitdrukking volgt de emotie van de actuele reactie, niet de persoon.
+const stakeholderPortraitExpressions=Object.freeze({
+ blij:'blij',trots:'blij',
+ tevreden:'rustig',opgelucht:'rustig',gerustgesteld:'rustig',hoopvol:'rustig',
+ bezorgd:'bezorgd',onrustig:'bezorgd',gespannen:'bezorgd',
+ boos:'boos',gefrustreerd:'boos',geïrriteerd:'boos',ongeduldig:'boos',
+ teleurgesteld:'teleurgesteld',ontevreden:'teleurgesteld',
+ kritisch:'kritisch',sceptisch:'kritisch'
+});
+function stakeholderPortrait(portrait,emotion){
+ const id=Number.isInteger(portrait)&&portrait>=0&&portrait<16?portrait:0;
+ const x=(id%4)*100/3,y=Math.floor(id/4)*100/3;
+ const expression=Object.hasOwn(stakeholderPortraitExpressions,emotion)?stakeholderPortraitExpressions[emotion]:'kritisch';
+ return `<span class="stakeholder-portrait" data-expression="${expression}" style="--portrait-x:${x}%;--portrait-y:${y}%" aria-hidden="true"></span>`;
 }
 
 const stakeholderTones={
@@ -3123,7 +3134,7 @@ function stakeholderEmotion(emotion){
 
 function stakeholderBubble([role,text,portrait,emotion]){
  return `<div class="stakeholder-bubble">
-  ${stakeholderPortrait(portrait)}
+  ${stakeholderPortrait(portrait,emotion)}
   <dl class="stakeholder-words"><dt>${esc(role)} ${stakeholderEmotion(emotion)}</dt><dd>${esc(text)}</dd></dl>
  </div>`;
 }
@@ -3133,7 +3144,7 @@ function stakeholderDisclosure([role,text,portrait,emotion],key,position){
  const focus=position?`stakeholder-toggle-${position}`:'stakeholder-toggle';
  return `<details class="stakeholder-disclosure" name="stakeholder-reactions" data-key="${esc(key)}" ${open?'open':''}>
   <summary data-board-focus="${focus}">
-   ${stakeholderPortrait(portrait)}
+   ${stakeholderPortrait(portrait,emotion)}
    <span class="stakeholder-toggle-label"><strong>${esc(role)}</strong><small>${stakeholderEmotion(emotion)} Reactie ${icon('arrow',13)}</small></span>
   </summary>
   <p class="stakeholder-words">${esc(text)}</p>

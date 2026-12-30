@@ -190,3 +190,24 @@
     background: url("../assets/speelvlak/map.webp") 25% center / cover no-repeat;
   }
 }
+
+/* Zelfde 4×4 portretindeling; een expressie per emotiefamilie. */
+.stakeholder-portrait[data-expression="blij"] {
+  background-image: url("./assets/stakeholder-portretten-blij.webp"), url("./assets/stakeholder-portretten.webp");
+}
+
+.stakeholder-portrait[data-expression="bezorgd"] {
+  background-image: url("./assets/stakeholder-portretten-bezorgd.webp"), url("./assets/stakeholder-portretten.webp");
+}
+
+.stakeholder-portrait[data-expression="boos"] {
+  background-image: url("./assets/stakeholder-portretten-boos.webp"), url("./assets/stakeholder-portretten.webp");
+}
+
+.stakeholder-portrait[data-expression="teleurgesteld"] {
+  background-image: url("./assets/stakeholder-portretten-teleurgesteld.webp"), url("./assets/stakeholder-portretten.webp");
+}
+
+.stakeholder-portrait[data-expression="kritisch"] {
+  background-image: url("./assets/stakeholder-portretten-kritisch.webp"), url("./assets/stakeholder-portretten.webp");
+}
