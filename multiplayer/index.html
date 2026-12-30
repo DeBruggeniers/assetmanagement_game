@@ -1770,6 +1770,128 @@ dialog.dev-dialog::backdrop,#year-start::backdrop,#phase-guide::backdrop,#detail
  .topbar .brand-logo{flex-basis:32px;width:32px;height:32px;padding:3px}
 }
 .phase-panel .result-feedback p{margin:3px 0 0}
+/* DO: concrete toelichting bij iedere interventie. Prijs en titel delen één regel waar mogelijk. */
+.do-panel .phase-header{margin-bottom:3px}
+.do-panel .phase-header h2{line-height:1.2}
+.do-panel .do-event-summary{font-size:.92rem;line-height:1.35;font-weight:600}
+.do-panel .task-pane-content{overflow:visible;scrollbar-gutter:auto}
+.do-panel .do-options{gap:7px;min-width:0}
+.board-team .do-panel .do-options .do-option{min-height:0;padding:8px 26px 8px 9px;gap:8px;align-items:flex-start}
+.do-option input{margin-top:5px}
+.do-panel .do-option .option-letter{margin-top:1px}
+.do-panel .do-option>span.do-option-copy{flex:1;min-width:0;display:grid;gap:3px}
+.do-option-heading{display:flex;align-items:baseline;justify-content:space-between;gap:3px 8px;flex-wrap:wrap}
+.board-team .do-panel .do-option strong{font-size:.94rem;line-height:1.22}
+.board-team .do-panel .do-option .do-option-cost{font-size:.82rem;font-weight:650;line-height:1.15;white-space:nowrap;color:var(--brand-navy)}
+.do-option-description{font-size:.86rem;line-height:1.32;color:var(--brand-navy);font-weight:400;overflow-wrap:break-word}
+.board-team .do-panel .do-option .do-option-flags{font-size:.73rem;line-height:1.15;color:var(--brand-muted)}
+.do-confirmed{color:var(--brand-green-deep);font-weight:650;font-size:.86rem;padding:5px 8px;background:#eaf4e9;border-radius:5px}
+@media(min-width:851px){
+ .board-team:has(.do-panel){padding-block-end:0}
+ .board-team:has(.do-panel) .team-main-row{margin-block-end:0}
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)){
+  height:var(--reaction-board-height,calc(100dvh - 220px));box-sizing:border-box;
+  grid-template-rows:minmax(0,1fr);background-image:none;
+ }
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)) .focus-action .task.task-fixed{
+  height:100%;min-height:0;max-height:100%;overflow:visible;
+ }
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)) .scene-location{
+  min-height:0;isolation:isolate;border-radius:12px;overflow:hidden;
+ }
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)) .scene-location::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("../assets/speelvlak/map.webp");background-repeat:no-repeat;
+  background-size:max(200%,355.3666cqh) auto;background-position:calc(50% + max(50cqw,88.84165cqh)) center;
+ }
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)) .scene-pin{
+  --pin-y:clamp(58px,calc(50cqh + (var(--y-number) - .5)*var(--map-height)),max(58px,calc(100cqh - 33px)));
+ }
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)) .scene-pin img{height:clamp(54px,28cqh,140px)}
+ .board-team .playfield:has(.do-panel) .task.do-panel{overflow:visible}
+}
+@media(min-width:851px) and (max-width:1250px){
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)){grid-template-columns:minmax(0,40fr) minmax(0,60fr)}
+}
+@media(min-width:851px) and (max-height:790px){
+ .board-team .playfield .do-panel{padding:9px 10px}
+ .board-team .do-panel .phase-header{margin:0;padding-bottom:3px}
+ .board-team .do-panel .phase-header h2{font-size:1rem}
+ .board-team .do-panel .phase-header p{font-size:.8rem;margin:2px 0}
+ .board-team .playfield .do-panel p.do-event-summary{font-size:.84rem;line-height:1.25;margin:3px 0 5px;padding:5px 7px}
+ .board-team .do-panel .task-pane-content{gap:4px}
+ .board-team .do-panel .do-options{gap:5px}
+ .board-team .do-panel .do-options .do-option{padding:5px 25px 5px 7px;gap:6px}
+ .board-team .do-panel .do-option strong{font-size:.86rem}
+ .board-team .do-panel .do-option-description{font-size:.79rem;line-height:1.25}
+ .board-team .do-panel .do-option .do-option-cost{font-size:.76rem}
+ .board-team .do-panel .do-option .option-letter{width:24px;height:24px;font-size:.82rem}
+ .board-team .do-panel input[name=do]{width:17px;height:17px}
+ .board-team .do-panel .task-footer{padding-top:5px;margin-top:5px}
+ .board-team .do-panel .task-footer .btn{min-height:32px;padding:5px 9px}
+}
+@media(min-width:851px) and (max-height:700px){
+ .board-team .playfield:has(.do-panel):not(:has(> .stakeholder-map-note)){grid-template-columns:minmax(0,32fr) minmax(0,68fr)}
+ .board-team .do-panel .phase-header>p:not(.phase-ready){display:none}
+ .board-team .do-panel .do-options .do-option{padding-block:4px}
+ .board-team .do-panel .do-option>span.do-option-copy{gap:2px}
+ .board-team .do-panel .do-option-description{font-size:.78rem;line-height:1.2}
+ .board-team .do-panel .do-confirmed{padding:3px 6px}
+}
+/* De bestaande leesbaarheidsregels gelden voor de andere spelfasen; deze kaarten moeten ook laag in beeld passen. */
+.board-team .playfield .focus-action .task.do-panel .do-option-description{font-size:14px!important;line-height:1.28!important}
+.board-team .playfield .focus-action .task.do-panel .do-option strong{font-size:15px!important;line-height:1.18!important}
+.board-team .playfield .focus-action .task.do-panel .do-option .do-option-cost{font-size:13px!important;line-height:1.15!important}
+.board-team .playfield .focus-action .task.do-panel .do-option .do-option-flags{font-size:11.5px!important;line-height:1.12!important}
+.board-team .playfield .focus-action .task.do-panel .do-event-summary{font-size:14px!important;line-height:1.3!important}
+@media(min-width:851px) and (max-height:790px){
+ .board-team .playfield .focus-action .task.do-panel .phase-header>p:not(.phase-ready){display:none}
+ .board-team .playfield .focus-action .task.do-panel .phase-header h2{font-size:16px!important;line-height:1.15!important;margin:0}
+ .board-team .playfield .focus-action .task.do-panel .do-event-summary{font-size:13px!important;line-height:1.25!important}
+ .board-team .playfield .focus-action .task.do-panel .do-option-description{font-size:13px!important;line-height:1.2!important}
+ .board-team .playfield .focus-action .task.do-panel .do-option strong{font-size:14px!important;line-height:1.12!important}
+ .board-team .playfield .focus-action .task.do-panel .do-option .do-option-cost{font-size:12px!important;line-height:1.1!important}
+ .board-team .playfield .focus-action .task.do-panel .do-option .do-option-flags{font-size:11px!important;line-height:1.1!important}
+ .board-team .playfield .focus-action .task.do-panel h3{font-size:14px!important;line-height:1.08!important}
+ .board-team .playfield .focus-action .task.do-panel .task-footer{padding-top:4px;margin-top:3px}
+ .board-team .playfield .focus-action .task.do-panel .task-footer .btn{font-size:12px!important;min-height:30px}
+ .board-team .playfield .focus-action .task.do-panel .task-footer>span{font-size:12px!important}
+ .board-team .playfield .focus-action .task.do-panel .do-options .do-option{padding:5px 25px 5px 7px;gap:6px;min-height:0}
+}
+@media(min-width:851px) and (max-height:700px){
+ .board-team .playfield .focus-action .task.do-panel{padding:5px 7px}
+ .board-team .playfield .focus-action .task.do-panel .do-event-summary{font-size:12px!important;line-height:1.16!important;padding:4px 6px;margin:2px 0 3px}
+ .board-team .playfield .focus-action .task.do-panel .do-option-description{font-size:12px!important;line-height:1.14!important}
+ .board-team .playfield .focus-action .task.do-panel .do-option strong{font-size:13px!important}
+ .board-team .playfield .focus-action .task.do-panel .do-options .do-option{padding-block:3px;gap:5px}
+ .board-team .playfield .focus-action .task.do-panel .do-options{gap:3px}
+ .board-team .playfield .focus-action .task.do-panel .task-pane-content{gap:3px}
+ .board-team .playfield .focus-action .task.do-panel .do-option .option-letter{width:21px;height:21px;font-size:12px!important}
+ .board-team .playfield .focus-action .task.do-panel .do-option input[name=do]{width:15px;height:15px;margin-top:3px}
+}
+.board-team .playfield .focus-action .task.do-panel .task-pane-content{overflow:visible!important;scrollbar-gutter:auto!important;padding:0!important}
+@media(min-width:851px) and (max-height:790px){
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option{display:grid;grid-template-columns:16px 23px minmax(0,1fr);align-content:start;padding:5px 8px;gap:3px 4px}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option-copy{display:contents}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option-description,.board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option-flags{grid-column:1/-1}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option.picked::after{display:none}
+}
+@media(min-width:851px) and (max-width:1100px) and (max-height:790px){
+ .board-team:has(.do-panel) .score-row{grid-template-columns:repeat(12,minmax(0,1fr))}
+ .board-team:has(.do-panel) .score-row>.score-stat:not(.finance):not(.rank-stat){grid-column:span 3;grid-row:1}
+ .board-team:has(.do-panel) .score-row>.rank-stat{grid-column:10/span 3;grid-row:1;align-self:stretch}
+ .board-team:has(.do-panel) .score-row>.finance,.board-team:has(.do-panel) .score-row>.resource-budget{grid-column:span 4;grid-row:2}
+ .board-team:has(.do-panel) .score-row>.rank-stat .rank-inline{justify-content:center}
+}
+@media(min-width:851px) and (max-height:700px){
+ .board-team .playfield .focus-action .task.do-saved .do-event-summary{display:none}
+ .board-team .playfield .focus-action .task.do-saved .phase-ready{margin:2px 0;font-size:12px!important;line-height:1.15!important}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option{padding-block:2px;row-gap:2px}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option-description{font-size:11.5px!important;line-height:1.13!important}
+ .board-team .playfield .focus-action .task.do-panel .do-options:has(.do-option:nth-child(4)) .do-option strong{font-size:12px!important;line-height:1.1!important}
+}
+
 </style></head><body><div id="bar"></div><div id="app" aria-live="off"></div><div id="board-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="stakeholder-live" class="board-screen-reader" role="status" aria-atomic="true"></div><div id="toast" role="status" aria-live="polite" hidden></div><dialog id="year-start" aria-labelledby="year-start-title"><img class="year-scene" alt="" hidden><h2 id="year-start-title"></h2><dl class="year-balances"><div><dt>Ontwikkel Fiches</dt><dd data-year-of></dd></div><div><dt>Actie Fiches</dt><dd data-year-af></dd></div><div><dt>Budget</dt><dd data-year-budget></dd></div></dl><p></p><form method="dialog"><button class="btn primary">Naar het speelbord</button></form></dialog><dialog id="phase-guide" aria-labelledby="guide-phase-title">
 <h2 id="guide-phase-title"></h2><p id="guide-phase-task"></p>
 <details><summary>Bekijk de spelregels</summary>
@@ -2881,14 +3003,22 @@ function doFacts(rows){
   return `<div class="do-fact earned-fact"><strong class="do-fact-source">${esc(theme ? theme+' · '+source : source||'Eerdere keuzes')}</strong><p>${esc(x.text)}</p></div>`;
  }).join('')}`:''}</div>`;
 }
+const DO_EVENT_COPY={"1":{"situation":"Een beweegbare brug valt tijdens de ochtendspits uit. Weg- en scheepvaartverkeer ondervinden hinder. Jullie moeten bepalen hoe de brug weer in bedrijf komt.","A":"Repareer het onderdeel dat de storing veroorzaakt. Richt de werkzaamheden op het zo snel mogelijk herstellen van de bediening.","B":"Inspecteer de installatie en herstel de onderdelen die daarvoor in aanmerking komen. Trek tijd uit voor onderzoek en herstel.","C":"Vervang een bredere groep onderdelen uit voorzorg. Plan een grotere ingreep in plaats van alleen de actuele storing te verhelpen."},"2":{"situation":"Wegobjecten ontbreken in de onderhoudsplanning. Het is onduidelijk hoe volledig de registratie is en welke gevolgen dat heeft voor het geplande onderhoud.","A":"Ga door met de huidige onderhoudsplanning. Gebruik de beschikbare gegevens zonder een extra inventarisatieronde.","B":"Controleer gericht de betrouwbaarheid en volledigheid van de weggegevens. Corrigeer de afwijkingen die bij deze audit aan het licht komen.","C":"Inventariseer alle wegobjecten opnieuw. Gebruik daarvoor capaciteit en middelen voordat de registratie als basis voor de planning dient.","D":"Vervang het bestaande beheersysteem en zet de geregistreerde gegevens over. Maak tijd vrij voor inrichting en opleiding van gebruikers."},"3":{"situation":"Bewoners van Windhaven melden onveilige situaties tussen fietsers en autoverkeer. Jullie moeten bepalen hoe ver de ingreep in de verkeerssituatie gaat.","A":"Informeer weggebruikers en bewoners over verkeersveiligheid. Laat de huidige wegen en verkeersinrichting ongewijzigd.","B":"Tref gerichte maatregelen op locaties met fietsconflicten. Pak knelpunten aan zonder de volledige verkeersstructuur te wijzigen.","C":"Herontwerp de verkeersruimte voor fietsers en automobilisten. Houd rekening met de ruimte, werkzaamheden en bereikbaarheid van de omgeving.","D":"Verlaag de toegestane snelheid voor autoverkeer. Wijzig de snelheid op de betrokken routes zonder deze volledig te herinrichten."},"4":{"situation":"Een nieuw distributiecentrum zorgt voor extra vrachtverkeer. De omgeving vraagt aandacht voor de belasting van wegen en de bereikbaarheid.","A":"Volg de ontwikkeling van het verkeer zonder nu maatregelen te treffen. Gebruik het budget voorlopig voor andere opgaven.","B":"Pas de verkeersinrichting en doorstroming aan op de extra verkeersvraag. Reserveer middelen voor aanpassingen aan het wegennet.","C":"Maak met bedrijven en gemeenten afspraken over routes, tijden en afstemming. Probeer de verkeersbelasting via samenwerking te sturen."},"5":{"situation":"Twee ervaren technische medewerkers vertrekken. Er ontstaat onzekerheid over de continuïteit van het onderhoud en de beschikbaarheid van kennis.","A":"Huur externe technische specialisten in om het werk over te nemen. Organiseer op korte termijn vervangende capaciteit.","B":"Organiseer kennisoverdracht en leid medewerkers op. Maak tijd vrij om ervaring en vaardigheden binnen de eigen organisatie te behouden.","C":"Leg gangbare werkprocessen en instructies vast. Richt de organisatie zo in dat medewerkers dezelfde werkwijze kunnen volgen."},"6":{"situation":"Een onderhoudsaannemer haalt de afgesproken prestaties niet. Jullie moeten reageren op de achterstand en bepalen hoe het onderhoud wordt voortgezet.","A":"Pas de contractuele boetebepaling toe en houd de aannemer aan zijn afspraken. Het bestaande contract blijft van kracht.","B":"Stel met de aannemer een verbeterplan op. Maak afspraken over herstelacties, verantwoordelijkheden en het volgen van de voortgang.","C":"Start een nieuwe aanbesteding voor het onderhoud. Organiseer de overgang van de huidige opdrachtnemer naar een nieuwe partij.","D":"Haal het onderhoud terug naar de eigen organisatie. Bouw de benodigde capaciteit op en neem zelf de aansturing en uitvoering over."},"7":{"situation":"Brug De Zeepoort heeft steeds vaker storingen. De hinder neemt toe. Jullie moeten een keuze maken tussen onderhoud, renovatie en een grotere investering.","A":"Verhelp storingen zodra ze optreden. Houd de bestaande installatie in gebruik en voer telkens het noodzakelijke herstel uit.","B":"Renoveer gericht de onderdelen die aan vernieuwing toe zijn. Behoud de bruikbare delen van de bestaande brug.","C":"Vervang de brug in zijn geheel. Reserveer budget voor een nieuw kunstwerk en organiseer de tijdelijke afsluiting.","D":"Verdeel de renovatie over meerdere uitvoeringsmomenten. Vernieuw eerst een deel van de installatie en plan de rest later."},"8":{"situation":"Een inspecteur constateert scheurvorming in een viaduct. Er is onzekerheid over de draagkracht. Jullie moeten veiligheid, bereikbaarheid en budget afwegen.","A":"Houd het viaduct open zonder nieuwe maatregelen. De bereikbaarheid blijft behouden, maar de constructieve veiligheid is nog onzeker.","B":"Stel tijdelijk een gewichtsbeperking in en laat de draagkracht onderzoeken. Zwaar verkeer moet omrijden; licht verkeer blijft mogelijk.","C":"Sluit het viaduct af en laat de constructie versterken. Tijdens de werkzaamheden moeten alle weggebruikers omrijden."},"9":{"situation":"Zware regen veroorzaakt wateroverlast op wegen. De bereikbaarheid staat onder druk en jullie moeten bepalen hoe de schade en toekomstige overlast worden aangepakt.","A":"Zet noodpompen in en herstel de directe schade. Richt de inzet op het afvoeren van water en het herstellen van de toegankelijkheid.","B":"Verbeter de afwatering langs de getroffen wegen. Pak het afvoeren van regenwater aan zonder de openbare ruimte geheel te herinrichten.","C":"Herinricht de openbare ruimte om meer regenwater op te vangen en af te voeren. Combineer daarvoor ingrepen aan wegen en hun omgeving."},"10":{"situation":"Droogte veroorzaakt bomensterfte langs wegen en fietspaden. Jullie moeten bepalen hoe de beplanting en de kwaliteit van de omgeving worden hersteld.","A":"Vervang afgestorven bomen door dezelfde soorten. Houd de bestaande beplantingsstructuur zo veel mogelijk in stand.","B":"Vervang uitgevallen bomen door soorten die beter tegen hitte en droogte kunnen. Behoud de bestaande inrichting waar mogelijk.","C":"Ontwikkel een groenstrategie voor het hele gebied. Stem boomsoorten, groeiplaatsen en beheer af op de toekomstige omstandigheden."},"11":{"situation":"Het dashboard toont een betere wegconditie dan inspecteurs buiten waarnemen. Jullie moeten bepalen welke informatie als basis voor besluiten wordt gebruikt.","A":"Blijf het huidige dashboard gebruiken. Verander de informatievoorziening niet en baseer besluiten op de bestaande rapportages.","B":"Onderzoek en herstel de overdracht van inspectiegegevens naar het dashboard. Controleer of de cijfers daarna overeenkomen.","C":"Herontwerp de informatieketen van inspectie tot rapportage. Maak afspraken over gegevenskwaliteit, rollen en controles."},"12":{"situation":"Een leverancier biedt techniek aan om storingen bij verkeersregelinstallaties (VRI’s) te voorspellen. Jullie moeten bepalen of en hoe deze techniek wordt ingezet.","A":"Investeer niet in voorspellingstechniek. Blijf werken met de bestaande inspecties, storingsmeldingen en onderhoudsplanning.","B":"Beproef de aangeboden techniek op een beperkt aantal installaties. Verzamel ervaring voordat jullie verdere investeringen overwegen.","C":"Voer de aangeboden techniek direct breed in. Richt de benodigde gegevensstromen en onderhoudswerkwijze voor de installaties in.","D":"Ontwikkel zelf een model dat storingen voorspelt. Zet eigen expertise en gegevens in voor ontwikkeling, testen en beheer."},"13":{"situation":"Het nieuwe bestuur wil meer aandacht voor verkeersveiligheid en minder voor uitbreiding. Jullie moeten bepalen wat dit betekent voor het lopende programma.","A":"Voer het bestaande programma uit zoals gepland. Handhaaf de gemaakte afspraken, prioriteiten en investeringen.","B":"Pas een deel van het programma aan op de nieuwe bestuurlijke prioriteiten. Laat projecten die niet hoeven te wijzigen doorlopen.","C":"Herzie het gehele programma vanuit de nieuwe prioriteiten. Beoordeel lopende en geplande projecten opnieuw."},"14":{"situation":"De provincie moet € 1 mln besparen op beheer en onderhoud. Jullie moeten bepalen hoe de beschikbare middelen worden verdeeld en waarop wordt bespaard.","A":"Verlaag de budgetten over de gehele breedte. Laat alle onderdelen van beheer en onderhoud bijdragen aan de besparing.","B":"Beoordeel onderhoudsuitgaven op basis van risico’s. Bescherm de meest risicovolle werkzaamheden en stel minder urgente ingrepen uit.","C":"Zoek besparingen in de manier waarop het werk wordt georganiseerd en ingekocht. Herzie processen, afspraken en contracten."},"15":{"situation":"Een storm beschadigt wegen, een brug en verkeersregelinstallaties. Meerdere verstoringen vragen tegelijk om capaciteit, afstemming en herstel.","A":"Laat de betrokken beheerders elk hun eigen incidenten afhandelen. Organiseer het herstel per object of discipline.","B":"Richt een centrale crisiscoördinatie in. Stem inzet, prioriteiten en informatie over de verschillende infrastructuuronderdelen op elkaar af.","C":"Organiseer een gezamenlijke crisisaanpak met externe partners. Stem herstel, verkeersafwikkeling en communicatie in het getroffen gebied af."},"16":{"situation":"De gemeente wil wegonderhoud combineren met een fietsroute, waterberging en groen. Jullie moeten bepalen welke werkzaamheden gezamenlijk worden opgepakt.","A":"Voer het reguliere wegonderhoud uit zoals gepland. Laat de overige gebiedsopgaven buiten dit project.","B":"Combineer het wegonderhoud met maatregelen voor fietsveiligheid. Beperk de samenwerking tot de verkeerskundige opgave.","C":"Combineer wegonderhoud, fietsroute, waterberging en groen in één gebiedsaanpak. Stem scope, planning en middelen met de gemeente af."},"N":"Als geen van de maatregelen binnen het budget past, kiezen jullie de noodvariant. Er worden geen directe kosten gemaakt; de situatie blijft bestaan."};
 function doUI(t,detail=false){
  const saved=t.events[v.event.id]?.choice;
  const brief=v.decisionInformation||{primary:(v.info||[]).slice(0,3).map(text=>({text,source:'base'})),additional:(v.info||[]).slice(3).map(text=>({text,source:'base'}))};
  const main=brief.primary||[],rest=brief.additional||[];
  if(detail)return doFacts([...main,...rest]);
  const selected=saved||drafts.do;
- const options=v.options.every(o=>!o.affordable)||saved==='N'?[...v.options,{key:'N',name:'Noodvariant',affordable:true}]:v.options;
- const body=`${saved?completed('Besluit vastgelegd','In CHECK zien jullie de gevolgen.'):'<h3>Kies een maatregel</h3>'}<div class="option-grid compact-options">${options.map(o=>`<label class="option ${selected===o.key?'picked':''} ${!o.affordable&&!saved?'disabled':''}"><input type="radio" name="do" data-board-focus="do-${o.key}" value="${o.key}" onchange="chooseDo('${o.key}')" ${selected===o.key?'checked':''} ${saved||!o.affordable?'disabled':''}><span class="option-letter">${o.letter||o.key}</span><span><strong>${esc(o.name)}</strong><small>${o.key==='N'?'Geen directe kosten, wel maatschappelijke schade':money(o.expectedCost??o.basePrice)}${o.expectedCost!==undefined&&o.expectedCost+0.001<o.basePrice?' · lagere kosten dankzij ontwikkeling':''}${!o.affordable&&!saved?' · Niet uitvoerbaar':''}</small></span></label>`).join('')}</div>`;
+ const limited=v.options.every(o=>!o.affordable);
+ const options=limited||saved==='N'?[...v.options,{key:'N',name:'Noodvariant',affordable:true}]:v.options;
+ const copy=DO_EVENT_COPY[v.event.id]||{};
+ const shown=saved?options.filter(o=>o.key===saved):options;
+ const body=`${saved?'<h3>Gekozen maatregel</h3>':limited?'<h3>Budget ontoereikend: alleen noodvariant beschikbaar</h3>':'<h3>Kies een maatregel</h3>'}<div class="option-grid compact-options do-options">${shown.map(o=>{
+  const cost=o.key==='N'?'Geen directe kosten':money(o.expectedCost??o.basePrice);
+  const flags=[o.expectedCost!==undefined&&o.expectedCost+0.001<o.basePrice?'Lagere kosten dankzij ontwikkeling':'',!o.affordable&&!saved&&!limited?'Niet uitvoerbaar':''].filter(Boolean);
+  return `<label class="option do-option ${selected===o.key?'picked':''} ${!o.affordable&&!saved?'disabled':''}"><input type="radio" name="do" data-board-focus="do-${o.key}" value="${o.key}" onchange="chooseDo('${o.key}')" ${selected===o.key?'checked':''} ${saved||!o.affordable?'disabled':''}><span class="option-letter">${o.letter||o.key}</span><span class="do-option-copy"><span class="do-option-heading"><strong>${esc(o.name)}</strong><small class="do-option-cost">${esc(cost)}</small></span><span class="do-option-description">${esc(o.key==='N'?DO_EVENT_COPY.N:copy[o.key]||'')}</span>${flags.length?`<small class="do-option-flags">${esc(flags.join(' · '))}</small>`:''}</span></label>`;
+ }).join('')}</div>`;
  return phaseStep(body,saved?'':phaseFooter('Bevestig besluit','submitDo()',{summary:`Budget ${money(t.reserve)}`,disabled:!selected,submit:true}));
 }
 window.chooseDo=x=>{drafts.do=x;render();};window.submitDo=()=>send('do',{choice:drafts.do});
@@ -2976,7 +3106,7 @@ function taskPanel(t){
  const heading=legacy?`<div class="task-top"><span class="pill">${v.phase} · Jaar ${v.year}</span>${ready?`<strong>${ready}</strong>`:''}</div>`:`<header class="phase-header"><h2>${esc(title)}</h2>${title!==question?`<p>${esc(question)}</p>`:''}${ready?`<p class="phase-ready">${ready}</p>`:''}</header>`;
  const panelHeading=v.phase==='PLAN'&&!v.finished?(ready?`<div class="task-top"><strong>${ready}</strong></div>`:''):heading;
  const content=v.finished?finalPanel():v.phase==='PLAN'?planUI(t):v.phase==='DO'?doUI(t):v.phase==='CHECK'?checkUI(t):actUI(t);
- return `<section class="task task-fixed${legacy?'':' phase-panel'}" id="task" data-taskkey="${v.year}-${v.event?.id||0}-${v.phase}">${panelHeading}${!legacy&&v.event?.situation?`<p class="phase-situation do-event-summary">${esc(v.event.situation)}</p>`:''}${content}${nextPhase?`<button class="btn primary wide" onclick="teamStep()">Naar ${nextPhase} →</button>`:''}</section>`;
+ return `<section class="task task-fixed${legacy?'':' phase-panel'}${!legacy&&v.phase==='DO'?' do-panel'+(t.events[v.event.id]?.choice?' do-saved':''):''}" id="task" data-taskkey="${v.year}-${v.event?.id||0}-${v.phase}">${panelHeading}${!legacy&&v.event?.situation?`<p class="phase-situation do-event-summary">${esc(v.phase==='DO'?(DO_EVENT_COPY[v.event.id]?.situation||v.event.situation):v.event.situation)}</p>`:''}${content}${nextPhase?`<button class="btn primary wide" onclick="teamStep()">Naar ${nextPhase} →</button>`:''}</section>`;
 }
 function finalTeamLogo(team){
  const id=Number(team.id);
@@ -3426,7 +3556,7 @@ function fitTaskToViewport(){
  const maturityBar=task.closest('.team-main-row')?.querySelector('.focus-maturity');
  const footerHeight=maturityBar?.getBoundingClientRect().height||0;
  const rowGap=maturityBar?parseFloat(getComputedStyle(maturityBar.parentElement).rowGap)||0:0;
- if(playfield?.querySelector('.stakeholder-map-note')&&matchMedia('(min-width: 851px)').matches){
+ if(playfield?.querySelector('.stakeholder-map-note, .do-panel')&&matchMedia('(min-width: 851px)').matches){
   // Reserveer vooraf ruimte voor de scorebalk. De reacties delen de hoogte van het speelbord.
   const boardTop=playfield.getBoundingClientRect().top+window.scrollY;
   const available=Math.floor(window.innerHeight-boardTop-footerHeight-rowGap-10);
@@ -3442,9 +3572,9 @@ const stakeholderLayoutObserver=new ResizeObserver(()=>fitTaskToViewport());
 
 function refreshStakeholderLayout(){
  stakeholderLayoutObserver.disconnect();
- const note=document.querySelector('.stakeholder-map-note');
- if(!note)return;
- const board=note.closest('.board-team');
+ const anchor=document.querySelector('.stakeholder-map-note, .do-panel');
+ if(!anchor)return;
+ const board=anchor.closest('.board-team');
  for(const el of [board?.querySelector('.score-row'),board?.querySelector('.focus-maturity'),document.getElementById('bar')]){
   if(el)stakeholderLayoutObserver.observe(el);
  }
