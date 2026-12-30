@@ -772,6 +772,8 @@ button.maturity-row{font:inherit;color:inherit;background:white;text-align:left;
 <link rel="stylesheet" href="./stakeholder-reacties.css?v=8">
 <script src="./stakeholder-reacties.js?v=5"></script>
 <script src="./stakeholder-act.js?v=5"></script>
+<link rel="stylesheet" href="./spelleider.css?v=1">
+<script src="./spelleider.js?v=1"></script>
 <style>
 .playfield .scene-pin{
  display:inline-flex;align-items:center;gap:7px;min-height:44px;max-width:60%;padding:7px 10px;
@@ -3457,6 +3459,145 @@ function guideEventCard(){
  ${picked&&picked!==item.best?`<aside><h3>Na de keuze van ${esc(team.name)}</h3><p><strong>DO</strong> · ${esc(other?.name||'Noodmaatregel')}</p>${other?`<p><strong>CHECK</strong> · ${esc(other.check)} ${esc(other.checkWhy)}</p><p><strong>ACT</strong> · ${esc(other.act)} ${esc(other.actWhy)}</p>`:'<p>Bespreek de feitelijke uitkomst en welke verbetering nog betaalbaar is.</p>'}</aside>`:''}`;
 
 }
+// ---- Spelleider: inzicht per team ----
+const coachData=new Map();let coachBusy=false,guideOpen=new Set();
+const themeName=code=>code==='P'?'Besluitvorming':short[code]||code;
+const coachOf=team=>coachData.get(team?.id)?.data||null;
+const activeGuideTeam=()=>(v.fullTeams||[]).find(t=>t.id===dashboardTeam)||v.fullTeams?.[0];
+const guideYear=()=>dashboardYear>0&&dashboardYear<=v.year?dashboardYear:v.year;
+window.toggleGuidePart=(key,open)=>{open?guideOpen.add(key):guideOpen.delete(key);};
+// De analyse komt per team uit de backend. Valt die weg, dan blijft de rest van het scherm werken.
+async function loadCoach(){
+ if(coachBusy||actor!=='leider'||!SERVER||!v?.fullTeams)return;
+ coachBusy=true;
+ let changed=false;
+ try{
+  const selected=activeGuideTeam();
+  for(const team of [selected,...v.fullTeams.filter(t=>t!==selected)]){
+   const detail=team===selected,known=coachData.get(team.id);
+   const key=JSON.stringify([v.year,v.finished,v.teams.find(t=>t.id===team.id)?.phase,team.events,team.plans,team.projects]);
+   if(known?.key===key&&(known.detail||!detail))continue;
+   let data=null;
+   try{
+    const response=await fetch(api('/api/coach'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:actor,pin,team:team.id,detail}),cache:'no-store'});
+    if(response.ok)data=await response.json();
+   }catch(e){}
+   coachData.set(team.id,{key,detail,data});changed=true;
+  }
+ }finally{coachBusy=false;}
+ const editing=document.activeElement?.matches('input,textarea,select');
+ if(changed&&actor==='leider'&&view==='game'&&!editing)render();
+}
+const gapText=gap=>Math.abs(gap)<.5?'gelijk aan de route':`${f1(Math.abs(gap))} ${gap>0?'onder':'boven'} de route`;
+const gapTone=gap=>gap>=5?'is-bad':gap>=1.5?'is-warn':'is-good';
+function coachTeamCard(row){
+ const team=v.fullTeams.find(t=>t.id===row.id),coach=coachOf(team),comparison=coach?.comparison;
+ const phases=G.PHASES.map((p,i)=>{
+  const now=G.PHASES.indexOf(row.phase||v.phase);
+  const state=i<now||(i===now&&row.ready==='gereed')||v.finished?'past':i===now?'current':'';
+  return `<span class="${state}">${p}</span>`;
+ }).join('');
+ const status=v.finished?'Spel afgerond':row.participating===false?'Nog geen ontwikkelplan':row.ready!=='gereed'?(row.phase||v.phase)+' nog open':(row.phase||v.phase)==='ACT'?'Jaar afgerond':(row.phase||v.phase)+' vastgelegd';
+ const last=comparison?.scores.at(-1),gap=comparison?comparison.route.at(-1)-last:0;
+ const signal=window.NOORDZEELAND_SPELLEIDER.patterns(team,coach,themeName)[0];
+ return `<button type="button" class="coach-team" data-board-focus="coach-team-${row.id}" aria-pressed="${activeGuideTeam()?.id===row.id}" onclick="chooseGuideTeam(${row.id})">
+  <header>${finalTeamLogo(row)}<strong>${esc(row.name)}</strong></header><span class="coach-status"><span class="guide-status ${row.ready==='gereed'||v.finished?'ready':'waiting'}">${esc(status)}</span></span>
+  <span class="coach-phases" aria-hidden="true">${phases}</span>
+  <span class="coach-score">${comparison?`<b>${f1(last)}</b><small>${v.finished?'eindscore':'tussenscore na jaar '+comparison.year}</small><span class="coach-gap ${gapTone(gap)}">${gapText(gap)}</span>`:`<small>${coachData.has(row.id)&&!coach?'Vergelijking met de route is nu niet beschikbaar':'Score volgt na het eerste jaar'}</small>`}</span>
+  <span class="coach-facts"><span>Bereikbaarheid ${row.b}</span><span>Leefbaarheid ${row.l}</span><span>Veiligheid ${row.v}</span><span>${money(row.reserve)}</span><span class="${row.openRisks?'is-bad':''}">${row.openRisks} open risico${row.openRisks===1?'':'’s'}</span></span>
+  ${signal?`<span class="coach-signal is-${signal.tone}">${esc(signal.title)}</span>`:''}
+ </button>`;
+}
+function coachRound(team,coach,year){
+ const id=v.eventSequence?.[year-1],guide=caseGuide[id],record=team.events?.[id]||{},insight=coach?.years.find(y=>y.year===year);
+ const history=(team.history||[]).filter(h=>h.year===year),plan=team.plans?.[year],current=year===v.year&&!v.finished;
+ const deltas=delta=>['b','l','v'].filter(k=>delta?.[k]).map(k=>GOAL_LABELS[k]+' '+signedScore(delta[k])).join(' · ');
+ const picks=history.find(h=>h.stage==='PLAN')?.picks||plan?.picks||[];
+ const missing=(coach?.themes||[]).filter(t=>!t.enough);
+ const advisedThemes=missing.length?[...new Set(missing.map(t=>t.code))].map(code=>{const same=missing.filter(t=>t.code===code);return `${themeName(code)} naar niveau 3 (nu ${f1(same[0].level)}), voor jaar ${same.map(t=>t.year).join(' en ')}`;}).join('<br>'):'De thema’s voor dit en volgend jaar zijn op niveau 3 of hoger.';
+ const rows=[];
+ const row=(phase,tone,choice,advice,verdict)=>rows.push(`<li data-tone="${tone}"><strong>${phase}</strong><div><small>Keuze van het team</small><p>${choice}</p></div><div><small>Aanbevolen</small><p>${advice}</p></div>${verdict?`<span class="coach-verdict ${tone==='open'?'':'is-'+tone}">${verdict}</span>`:''}</li>`);
+ row('PLAN',!plan?'open':current&&coach&&missing.some(t=>t.year===year)?'warn':'none',
+  plan?(picks.map(p=>`${esc(p.naam||p.projectId)} <small style="display:inline">(${esc(themeName(p.code||p.projectId?.[0]))})</small>`).join('<br>')||'Geen project gekozen'):'Nog open',
+  current?(coach?advisedThemes:'—'):'De aanbevolen route gebruikt het eigen ontwikkelplan van het team.','');
+ const best=guide?.options[guide.best];
+ if(record.choice){
+  const match=record.choice===guide?.best,loss=insight?.do.loss;
+  const small=Number.isFinite(loss)&&loss<.5;
+  const name=insight?.do.name||record.choiceLabel||'Noodmaatregel';
+  row('DO',match?'good':small?'warn':'bad',
+   `${record.choice==='N'?'':answerLetter(id,record.choice)+' · '}${esc(name)}${record.result?`<small>${esc(deltas(record.result.delta))||'Geen direct effect'} · ${euros(record.result.cost)}</small>`:''}${insight?.do.limited?'<small class="is-bad">Verliep stroef: de organisatie was onvoldoende voorbereid.</small>':''}`,
+   `${answerLetter(id,guide.best)} · ${esc(best.name)}`,
+   match?'Volgt de aanbevolen route':!Number.isFinite(loss)?'Wijkt af. Het effect op de score volgt na dit jaar.':loss<-.5?`Wijkt af, en leverde ${f1(-loss)} punten meer op`:small?'Wijkt af, maar scheelt nauwelijks in de score':`Wijkt af. Kost nu ${f1(loss)} punten in de score.`);
+ }else row('DO','open','Nog open',best?`${answerLetter(id,guide.best)} · ${esc(best.name)}<small>${esc(guide.reason)}</small>`:'—','');
+ const chosen=guide?.options[record.choice];
+ if(!record.choice)rows.push('<li class="coach-later"><small>Het advies voor CHECK en ACT hangt af van het besluit bij DO en verschijnt daarna.</small></li>');
+ else{
+ if(record.answer!==undefined)row('CHECK',record.answer===0?'good':'bad',esc(record.conclusion||'Conclusie vastgelegd'),record.answer===0?'Gelijk aan de keuze van het team':chosen?esc(chosen.check):'—',record.answer===0?'Juiste conclusie':`Niet de best onderbouwde conclusie${chosen?.checkWhy?`<small>${esc(chosen.checkWhy)}</small>`:''}`);
+ else row('CHECK','open','Nog open',chosen?esc(chosen.check):'Hangt af van het besluit bij DO','');
+ const advisedAct=coach?.now?.year===year&&coach.now.act?.filter(a=>a.advised)||[];
+ const actAdvice=advisedAct.length?advisedAct.map(a=>`${esc(a.name)} <small style="display:inline">(${a.vp} fiches · ${euros(a.cost)})</small>`).join('<br>'):chosen?`${esc(chosen.act)} <small style="display:inline">(${chosen.af} fiches · ${euros(chosen.cost)})</small>`:'Hangt af van het besluit bij DO';
+ if(record.act){
+  const direct=record.act.some(key=>key.endsWith('_direct')),labels=history.find(h=>h.stage==='ACT')?.labels||[];
+  row('ACT',!record.act.length?'bad':direct?'good':'warn',labels.map(esc).join('<br>')||'Geen maatregel',actAdvice,
+   !record.act.length?'Geen vervolgmaatregel gekozen':direct?'Bevat de aanbevolen maatregel':'Koos een andere maatregel dan die bij het besluit hoort');
+ }else row('ACT','open','Nog open',actAdvice,'');
+ }
+ const options=current&&coach?.now?.year===year?coach.now.options:[];
+ const table=options.length&&!record.choice?`<h3>Wat levert elk antwoord dit team op?</h3><div class="guide-scroll"><table class="coach-choice-table"><thead><tr><th scope="col">Antwoord</th><th scope="col">Bereikb.</th><th scope="col">Leefb.</th><th scope="col">Veiligh.</th><th scope="col">Kosten</th></tr></thead><tbody>${options.map(o=>`<tr class="${o.key===guide.best?'advised':''}"><th scope="row">${o.letter} · ${esc(o.name)}${o.key===guide.best?'<span class="coach-tag">aanbevolen</span>':''}${o.affordable?'':'<span class="coach-tag no">te duur</span>'}${o.limited?'<span class="coach-tag no">niet klaar voor</span>':''}</th>${['b','l','v'].map(k=>`<td class="guide-delta ${o.delta[k]>0?'positive':o.delta[k]<0?'negative':'neutral'}">${sign(o.delta[k])}</td>`).join('')}<td>${euros(o.cost)}</td></tr>`).join('')}</tbody></table></div><p class="coach-note">Directe effecten bij de huidige ontwikkeling van dit team. Risico’s en gevolgen op langere termijn tellen in het advies wel mee.</p>`:'';
+ return `<ol class="coach-round">${rows.join('')}</ol>${table}`;
+}
+function coachChart(comparison){
+ const all=[...comparison.scores,...comparison.route],low=Math.floor(Math.min(...all)/5)*5-1,high=Math.ceil(Math.max(...all)/5)*5+1;
+ const W=520,H=150,L=30,R=74,T=10,B=22,n=v.gameYears||10;
+ const x=i=>L+i*(W-L-R)/(n-1),y=value=>T+(high-value)*(H-T-B)/(high-low);
+ const line=(values,color,dash)=>`<polyline points="${values.map((value,i)=>x(i).toFixed(1)+','+y(value).toFixed(1)).join(' ')}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="2 6"':''}/>${values.map((value,i)=>i===values.length-1?`<circle cx="${x(i).toFixed(1)}" cy="${y(value).toFixed(1)}" r="4.5" fill="${color}"/>`:'').join('')}`;
+ const last=comparison.scores.length-1,a=comparison.scores[last],b=comparison.route[last];
+ let ya=y(a),yb=y(b);if(Math.abs(ya-yb)<15){const middle=(ya+yb)/2,down=a<=b?1:-1;ya=middle+8*down;yb=middle-8*down;}
+ const ticks=[],step=high-low<=22?5:10;for(let t=Math.ceil(low/step)*step;t<=high;t+=step)ticks.push(t);
+ return `<svg class="coach-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Score per jaar: team ${f1(a)}, aanbevolen route ${f1(b)} na jaar ${comparison.year}">
+  ${ticks.map(t=>`<path d="M${L} ${y(t)}H${W-R}" stroke="#d8dce2"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#5c6170">${t}</text>`).join('')}
+  ${Array.from({length:n},(_,i)=>`<text x="${x(i)}" y="${H-5}" text-anchor="middle" font-size="11" fill="#5c6170">${i+1}</text>`).join('')}
+  ${line(comparison.route,'#3EA332',true)}${line(comparison.scores,'#202C5E')}
+  <text x="${x(last)+10}" y="${yb+4}" font-size="12" font-weight="700" fill="#276c22">Route ${f1(b)}</text><text x="${x(last)+10}" y="${ya+4}" font-size="12" font-weight="700" fill="#202C5E">Team ${f1(a)}</text></svg>`;
+}
+function coachPattern(team,coach,year){
+ if(!coach)return `<p>${coachData.has(team.id)?'De analyse is nu niet beschikbaar. De keuzes hiernaast kloppen wel.':'De analyse wordt geladen.'}</p>`;
+ const count=v.gameYears||10,rounds=new Map(coach.years.map(y=>[y.year,y]));
+ const cell=(tone,label,title)=>`<span class="coach-cell ${tone}" title="${esc(title)}"><span aria-hidden="true">${label}</span><span class="coach-hidden">${esc(title)}</span></span>`;
+ const line=(phase,make)=>`<tr><th scope="row">${phase}</th>${Array.from({length:count},(_,i)=>`<td>${rounds.has(i+1)?make(rounds.get(i+1)):cell('','','Nog niet gespeeld')}</td>`).join('')}</tr>`;
+ const matrix=`<table class="coach-matrix"><thead><tr><th scope="col">Jaar</th>${Array.from({length:count},(_,i)=>`<th scope="col"><button type="button" class="coach-year" data-board-focus="coach-year-${i+1}" aria-pressed="${year===i+1}" aria-label="Bekijk jaar ${i+1}" ${i+1>v.year?'disabled':''} onclick="chooseGuideYear(${i+1===v.year?0:i+1})">${i+1}</button></th>`).join('')}</tr></thead><tbody>
+  ${line('DO',y=>cell(y.do.match?'is-good':Number.isFinite(y.do.loss)&&y.do.loss<.5?'is-warn':'is-bad',y.do.key==='N'?'!':y.do.letter,`${y.do.name}${y.do.match?', aanbevolen':`, aanbevolen was ${y.do.advice.letter} · ${y.do.advice.name}`}`))}
+  ${line('CHECK',y=>y.check?cell(y.check.correct?'is-good':'is-bad',y.check.correct?'✓':'✕',y.check.correct?'Juiste conclusie':'Niet de best onderbouwde conclusie'):cell('','','Nog open'))}
+  ${line('ACT',y=>y.act?cell(!y.act.count?'is-bad':y.act.direct?'is-good':'is-warn',y.act.count||'–',y.act.labels.join(', ')||'Geen maatregel'):cell('','','Nog open'))}</tbody></table>
+  <p class="coach-legend"><span>aanbevolen</span><span class="warn">licht afwijkend</span><span class="bad">afwijkend of overgeslagen</span></p>`;
+ const comparison=coach.comparison,patterns=window.NOORDZEELAND_SPELLEIDER.patterns(team,coach,themeName).slice(0,5);
+ const gains=comparison?.gains,max=gains?Math.max(3,gains.do,gains.check,gains.act):0;
+ const gainRow=(name,value)=>`<div><dt>${name}</dt><dd class="coach-bar"><i style="width:${Math.max(0,value)/max*100}%"></i></dd><dd>${value>.05?'+'+f1(value)+' punten':'geen winst'}</dd></div>`;
+ return `${matrix}
+  ${patterns.length?`<h3>Wat opvalt</h3><ul class="coach-patterns">${patterns.map(p=>`<li data-tone="${p.tone}"><strong>${esc(p.title)}</strong><p>${esc(p.text)}</p><p class="ask">${esc(p.ask)}</p></li>`).join('')}</ul>`:'<p class="coach-note">Patronen worden zichtbaar zodra het team meer keuzes heeft gemaakt.</p>'}
+  ${comparison?`<h3>Score tegenover de aanbevolen route</h3>${coachChart(comparison)}${comparison.exact?'':'<p class="coach-note">Deze sessie is deels met eerdere spelregels gespeeld. De vergelijking is daarom een benadering.</p>'}`:''}
+  ${gains?`<h3>Waar zit de meeste winst?</h3><dl class="coach-gains">${gainRow('DO',gains.do)}${gainRow('CHECK',gains.check)}${gainRow('ACT',gains.act)}</dl><p class="coach-note">Score na jaar ${comparison.year} als alleen deze keuzes de aanbevolen route hadden gevolgd. Je kunt deze punten niet bij elkaar optellen. Het ontwikkelplan leverde dit team tot nu toe ${f1(comparison.development)} punten op.</p>`:''}`;
+}
+function coachState(team,coach){
+ const levels=Object.entries(team.levels||{}),risks=coach?.risks||[];
+ return `<h3>Organisatieontwikkeling</h3><dl class="coach-levels">${levels.map(([code,level])=>`<div><dt>${esc(themeName(code))}</dt><dd>${f1(level)}</dd><span class="coach-bar"><i style="width:${level*20}%"></i></span></div>`).join('')}</dl>
+  ${coach?`<h3>Open risico’s</h3>${risks.length?`<ul class="coach-patterns">${risks.map(r=>`<li data-tone="${r.returns?'bad':'warn'}"><strong>${esc(r.label)}</strong><p>Ontstaan in jaar ${r.year}. ${r.returns?`Werkt opnieuw door in jaar ${r.returns} als het team niets doet. `:''}Kost ${r.points} punten in de eindscore.</p></li>`).join('')}</ul>`:'<p>Geen open risico’s.</p>'}`:''}`;
+}
+function guidePart(key,title,body){
+ return `<details class="guide-card" ${guideOpen.has(key)?'open':''} ontoggle="toggleGuidePart('${key}',this.open)"><summary data-board-focus="guide-${key}">${title}</summary>${body}</details>`;
+}
+function coachView(){
+ const team=activeGuideTeam();if(!team)return '';
+ const year=guideYear(),coach=coachOf(team),title=caseGuide[v.eventSequence?.[year-1]]?.title||'';
+ return `<section class="coach-teams" aria-label="Teams">${v.teams.map(coachTeamCard).join('')}</section>
+ <section class="coach-detail" aria-label="Inzicht in ${esc(team.name)}">
+  <div class="guide-card"><div class="coach-heading"><div><h2>${esc(team.name)}</h2><p>${year===v.year&&!v.finished?'Nu: jaar':'Jaar'} ${year} · ${esc(title)}</p></div>${year!==v.year?`<button type="button" class="small-btn" data-board-focus="coach-now" onclick="chooseGuideYear(0)">Terug naar jaar ${v.year}</button>`:''}</div>${coachRound(team,coach,year)}${coachState(team,coach)}</div>
+  <div class="guide-card"><h2>Patroon over de jaren</h2>${coachPattern(team,coach,year)}</div>
+ </section>
+ ${guidePart('event','Achtergrond en antwoorden bij de gebeurtenis',`<div class="guide-event">${guideEventCard()}</div>`)}
+ ${guidePart('numbers','Alle cijfers per fase',teamYearDashboard())}`;
+}
 function guideLive(){
  const waiting=v.teams.filter(t=>t.ready!=='gereed'),ready=v.teams.length-waiting.length;
  const initial=v.year===1&&v.phase==='PLAN'&&(!SERVER||v.selectParticipants===true);
@@ -3470,9 +3611,8 @@ function guideLive(){
  const done=active.filter(t=>t.phase==='ACT'&&t.ready==='gereed');
  const teamTable=v.teamPaced?leaderTable(['Team','Fase','Status'],v.teams.map(t=>[t.name,t.participating?t.phase:'—',!t.participating?'Nog geen ontwikkelplan':t.ready!=='gereed'?'Keuze open':t.phase==='ACT'?'Jaar afgerond':'Keuze vastgelegd']),'Teamstatus'):table;
  return leaderPage('Spelbegeleiding',`<section class="guide-card guide-controls">${v.teamPaced?`<strong>Jaar ${v.year} van ${v.gameYears}</strong><b class="guide-readiness ${active.length&&done.length===active.length?'ready':'waiting'}">${done.length} van ${active.length} deelnemende teams klaar met ACT</b><div><button class="btn primary" ${!v.finished&&done.length&&done.length===active.length?'':'disabled'} onclick="yearStep()">${last?'Rond het spel af':'Start jaar '+(v.year+1)}</button> ${!v.finished&&(v.year>1||active.some(t=>t.phase!=='PLAN'))?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}</div>`:`<strong>Jaar ${v.year} van ${v.gameYears}</strong><div class="phase-list">${G.PHASES.map(p=>`<span class="${p===v.phase?'active':''}" ${p===v.phase?'aria-current="step"':''}>${p}</span>`).join('')}</div><b class="guide-readiness ${waiting.length===0?'ready':'waiting'}">${status}</b><div><button class="btn primary" ${allowed?'':'disabled'} onclick="advance()">${next}</button> ${!v.finished&&(v.year>1||v.phase!=='PLAN')?'<button class="btn" onclick="finishSession()">Spel eerder afronden</button>':''}${!allowed?`<small>${initial?'Wacht op het eerste ontwikkelplan.':'Wacht op '+esc(waiting.map(t=>t.name).join(', '))}</small>`:''}</div>`}</section>
- <section class="guide-card guide-event">${guideEventCard()}</section><section class="guide-card"><h2>Teamstatus</h2>${teamTable}</section>
- ${teamYearDashboard()}
- <section class="guide-card"><details><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
+ ${v.fullTeams?.length?coachView():`<section class="guide-card guide-event">${guideEventCard()}</section><section class="guide-card"><h2>Teamstatus</h2>${teamTable}</section>`}
+ <section class="guide-card"><details ${guideOpen.has('names')?'open':''} ontoggle="toggleGuidePart('names',this.open)"><summary>Teaminstellingen</summary><div class="rename-row">${v.teams.map(t=>`<label>Team ${t.id}<input id="name${t.id}" maxlength="32" value="${esc(t.name)}"><button class="small-btn" onclick="renameTeam(${t.id})">Opslaan</button></label>`).join('')}</div></details></section>
  <section class="guide-card"><h2>Laatste activiteiten</h2>${v.feed.slice(0,3).map(x=>`<p>${esc(x.message)}</p>`).join('')}<button class="small-btn" onclick="setView('history')">Bekijk spelverloop</button></section>`);
 }
 function leaderResults(){
@@ -3647,6 +3787,7 @@ function render(){
  if(bram&&!bram.complete)bram.addEventListener('load',positionBoardNote,{once:true});
  positionBoardNote();
  refreshStakeholderLayout();
+ if(actor==='leider'&&view==='game')loadCoach();
  const developmentDialog=document.getElementById('development-dialog');
  if(developmentDialog?.open)renderDevelopmentDialog(developmentDialog);
  const planReview=document.getElementById('development-plan-review');
